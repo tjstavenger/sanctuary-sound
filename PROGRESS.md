@@ -2,9 +2,8 @@
 
 ## Current status
 
-Milestones 0–6 are merged. Milestone 7 is in progress on
-`milestone/7-publication-handoff`. Publication awaits user review and merge
-approval.
+Milestones 0–7 are merged. PR #8 was approved and merged into main.
+GitHub Pages is published at https://tjstavenger.github.io/sanctuary-sound/.
 
 ## Last completed task
 
@@ -24,17 +23,18 @@ download links and documented Windows builds, data updates and release steps.
 - Processed data, comparison data, floor data and local site PowerShell checks passed.
 - Comparison and interpolation JavaScript checks passed in the available JavaScript runtime.
 - Pages build checks passed, including repeat-build hashes, page links and selected source hashes.
+- GitHub Actions release run 52190771625 passed. Live site and download HEAD requests returned HTTP 200.
 - Git whitespace check passed.
 
 ## Known issues / open questions
 
-GitHub-hosted workflow and live Pages deployment remain unverified until the PR
-runs and an approved merge publishes it. Pages must be enabled with GitHub
-Actions as the source. Original MDAT metadata has not been fully decoded.
-Review the originals in REW for personal information before release. Floor-plan
+The release workflow passed validation, build and deployment. The live site
+and public downloads returned HTTP 200. GitHub Actions reported Node.js 20
+deprecation warnings for some actions. Original MDAT metadata has not been
+fully decoded.
+Review new originals in REW for personal information before future releases. Floor-plan
 mapping remains provisional.
 
 ## Next recommended task
 
-Review the PR and public files, then enable Pages and approve the release when
-ready. Do not merge without user approval.
+Review the live site and continue monitoring the Pages workflow on future changes.
