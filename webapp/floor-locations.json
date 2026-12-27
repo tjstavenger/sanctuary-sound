@@ -1,0 +1,20 @@
+﻿{
+  "schema_version": 1,
+  "placement_status": "unconfirmed",
+  "coordinate_system": "Annotated plan pixels, origin top left; width 1452, height 1664",
+  "width": 1452,
+  "height": 1664,
+  "points": [
+    {"number":1,"x":400,"y":730},
+    {"number":2,"x":331,"y":958},
+    {"number":3,"x":667,"y":815},
+    {"number":4,"x":634,"y":1027},
+    {"number":5,"x":618,"y":1193},
+    {"number":6,"x":801,"y":822},
+    {"number":7,"x":805,"y":1035},
+    {"number":8,"x":803,"y":1193},
+    {"number":9,"x":1009,"y":941},
+    {"number":10,"x":1278,"y":915}
+  ],
+  "speakers": {"L":{"x":408,"y":654},"R":{"x":1102,"y":654}}
+}

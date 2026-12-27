@@ -6,6 +6,7 @@
   <title>Sanctuary Sound Explorer | Lord of Life</title>
   <link rel="stylesheet" href="styles.css">
   <script defer src="comparison.js"></script>
+  <script defer src="floor.js"></script>
 </head>
 <body>
   <header class="masthead"><div class="wrap brand"><span class="mark" aria-hidden="true">∿</span> Lord of Life <span class="divider">/</span> Sound Explorer</div></header>
@@ -49,6 +50,44 @@
       </div>
       <details id="table-details"><summary>View chart values as a table</summary><div class="table-wrap"><table id="values"><caption>Values shown in the chart</caption><thead></thead><tbody></tbody></table></div></details>
     </section>
+<section class="panel floor-panel" aria-labelledby="floor-heading">
+  <h2 id="floor-heading">Explore locations on the floor plan</h2>
+  <p id="placement-note">Placement preview. The numbered positions follow the annotated plan. The connection between each number and the REW measurements is awaiting confirmation.</p>
+  <div class="controls" id="floor-controls">
+    <label class="metric">Session <select id="floor-session"><option value="old">Old</option><option value="new">New</option></select></label>
+    <label class="metric">Speaker <select id="floor-speaker"><option value="L">Left</option><option value="R">Right</option></select></label>
+    <label class="metric">Measurement <select id="floor-metric"><option value="spl">Relative response</option><option value="c50_db">Clarity C50</option><option value="c80_db">Clarity C80</option><option value="t20_s">Decay T20</option></select></label>
+    <label class="metric">Frequency <select id="floor-frequency"><option>500</option><option selected>1000</option><option>2000</option><option>4000</option><option>8000</option></select></label>
+  </div>
+  <div class="floor-layout">
+    <svg id="floor-map" viewBox="120 120 1250 1450" role="group" aria-label="Sanctuary floor plan, front at top">
+      <g class="floor-geometry" aria-hidden="true">
+        <path class="room" d="M 630,150 L 875,150 L 875,390 L 1245,760 L 1360,760 L 1360,1005 L 1245,1005 L 900,1340 L 900,1510 L 600,1510 L 600,1340 L 255,1005 L 145,1005 L 145,760 L 255,760 L 630,390 Z"/>
+        <path class="landmark" d="M 650,438 L 855,438 L 900,480 L 900,570 L 855,612 L 650,612 L 610,570 L 610,480 Z"/>
+        <text x="755" y="530">Altar</text>
+        <text x="750" y="275">Sacristy</text>
+        <text x="520" y="640">Piano</text>
+        <text x="985" y="640">Prayground</text>
+        <text x="205" y="860" class="small-landmark">Organ</text>
+        <text x="1300" y="825" class="small-landmark">Tech</text>
+        <circle class="landmark" cx="750" cy="1390" r="48"/>
+        <text x="750" y="1401">Font</text>
+      </g>
+      <g id="floor-speakers" aria-hidden="true"></g>
+      <g id="floor-points"></g>
+    </svg>
+    <div class="floor-info">
+      <p><strong>Front of sanctuary is at the top.</strong></p>
+      <p>Numbers represent proposed locations. Select a number to inspect its measurement. Colors show the selected value at each point only.</p>
+      <p id="floor-scale"></p>
+      <p id="floor-selection" aria-live="polite">Select a numbered point.</p>
+      <details><summary>Values as a table</summary><div class="table-wrap"><table id="floor-table"><caption>Location preview values</caption><thead><tr><th>Point</th><th>Value</th></tr></thead><tbody></tbody></table></div></details>
+      <p class="floor-caption">The plan is a simplified outline based on the blueprint. Relative response uses the shared session reference and the nearest exported frequency sample. Clarity and decay use REW one-third-octave bands. Missing values are gray. No values are estimated between points.</p>
+    </div>
+  </div>
+  <p id="floor-error" role="status"></p>
+</section>
+
     <section class="notes" aria-labelledby="reading-heading">
       <h2 id="reading-heading">How to read this</h2>
       <p>Each line summarizes ten measurements for the selected speaker and session. The locations are not assumed to be paired. A session average can hide differences between seats.</p>
