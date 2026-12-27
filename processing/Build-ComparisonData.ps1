@@ -1,0 +1,48 @@
+param([string]$InputPath = (Join-Path $PSScriptRoot '../data/processed/measurements.json'),
+      [string]$OutputPath = (Join-Path $PSScriptRoot '../webapp/comparison-data.json'))
+
+$ErrorActionPreference = 'Stop'
+$data = Get-Content -Raw -Encoding UTF8 $InputPath | ConvertFrom-Json
+if ($data.schema_version -ne 1) { throw 'Unsupported processed data schema.' }
+Add-Type -Path (Join-Path $PSScriptRoot 'ComparisonBins.cs')
+$frequency = [double[]]$data.frequency_hz
+$bins = [SanctuaryComparisonBins]::new($frequency, 180)
+$sessions = [ordered]@{}
+foreach ($session in @('old', 'new')) {
+    $sessions[$session] = [ordered]@{}
+    foreach ($speaker in @('L', 'R')) {
+        $measurements = @($data.measurements | Where-Object { $_.session -eq $session -and $_.speaker -eq $speaker })
+        if ($measurements.Count -ne 10) { throw "Expected 10 measurements for $session $speaker." }
+        $bandGrid = @($measurements[0].rew_metrics | Where-Object { $null -ne $_.band_hz } | ForEach-Object { $_.band_hz })
+        foreach ($measurement in $measurements) {
+            $currentGrid = @($measurement.rew_metrics | Where-Object { $null -ne $_.band_hz } | ForEach-Object { $_.band_hz })
+            if (($currentGrid -join ',') -ne ($bandGrid -join ',')) { throw 'Inconsistent metric bands.' }
+        }
+        if ($sessions.old -and $session -eq 'new' -and ($bandGrid -join ',') -ne ($sessions.old[$speaker].bands.hz -join ',')) {
+            throw 'Session band grids differ.'
+        }
+        $curves = @($measurements | ForEach-Object {
+            ,($bins.Average([double[]]$_.spl_db, [double]$data.session_reference_db.$session))
+        })
+        $spl = @(for ($i = 0; $i -lt $bins.Centers.Length; $i++) {
+            [math]::Round(($curves | ForEach-Object { $_[$i] } | Measure-Object -Average).Average, 3)
+        })
+        $bands = @($measurements[0].rew_metrics | Where-Object { $null -ne $_.band_hz } | ForEach-Object {
+            $hz = $_.band_hz
+            $rows = @($measurements | ForEach-Object { @($_.rew_metrics | Where-Object { $_.band_hz -eq $hz }) })
+            $entry = [ordered]@{ hz = $hz }
+            foreach ($metric in @('c50_db', 'c80_db', 't20_s')) {
+                $values = @($rows | Where-Object {
+                    $null -ne $_.$metric -and ($metric -ne 't20_s' -or ($_.t20_s -gt 0 -and $null -ne $_.t20_r -and [math]::Abs($_.t20_r) -ge 0.95))
+                } | ForEach-Object { [double]$_.$metric })
+                $entry[$metric] = if ($values.Count -eq 10) { [math]::Round(($values | Measure-Object -Average).Average, 3) } else { $null }
+                $entry["${metric}_count"] = $values.Count
+            }
+            [pscustomobject]$entry
+        })
+        $sessions[$session][$speaker] = [ordered]@{ count = 10; spl = $spl; bands = $bands }
+    }
+}
+$result = [ordered]@{ schema_version = 1; frequency_hz = @($bins.Centers); sessions = $sessions }
+$json = $result | ConvertTo-Json -Depth 12 -Compress
+[System.IO.File]::WriteAllText([System.IO.Path]::GetFullPath($OutputPath), $json + "`n", [System.Text.UTF8Encoding]::new($false))
