@@ -20,6 +20,17 @@ The reference is shared by both speakers within a session and is based on
 describe relative shape. Averaging dB values here summarizes curves and
 does not predict two speakers playing together.
 
+## Within-sweep spread
+
+The optional summary calculates the population standard deviation across the
+180 unrounded display bins for each individual sweep. Bins receive equal weight.
+For each speaker and session, the dataset stores the mean, minimum and maximum
+of the ten deviations in dB, rounded to three decimals. The table displays one
+decimal and the new-minus-old difference of the stored means. This describes
+frequency variation within sweeps, including broad tonal tilt. It does not
+measure differences between seats or establish sound quality. Constant offsets
+do not affect the deviation.
+
 ## Optional frequency exploration
 
 The frequency-response chart can display the full range or one of three

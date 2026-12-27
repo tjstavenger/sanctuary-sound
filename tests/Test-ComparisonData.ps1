@@ -1,6 +1,8 @@
 $ErrorActionPreference = 'Stop'
 $source = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot '../data/processed/measurements.json') | ConvertFrom-Json
 $chart = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot '../webapp/comparison-data.json') | ConvertFrom-Json
+Add-Type -Path (Join-Path $PSScriptRoot '../processing/ComparisonBins.cs')
+$bins = [SanctuaryComparisonBins]::new([double[]]$source.frequency_hz, 180)
 if ($chart.schema_version -ne 1 -or $chart.frequency_hz.Count -ne 180) { throw 'Invalid chart schema.' }
 $low = [double]$source.frequency_hz[0]
 $high = [double]$source.frequency_hz[-1]
@@ -9,6 +11,17 @@ foreach ($session in @('old', 'new')) {
         $measurements = @($source.measurements | Where-Object { $_.session -eq $session -and $_.speaker -eq $speaker })
         $group = $chart.sessions.$session.$speaker
         if ($measurements.Count -ne 10 -or $group.count -ne 10 -or $group.spl.Count -ne 180) { throw 'Invalid group.' }
+        $spreads = @(foreach ($measurement in $measurements) {
+            $curve = $bins.Average([double[]]$measurement.spl_db, [double]$source.session_reference_db.$session)
+            # Independent variance identity, E[x²] - E[x]².
+            $sum = 0.0; $sumSquares = 0.0
+            foreach ($value in $curve) { $sum += $value; $sumSquares += $value * $value }
+            [math]::Sqrt([math]::Max(0.0, $sumSquares / $curve.Length - [math]::Pow($sum / $curve.Length, 2)))
+        })
+        $stats = $spreads | Measure-Object -Average -Minimum -Maximum
+        foreach ($pair in @(@('mean_db', 'Average'), @('min_db', 'Minimum'), @('max_db', 'Maximum'))) {
+            if ([math]::Abs($group.sweep_spread.($pair[0]) - $stats.($pair[1])) -gt 0.00051) { throw "Sweep spread mismatch: $session $speaker" }
+        }
         foreach ($bin in @(0, 90, 179)) {
             $start = $low * [math]::Pow($high / $low, $bin / 180.0)
             $end = $low * [math]::Pow($high / $low, ($bin + 1) / 180.0)

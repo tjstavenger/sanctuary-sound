@@ -1,7 +1,15 @@
 // Run with Node.js: node tests/Test-Comparison.js
 const assert = require('node:assert/strict');
 const data = require('../webapp/comparison-data.json');
-const { chartSeries, chartBounds, frequencyRanges, restrictFrequencyRange, frequencyTicks } = require('../webapp/comparison.js');
+const { chartSeries, chartBounds, frequencyRanges, restrictFrequencyRange, frequencyTicks, sweepSummaryRows } = require('../webapp/comparison.js');
+
+for (const row of sweepSummaryRows(data)) {
+  for (const stats of [row.old, row.fresh]) {
+    assert.ok([stats.min_db, stats.mean_db, stats.max_db].every(Number.isFinite));
+    assert.ok(0 <= stats.min_db && stats.min_db <= stats.mean_db && stats.mean_db <= stats.max_db);
+  }
+  assert.equal(row.difference, row.fresh.mean_db - row.old.mean_db);
+}
 
 for (const speaker of ['L', 'R']) {
   for (const view of ['compare', 'old', 'new', 'difference']) {
