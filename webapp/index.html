@@ -6,6 +6,7 @@
   <title>Sanctuary Sound Explorer | Lord of Life</title>
   <link rel="stylesheet" href="styles.css">
   <script defer src="comparison.js"></script>
+  <script defer src="interpolation.js"></script>
   <script defer src="floor.js"></script>
 </head>
 <body>
@@ -58,11 +59,17 @@
     <label class="metric">Speaker <select id="floor-speaker"><option value="L">Left</option><option value="R">Right</option></select></label>
     <label class="metric">Measurement <select id="floor-metric"><option value="spl">Relative response</option><option value="c50_db">Clarity C50</option><option value="c80_db">Clarity C80</option><option value="t20_s">Decay T20</option></select></label>
     <label class="metric">Frequency <select id="floor-frequency"><option>500</option><option selected>1000</option><option>2000</option><option>4000</option><option>8000</option></select></label>
+    <label class="metric">Map display <select id="floor-mode"><option value="measured">Measured points</option><option value="estimated">Estimated heatmap</option></select></label>
   </div>
   <div class="floor-layout">
     <svg id="floor-map" viewBox="120 120 1250 1450" role="group" aria-label="Sanctuary floor plan, front at top">
+      <defs>
+        <clipPath id="floor-room-clip"><use href="#floor-room"/></clipPath>
+        <clipPath id="floor-hull-clip"><polygon id="floor-hull"/></clipPath>
+      </defs>
       <g class="floor-geometry" aria-hidden="true">
-        <path class="room" d="M 630,150 L 875,150 L 875,390 L 1245,760 L 1360,760 L 1360,1005 L 1245,1005 L 900,1340 L 900,1510 L 600,1510 L 600,1340 L 255,1005 L 145,1005 L 145,760 L 255,760 L 630,390 Z"/>
+        <path id="floor-room" class="room" d="M 630,150 L 875,150 L 875,390 L 1245,760 L 1360,760 L 1360,1005 L 1245,1005 L 900,1340 L 900,1510 L 600,1510 L 600,1340 L 255,1005 L 145,1005 L 145,760 L 255,760 L 630,390 Z"/>
+        <g clip-path="url(#floor-room-clip)"><g id="floor-heat" clip-path="url(#floor-hull-clip)"></g></g>
         <path class="landmark" d="M 650,438 L 855,438 L 900,480 L 900,570 L 855,612 L 650,612 L 610,570 L 610,480 Z"/>
         <text x="755" y="530">Altar</text>
         <text x="750" y="275">Sacristy</text>
@@ -80,9 +87,10 @@
       <p><strong>Front of sanctuary is at the top.</strong></p>
       <p>Numbers represent proposed locations. Select a number to inspect its measurement. Colors show the selected value at each point only.</p>
       <p id="floor-scale"></p>
+      <p id="floor-estimate-note" class="range-explanation" hidden>Estimated heatmap. Colors between markers are calculated from nearby points. Areas outside the measured boundary are left blank. Placement is still a preview.</p>
       <p id="floor-selection" aria-live="polite">Select a numbered point.</p>
       <details><summary>Values as a table</summary><div class="table-wrap"><table id="floor-table"><caption>Location preview values</caption><thead><tr><th>Point</th><th>Value</th></tr></thead><tbody></tbody></table></div></details>
-      <p class="floor-caption">The plan is a simplified outline based on the blueprint. Relative response uses the shared session reference and the nearest exported frequency sample. Clarity and decay use REW one-third-octave bands. Missing values are gray. No values are estimated between points.</p>
+      <p class="floor-caption">The plan is a simplified outline based on the blueprint. Relative response uses the shared session reference and the nearest exported frequency sample. Clarity and decay use REW one-third-octave bands. Missing values are gray. The optional heatmap estimates values between points.</p>
     </div>
   </div>
   <p id="floor-error" role="status"></p>

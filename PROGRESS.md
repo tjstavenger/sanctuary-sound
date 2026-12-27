@@ -1,38 +1,38 @@
-﻿# Project Progress
+# Project Progress
 
 ## Current status
 
-Milestones 0–3 are merged. Milestone 4 is in progress on
-`milestone/4-measured-floor-plan`. Review is pending.
+Milestones 0–4 are merged. Milestone 5 is on
+`milestone/5-optional-interpolation` for review.
 
 ## Last completed task
 
-Added a measured-point floor-plan preview with a simplified blueprint outline,
-speaker landmarks, selectable session, speaker, metric and frequency, keyboard
-selectable markers and a values table. The separate location file follows the
-annotated plan and the supplied location descriptions. The map uses individual
-measurement values and a common color scale. No interpolation is included.
+Added an optional estimated heatmap to the floor plan. Measured points remain
+the default and stay visible in both modes. The estimate uses inverse-distance
+weighting, clipped to the available points' convex hull and room outline.
+The display shares the measured view's color scale.
 
 ## Files changed
 
-- webapp/index.html, styles.css, floor.js, floor-locations.json, floor-data.json
-- processing/Build-FloorData.ps1, tests/Test-FloorData.ps1
-- docs/COMPARISON_WEBSITE.md, source-data/floorplan/locations.txt, PROGRESS.md
+- webapp/index.html, floor.js, interpolation.js
+- tests/Test-Interpolation.js, tests/Test-LocalSite.ps1
+- docs/COMPARISON_WEBSITE.md, PROGRESS.md
 
 ## Validation performed
 
-- Floor data generation and identity/coordinate checks passed.
+- Interpolation and comparison JavaScript checks passed using the available
+  JavaScript runtime.
+- Floor data, comparison data and local subdirectory/download checks passed.
 - Git whitespace check passed.
 
 ## Known issues / open questions
 
-The preview assumes numbered REW measurements refer to the same numbered
-positions for each session and speaker. Confirm this mapping before finalizing
-the map or enabling spatial differences. Marker coordinates are approximate
-from the annotated image. T20 screening does not validate the acoustic fit.
-No interpolation or deployment is configured.
+Measurement-to-location mapping and approximate marker placement still need
+user confirmation. The heatmap estimates numeric values between sparse points
+and cannot resolve local acoustic effects. No symmetry-assisted estimates or
+spatial difference map are included. Visual browser review remains useful.
 
 ## Next recommended task
 
-Confirm the numbered location mapping and marker placements with the user,
-then finalize Milestone 4 for review.
+Review the heatmap and confirm the location mapping and marker placements
+before merging Milestone 5.

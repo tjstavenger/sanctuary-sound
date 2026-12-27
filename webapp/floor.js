@@ -1,4 +1,4 @@
-/* Measured values at proposed plan positions. No spatial interpolation. */
+/* Measured values and optional spatial estimates at proposed plan positions. */
 function floorValue(record, metric, hz) {
   if (!record) return null;
   if (metric === 'spl') return record.spl[String(hz)] ?? null;
@@ -41,6 +41,35 @@ function renderFloor(plan, data) {
     const points = get('floor-points'), body = get('floor-table').tBodies[0];
     points.replaceChildren();
     body.replaceChildren();
+    const heat = get('floor-heat');
+    const estimated = get('floor-mode').value === 'estimated';
+    heat.replaceChildren();
+    get('floor-estimate-note').hidden = !estimated;
+    if (estimated) {
+      const samples = plan.points.map(point => ({
+        ...point,
+        value: floorValue(records.find(r => r.number === point.number), metric, hz)
+      })).filter(point => Number.isFinite(point.value));
+      const hull = floorHull(samples);
+      get('floor-hull').setAttribute('points', hull.map(p => p.x + ',' + p.y).join(' '));
+      if (hull.length) {
+        const step = 18;
+        const left = Math.floor(Math.min(...hull.map(p => p.x)) / step) * step;
+        const top = Math.floor(Math.min(...hull.map(p => p.y)) / step) * step;
+        const right = Math.max(...hull.map(p => p.x)), bottom = Math.max(...hull.map(p => p.y));
+        const cells = document.createDocumentFragment();
+        for (let y = top; y < bottom; y += step) {
+          for (let x = left; x < right; x += step) {
+            const value = floorEstimate(samples, x + step / 2, y + step / 2);
+            cells.append(make('rect', { x, y, width: step + 0.2, height: step + 0.2, fill: floorColor(value, low, high) }));
+          }
+        }
+        heat.append(cells);
+      } else {
+        get('floor-estimate-note').textContent = 'An estimated heatmap is unavailable with fewer than three non-collinear locations with values.';
+      }
+      if (hull.length) get('floor-estimate-note').textContent = 'Estimated heatmap. Colors between markers are calculated from nearby points. Areas outside the boundary of available measurements are left blank. Placement is still a preview.';
+    }
     const describe = (number, record, value) => 'Point ' + number + ' · ' + (record?.name ?? 'No matching measurement') + ' · ' + (value == null ? 'Unavailable' : value.toFixed(1) + ' ' + unit);
     const updateSelection = () => {
       const record = records.find(r => r.number === selected);

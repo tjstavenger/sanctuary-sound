@@ -61,7 +61,7 @@ combined. Averages can conceal variation between locations.
 
 C50 and C80 describe early versus late energy and cannot establish speech
 intelligibility. T20 extrapolates a portion of the decay and fit quality
-varies. The site does not show a floor plan or interpolation.
+varies. The floor plan offers a separate optional estimated view.
 
 ## Local checks
 
@@ -86,4 +86,30 @@ Relative response uses the nearest exported sample to each selected frequency
 and subtracts the shared session reference. C50, C80 and T20 use the selected
 REW band. T20 requires a positive value and absolute fit correlation of at
 least 0.95. Colors share a scale across sessions and speakers for the selected
-metric and frequency. Gray indicates unavailable data. No interpolation is used.
+metric and frequency. Gray indicates unavailable data. Measured points are the
+default display.
+
+## Optional spatial estimates
+
+The estimated view uses inverse-distance weighting with power 2 in the
+annotated plan's pixel coordinates. Each available point contributes in
+proportion to 1 / distance squared. At a measured coordinate its value is
+returned directly. The method is simple and gives nearby locations more
+influence with this sparse, irregular layout. It estimates the displayed
+numeric metric, including dB values, rather than modeling sound propagation.
+
+The surface is drawn on an 18-pixel grid and clipped to both the convex hull
+of available points and the room outline. No surface is shown when fewer than
+three non-collinear points have values. Missing points are excluded from the
+calculation and remain gray markers. The same color scale is used in both
+display modes and across sessions and speakers for the selected metric and
+frequency. Markers remain visible above the surface.
+
+The surface is a visual estimate, especially uncertain in gaps and near the
+boundary. It cannot capture local reflections or rapid frequency-dependent
+changes. The plan coordinates and measurement-to-location mapping remain
+provisional. No symmetry assumptions or spatial difference map are used.
+
+Run the JavaScript checks from the repository root with
+`node tests/Test-Interpolation.js` and `node tests/Test-Comparison.js` when
+Node.js is installed.
