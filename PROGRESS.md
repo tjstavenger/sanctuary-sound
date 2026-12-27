@@ -1,12 +1,11 @@
 # Project Progress
 
-This file is the handoff point between AI Coding Agent sessions. Update it at the end of every task.
-
 ## Current status
-- [ ] Source REW files added
-- [ ] Original floor plan added
-- [ ] Annotated floor plan added
-- [ ] Milestone 0: data audit
+
+- [x] Source REW files added
+- [x] Original floor plan added
+- [x] Annotated floor plan added
+- [ ] Milestone 0: data audit (REW cross-check pending)
 - [ ] Milestone 1: validated data extraction and processing
 - [ ] Milestone 2: first comparison website
 - [ ] Milestone 3: frequency exploration and explanations
@@ -16,19 +15,31 @@ This file is the handoff point between AI Coding Agent sessions. Update it at th
 - [ ] Milestone 7: GitHub Pages publication
 
 ## Last completed task
-Recorded user decisions on publishing, normalization, location mapping, frequency processing, subdirectory testing, and accessibility in docs/IMPLEMENTATION_PLAN.md.
+
+Started the source audit on the milestone branch. Recorded file hashes,
+header observations, candidate measurement names, export options and gaps.
+Original source files remain unchanged.
 
 ## Files changed
-docs/IMPLEMENTATION_PLAN.md, PROGRESS.md.
+
+- processing/Inventory-Mdat.ps1
+- docs/DATA_AUDIT.md
+- PROGRESS.md
 
 ## Validation performed
-Confirmed the decisions are recorded in the implementation plan. No website or data processing was implemented.
+
+Ran the inventory script successfully. It found 20 numbered name candidates
+per session and the excluded new-session far-field candidate. Compared
+reported hashes with independent PowerShell file hashes. No numeric REW
+extraction has been validated.
+
 ## Known issues / open questions
-- Actual `.mdat` contents and extractable fields have not yet been audited in this project.
-- Confirm whether individual SPL, Clarity, and RT60 data are available for all intended measurements.
-- Determine whether REW's stored measurement data includes reliable calibration/level metadata.
-- Need to map each numbered measurement to its exact physical location using the user's written chair-location descriptions and annotated floor plan.
-- Absolute playback/calibration level between sessions is unknown.
+
+- Candidate strings do not establish complete measurement objects or metrics.
+- REW cross-check and a reference export are still needed.
+- Playback level comparability and physical location mapping remain unresolved.
 
 ## Next recommended task
-Add the source files, then begin Milestone 0 in `docs/IMPLEMENTATION_PLAN.md`.
+
+Confirm the measurement list in REW and validate one frequency-response text
+export against its graph, recording settings and results in docs/DATA_AUDIT.md.
