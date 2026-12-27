@@ -42,17 +42,18 @@ identifiers and do not imply mirrored positions or confirmed physical mapping.
 `R Far Field Dec 26` was also found and must be excluded from spatial
 comparisons. This inventory intentionally does not enumerate averages or other
 objects. Confirm the measurement list in REW before treating these candidates
-as a complete parsed inventory.
+as a complete parsed inventory. The supplied REW text exports below confirm
+the numbered names and the excluded far-field name.
 
 ## Availability and extraction
 
 | Data | Evidence and status |
 | --- | --- |
-| SPL / frequency response | Field names observed. Numeric arrays, axes and units unvalidated. REW documents measured text export. |
+| SPL / frequency response | REW text exports supplied for all 41 named measurements. Frequency in Hz, SPL in dB and phase in degrees are present. |
 | Impulse response | REW documents IR text and WAV export. Availability in each source measurement remains unverified. |
 | Clarity C50/C80/D50 | Not validated. Check REW results or calculate from suitable validated IR with documented windows. |
 | Decay / RT | REW documents RT60 text export. Confirm available T20/T30/EDT values and decay quality in each measurement. |
-| Calibration and levels | A calibration-offset field name is visible. No evidence yet resolves cross-session playback level. |
+| Calibration and levels | Headers include target level and signal peak levels. These do not establish equal acoustic playback levels across sessions. |
 | Names and session metadata | Candidate names and file identities recorded above. Other metadata unvalidated. |
 
 No maintained standalone parser with demonstrated support for these files was
@@ -63,13 +64,34 @@ See [REW File Menu](https://www.roomeqwizard.com/help/help/html/file.html).
 The [REW API documentation](https://www.roomeqwizard.com/help/help/html/api.html)
 also describes measurement summaries, but no API extraction was tested.
 
-## Validation gate
+## REW export validation
 
-No numeric extraction has been cross-checked against REW yet. Open a source
-file in REW without saving over it, confirm names, and export one numbered
-measurement's frequency response using documented settings. Record REW version,
-units, frequency range, smoothing and export settings. Compare several exported
-points to the REW graph using the same settings. Check IR and RT exports
-separately where available. Keep a reference export and record discrepancies
-before selecting a processing pipeline. Request physical location confirmation
-before assigning coordinates. Avoid absolute loudness claims across sessions.
+The supplied files are in `source-data/rew/exports/`, grouped by session.
+Their headers identify REW V5.31.3, no smoothing, a 0.36621094 Hz frequency
+step and a 75 dB target level. The exports contain frequency, SPL and phase.
+The headers describe an acoustic timing reference. Phase is retained as
+exported and should not be assumed sufficient for predicting combined speakers.
+
+Run `.\processing\Test-RewExports.ps1` from the repository root in PowerShell.
+The check reads every data row, checks finite numeric values, increasing
+frequency, nonconstant phase, header names and no smoothing. It also checks
+the expected name set. All 41 files have 54,477 rows, from 50.170898 to
+19999.877930 Hz. Equal endpoints and row counts do not prove every frequency
+sample is identical across files. Check the complete grids before processing.
+
+Sample values read independently from the first data lines
+
+| Measurement | Hz | SPL dB | Phase degrees |
+| --- | ---: | ---: | ---: |
+| 1 L Jan 3 | 50.170898 | 73.088 | -117.4281 |
+| L 1 Dec 26 | 50.170898 | 54.314 | -81.8987 |
+
+The headers and sample values match the REW text exports. These exports are
+the recommended extraction input for frequency response. Preserve them and
+their provenance. No binary numeric decoder or independent graph comparison
+has been validated. Check REW graphs if independent confirmation is needed.
+The far-field export is retained for provenance and excluded from spatial data.
+
+IR, clarity and decay results still require separate exports and validation
+before use. Physical location mapping needs user confirmation. Avoid absolute
+loudness claims across sessions.
