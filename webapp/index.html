@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sanctuary Sound Explorer | Lord of Life</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="comparison.js"></script>
+</head>
+<body>
+  <header class="masthead"><div class="wrap brand"><span class="mark" aria-hidden="true">∿</span> Lord of Life <span class="divider">/</span> Sound Explorer</div></header>
+  <main class="wrap">
+    <section class="intro">
+      <p class="eyebrow">Sanctuary sound project</p>
+      <h1>Exploring our sanctuary sound</h1>
+      <p>Our sanctuary received a new sound system to help make speech clearer and sound more consistent across the seating area. Explore measurements taken before and after the replacement.</p>
+    </section>
+    <section class="panel" aria-labelledby="chart-heading">
+      <h2 id="chart-heading">Compare the measurements</h2>
+      <div class="controls">
+        <fieldset><legend>Speaker</legend><div class="choices">
+          <label><input type="radio" name="speaker" value="L" checked><span>Left</span></label>
+          <label><input type="radio" name="speaker" value="R"><span>Right</span></label>
+        </div></fieldset>
+        <fieldset><legend>View</legend><div class="choices">
+          <label><input type="radio" name="view" value="compare" checked><span>Compare</span></label>
+          <label><input type="radio" name="view" value="old"><span>Old</span></label>
+          <label><input type="radio" name="view" value="new"><span>New</span></label>
+          <label><input type="radio" name="view" value="difference"><span>Difference</span></label>
+        </div></fieldset>
+        <label class="metric">Measurement <select id="metric">
+          <option value="spl">Frequency response</option>
+          <option value="c50_db">Clarity · C50</option>
+          <option value="c80_db">Clarity · C80</option>
+          <option value="t20_s">Decay · T20</option>
+        </select></label>
+      </div>
+      <div id="chart-content" aria-live="polite">
+        <p id="explanation">Loading measurements…</p>
+        <div id="legend" class="legend"></div>
+        <div id="chart" class="chart"></div>
+      </div>
+      <details id="table-details"><summary>View chart values as a table</summary><div class="table-wrap"><table id="values"><caption>Values shown in the chart</caption><thead></thead><tbody></tbody></table></div></details>
+    </section>
+    <section class="notes" aria-labelledby="reading-heading">
+      <h2 id="reading-heading">How to read this</h2>
+      <p>Each line summarizes ten measurements for the selected speaker and session. The locations are not assumed to be paired. A session average can hide differences between seats.</p>
+      <p>Playback levels may have differed between sessions. Frequency response is adjusted by one shared reference per session to compare tonal shape. Differences cannot establish which system was louder.</p>
+      <details><summary>About clarity and decay</summary>
+        <p>C50 and C80 compare early and later sound using 50 and 80 millisecond windows. They are acoustic indicators and cannot tell us how well a listener understands speech. Noise, hearing and the speaker’s voice also matter.</p>
+        <p>T20 estimates reverberation time from a portion of the sound decay. Fit quality varies. Bands are shown only when all ten measurements have positive T20 and an absolute fit correlation of at least 0.95. This screening rule does not guarantee accuracy.</p>
+      </details>
+    </section>
+    <footer><h2>Explore the data</h2><p><a href="../docs/COMPARISON_WEBSITE.md">Chart methodology</a> · <a href="../docs/DATA_FORMAT.md">Data format</a> · <a href="../data/processed/measurements.json" download>Processed JSON</a> · <a href="../data/processed/measurements.csv" download>Measurement CSV</a> · <a href="../data/processed/decay-bands.csv" download>Decay CSV</a></p></footer>
+  </main>
+</body>
+</html>

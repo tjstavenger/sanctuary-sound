@@ -2,9 +2,29 @@
 
 A staged, static website project for exploring REW measurements from Lord of Life's old and new sanctuary loudspeaker systems.
 
+## Run the local comparison site on Windows 11
+
+From the repository root in PowerShell, run
+
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\processing\Serve-Comparison.ps1
+
+Open [the local comparison page](http://127.0.0.1:8000/sanctuary-sound/webapp/).
+Press Ctrl+C in PowerShell to stop the server. Use `-Port 8001` if port 8000
+is already in use. The server is intended for local preview only.
+
+The chart data is checked in. After rebuilding the processed measurements,
+regenerate it and run the data checks in separate PowerShell processes
+
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\processing\Build-ComparisonData.ps1
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\Test-ComparisonData.ps1
+
+If Node.js is installed, also run `node tests/Test-Comparison.js` to check
+the comparison calculations. See [chart methodology](docs/COMPARISON_WEBSITE.md)
+for the display calculations and limitations.
+
 The intended audience is the church sound team and interested congregation members. The experience should be simple and welcoming by default, with optional deeper technical explanations.
 
-## Before starting
+## Source files
 
 1. Copy the two original REW `.mdat` files into `source-data/rew/`.
 2. Copy the original, unannotated sanctuary blueprint into `source-data/floorplan/`.

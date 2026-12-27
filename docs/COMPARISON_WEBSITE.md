@@ -1,0 +1,50 @@
+# Comparison website methodology
+
+The local site reads the small checked-in `webapp/comparison-data.json`
+derived from `data/processed/measurements.json`. Rebuild it with
+`processing/Build-ComparisonData.ps1` after changing processed data.
+The source files and full processed curves remain available separately.
+
+## Frequency response
+
+The display divides the shared frequency grid into 180 equal log-frequency
+intervals. Within each interval it takes the arithmetic mean of the
+unsmoothed dB samples for each curve. It subtracts the session reference
+from the processed dataset, then averages the ten curves for each speaker
+and session with equal weight. The x coordinate is the geometric center
+of the interval. The final interval includes the last frequency sample.
+These display bins smooth fine detail and are not raw measurements.
+
+The reference is shared by both speakers within a session and is based on
+500–2000 Hz. Playback and calibration levels may differ, so these curves
+describe relative shape. Averaging dB values here summarizes curves and
+does not predict two speakers playing together.
+
+## Clarity and decay
+
+C50 and C80 are arithmetic means of the REW dB values in each one-third-octave
+band. T20 is the arithmetic mean of REW T20 values in seconds. A band is
+displayed only if all ten values are present. For T20, each value must also
+be positive with an absolute REW fit correlation of at least 0.95. This
+conservative display filter is a screening heuristic and does not validate
+the acoustic fit. Gaps indicate unavailable bands. REW's T60M is unavailable
+and is not displayed.
+
+## Differences and limitations
+
+Difference is the new session mean minus the old session mean at the same
+frequency or band. A difference is unavailable if either summary is missing.
+All views of a metric share vertical bounds across speakers and sessions,
+with symmetric bounds for differences. Measurements are summarized
+independently, without pairing numbered positions. Left and right are never
+combined. Averages can conceal variation between locations.
+
+C50 and C80 describe early versus late energy and cannot establish speech
+intelligibility. T20 extrapolates a portion of the decay and fit quality
+varies. The site does not show a floor plan or interpolation.
+
+## Local checks
+
+Run the commands in the README. The preview URL includes a repository-style
+subdirectory so relative links can be checked before the publication
+milestone. The preview server binds to the local loopback interface.
