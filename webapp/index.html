@@ -34,7 +34,14 @@
           <option value="c80_db">Clarity · C80</option>
           <option value="t20_s">Decay · T20</option>
         </select></label>
+        <label class="metric" id="range-control">Frequency range <select id="range">
+          <option value="all">Full range</option>
+          <option value="bass">Bass</option>
+          <option value="mid">Midrange</option>
+          <option value="treble">Treble</option>
+        </select></label>
       </div>
+      <p id="range-explanation" class="range-explanation" hidden></p>
       <div id="chart-content" aria-live="polite">
         <p id="explanation">Loading measurements…</p>
         <div id="legend" class="legend"></div>
@@ -46,9 +53,18 @@
       <h2 id="reading-heading">How to read this</h2>
       <p>Each line summarizes ten measurements for the selected speaker and session. The locations are not assumed to be paired. A session average can hide differences between seats.</p>
       <p>Playback levels may have differed between sessions. Frequency response is adjusted by one shared reference per session to compare tonal shape. Differences cannot establish which system was louder.</p>
-      <details><summary>About clarity and decay</summary>
+      <details><summary>About frequency ranges and speech</summary>
+        <p>Bass (below 250 Hz) contributes warmth and weight. Too much can sound boomy, while too little can sound thin.</p>
+        <p>Midrange (250–2,000 Hz) carries much of the body of voices and instruments. Too much can sound boxy or nasal, while too little can sound distant.</p>
+        <p>Treble (2,000 Hz and above) contributes brightness and detail. Too much can sound harsh, while too little can sound dull.</p>
+        <p>These are broad listening descriptions. Speech sounds spread across frequencies and change over time. Vowels and consonants both use multiple frequency regions, and letters do not correspond to single bands.</p>
+        <p>Read more in <a href="https://pubs.asha.org/doi/10.1044/2020_PERSP-20-00075">ASHA’s review of high-frequency speech energy</a>.</p>
+      </details>
+      <details><summary>About sound level, clarity and decay</summary>
+        <p>SPL means sound pressure level. Here, frequency response shows relative level at different frequencies after a shared session adjustment. It does not establish absolute loudness across sessions.</p>
         <p>C50 and C80 compare early and later sound using 50 and 80 millisecond windows. They are acoustic indicators and cannot tell us how well a listener understands speech. Noise, hearing and the speaker’s voice also matter.</p>
         <p>T20 estimates reverberation time from a portion of the sound decay. Fit quality varies. Bands are shown only when all ten measurements have positive T20 and an absolute fit correlation of at least 0.95. This screening rule does not guarantee accuracy.</p>
+        <p>See REW’s <a href="https://www.roomeqwizard.com/betahelp/help/html/graph_splphase.html">SPL and phase guide</a> and <a href="https://www.roomeqwizard.com/betahelp/help/html/graph_filteredir.html">filtered impulse response guide</a> for technical details.</p>
       </details>
     </section>
     <footer><h2>Explore the data</h2><p><a href="../docs/COMPARISON_WEBSITE.md">Chart methodology</a> · <a href="../docs/DATA_FORMAT.md">Data format</a> · <a href="../data/processed/measurements.json" download>Processed JSON</a> · <a href="../data/processed/measurements.csv" download>Measurement CSV</a> · <a href="../data/processed/decay-bands.csv" download>Decay CSV</a></p></footer>
