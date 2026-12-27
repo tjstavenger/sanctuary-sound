@@ -1,0 +1,1 @@
+Validated processed JSON and CSV files will be generated here during Milestone 1. Do not hand-edit generated outputs unless the processing workflow explicitly supports that. Record provenance and regenerate from source data when possible.
