@@ -1,4 +1,4 @@
-param([string]$ExportDirectory = (Join-Path $PSScriptRoot '../source-data/rew/exports'))
+param([string]$ExportDirectory = (Join-Path $PSScriptRoot '../source-data/rew/exports/spl'))
 
 $ErrorActionPreference = 'Stop'
 $culture = [Globalization.CultureInfo]::InvariantCulture
