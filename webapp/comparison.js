@@ -6,6 +6,33 @@ const metrics = {
   t20_s: { label: 'T20', unit: 's', explanation: 'T20 estimates the time for sound to decay using part of the measured decay.' }
 };
 const colors = { old: '#a45b25', new: '#176e65', difference: '#4659a0' };
+const frequencyRanges = {
+  all: { min: 0, max: Infinity, description: '' },
+  bass: { min: 0, max: 250, description: 'Bass, below 250 Hz, adds weight and warmth. Too much may sound boomy, and too little may sound thin.' },
+  mid: { min: 250, max: 2000, description: 'Midrange, 250 to below 2,000 Hz, carries much of the body of voices and instruments. Too much may sound boxy, and too little may sound distant.' },
+  treble: { min: 2000, max: Infinity, description: 'Treble, 2,000 Hz and above, adds brightness and detail. Too much may sound harsh, and too little may sound dull.' }
+};
+
+// Select existing display bins by their center frequency. No values are interpolated.
+function restrictFrequencyRange(result, range) {
+  const bounds = frequencyRanges[range] || frequencyRanges.all;
+  const indices = result.x.map((hz, i) => hz >= bounds.min && hz < bounds.max ? i : -1).filter(i => i >= 0);
+  return {
+    x: indices.map(i => result.x[i]),
+    series: result.series.map(item => ({ ...item, values: indices.map(i => item.values[i]) }))
+  };
+}
+
+function frequencyTicks(min, max, availableWidth) {
+  const candidates = [50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150, 4000, 5000, 6300, 8000, 10000, 12500, 16000, 20000];
+  const ticks = [];
+  let lastPosition = -Infinity;
+  candidates.filter(hz => hz >= min && hz <= max).forEach(hz => {
+    const position = Math.log(hz / min) / Math.log(max / min) * availableWidth;
+    if (position - lastPosition >= 48) { ticks.push(hz); lastPosition = position; }
+  });
+  return ticks;
+}
 
 function chartSeries(data, speaker, view, metric) {
   const values = session => metric === 'spl'
@@ -38,6 +65,7 @@ function chartBounds(data, view, metric) {
 function renderComparison(data) {
   const chart = document.querySelector('#chart');
   const metricControl = document.querySelector('#metric');
+  const rangeControl = document.querySelector('#range');
   const ns = 'http://www.w3.org/2000/svg';
   function element(tag, attrs, content) {
     const node = document.createElementNS(ns, tag);
@@ -49,7 +77,12 @@ function renderComparison(data) {
     const speaker = document.querySelector('input[name="speaker"]:checked').value;
     const view = document.querySelector('input[name="view"]:checked').value;
     const metric = metricControl.value;
-    const { x, series } = chartSeries(data, speaker, view, metric);
+    const range = metric === 'spl' ? rangeControl.value : 'all';
+    document.querySelector('#range-control').hidden = metric !== 'spl';
+    const rangeExplanation = document.querySelector('#range-explanation');
+    rangeExplanation.textContent = frequencyRanges[range].description;
+    rangeExplanation.hidden = !frequencyRanges[range].description;
+    const { x, series } = restrictFrequencyRange(chartSeries(data, speaker, view, metric), range);
     const [low, high] = chartBounds(data, view, metric);
     const width = Math.max(260, Math.round(chart.clientWidth));
     const height = width < 520 ? 310 : 370;
@@ -65,8 +98,7 @@ function renderComparison(data) {
       svg.append(element('line', { x1: left, x2: right, y1: y, y2: y, class: 'grid' }));
       svg.append(element('text', { x: left - 8, y: y + 4, 'text-anchor': 'end', class: 'axis-label' }, Number(value.toFixed(2))));
     }
-    const ticks = (width < 520 ? [63, 250, 1000, 4000, 16000] : [63, 125, 250, 500, 1000, 2000, 4000, 8000, 16000])
-      .filter(value => value >= xMin && value <= xMax);
+    const ticks = frequencyTicks(xMin, xMax, right - left);
     ticks.forEach(value => {
       const px = sx(value);
       svg.append(element('line', { x1: px, x2: px, y1: top, y2: bottom, class: 'grid' }));
@@ -128,5 +160,5 @@ if (typeof document !== 'undefined') {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { chartSeries, chartBounds };
+  module.exports = { chartSeries, chartBounds, frequencyRanges, restrictFrequencyRange, frequencyTicks };
 }

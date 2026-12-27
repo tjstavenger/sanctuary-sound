@@ -25,6 +25,7 @@ legend, .metric { font-size: .85rem; font-weight: 650; color: #345057; margin-bo
 .choices input:focus-visible + span, :focus-visible { outline: 3px solid #a45a15; outline-offset: 3px; }
 select { margin-top: 5px; min-height: 42px; max-width: 100%; }
 .legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: .9rem; margin: 8px 0; }
+.range-explanation { padding: 10px 14px; border-left: 3px solid #397268; background: #f0f6f2; border-radius: 3px; }
 .legend span { display: inline-flex; align-items: center; gap: 7px; }
 .swatch { width: 23px; height: 3px; display: inline-block; background: var(--series); }
 .chart { width: 100%; }

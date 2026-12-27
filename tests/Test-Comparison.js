@@ -1,9 +1,27 @@
 // Run with Node.js: node tests/Test-Comparison.js
 const assert = require('node:assert/strict');
 const data = require('../webapp/comparison-data.json');
-const { chartSeries, chartBounds } = require('../webapp/comparison.js');
+const { chartSeries, chartBounds, frequencyRanges, restrictFrequencyRange, frequencyTicks } = require('../webapp/comparison.js');
 
 for (const speaker of ['L', 'R']) {
+  for (const view of ['compare', 'old', 'new', 'difference']) {
+    const full = chartSeries(data, speaker, view, 'spl');
+    assert.deepEqual(restrictFrequencyRange(full, 'all'), full);
+    const parts = ['bass', 'mid', 'treble'].map(range => restrictFrequencyRange(full, range));
+    assert.deepEqual(parts.flatMap(part => part.x), full.x);
+    full.series.forEach((series, i) => {
+      assert.deepEqual(parts.flatMap(part => part.series[i].values), series.values);
+    });
+    for (const range of ['bass', 'mid', 'treble']) {
+      const part = restrictFrequencyRange(full, range);
+      const { min, max } = frequencyRanges[range];
+      assert.ok(part.x.length > 1 && part.x.every(hz => hz >= min && hz < max));
+      for (const width of [190, 700]) {
+        const ticks = frequencyTicks(part.x[0], part.x.at(-1), width);
+        assert.ok(ticks.length > 0 && ticks.every(hz => hz >= part.x[0] && hz <= part.x.at(-1)));
+      }
+    }
+  }
   for (const metric of ['spl', 'c50_db', 'c80_db', 't20_s']) {
     const old = chartSeries(data, speaker, 'old', metric);
     const fresh = chartSeries(data, speaker, 'new', metric);

@@ -20,6 +20,26 @@ The reference is shared by both speakers within a session and is based on
 describe relative shape. Averaging dB values here summarizes curves and
 does not predict two speakers playing together.
 
+## Optional frequency exploration
+
+The frequency-response chart can display the full range or one of three
+teaching ranges. Bass is below 250 Hz, midrange is 250 Hz to below 2,000 Hz,
+and treble is 2,000 Hz and above. These are convenient listening categories,
+not standardized acoustic bands. The available measurement range limits the
+display. Selection uses the existing display-bin center frequencies, so no
+new measurements or interpolated values are introduced. The vertical scale
+stays fixed across range selections for a given view type.
+
+Bass can contribute warmth and weight, midrange the body of voices and
+instruments, and treble brightness and detail. Descriptions of excess and
+deficiency are qualitative and depend on the source, room and listener.
+Speech sounds span frequencies and change over time. Individual letters
+cannot be assigned to one band. See the
+[ASHA review of high-frequency speech energy](https://pubs.asha.org/doi/10.1044/2020_PERSP-20-00075).
+The [REW SPL and phase guide](https://www.roomeqwizard.com/betahelp/help/html/graph_splphase.html)
+and [filtered impulse response guide](https://www.roomeqwizard.com/betahelp/help/html/graph_filteredir.html)
+describe the measurement views and decay analysis.
+
 ## Clarity and decay
 
 C50 and C80 are arithmetic means of the REW dB values in each one-third-octave
