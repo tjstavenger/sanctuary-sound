@@ -22,6 +22,17 @@ If Node.js is installed, also run `node tests/Test-Comparison.js` to check
 the comparison calculations. See [chart methodology](docs/COMPARISON_WEBSITE.md)
 for the display calculations and limitations.
 
+## Build for GitHub Pages
+
+From the repository root in PowerShell, run
+
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\processing\Build-Pages.ps1
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\Test-PagesBuild.ps1 -ExistingBuildDirectory .\dist\pages
+
+The build requires a new output directory. See [publication and maintenance](docs/PUBLICATION.md)
+for release approval, GitHub settings, data updates and redeployment. Read
+`AGENTS.md` and `PROGRESS.md` before resuming work.
+
 The intended audience is the church sound team and interested congregation members. The experience should be simple and welcoming by default, with optional deeper technical explanations.
 
 ## Source files

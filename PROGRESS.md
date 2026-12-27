@@ -2,43 +2,39 @@
 
 ## Current status
 
-Milestones 0–5 are merged. Milestone 6 is in progress on
-`milestone/6-sweep-variability`.
+Milestones 0–6 are merged. Milestone 7 is in progress on
+`milestone/7-publication-handoff`. Publication awaits user review and merge
+approval.
 
 ## Last completed task
 
-Added an optional within-sweep spread summary. It calculates the population
-standard deviation across 180 log-frequency bins for each sweep, then reports
-the mean and range of the ten deviations separately for each speaker and
-session. The table also shows the new-minus-old mean difference.
-
-Added labeled dashed outlines for the four seating areas, traced from the
-annotated plan. The outlines are orientation aids and remain visible in both
-measured-point and estimated modes.
+Added a reproducible Pages package builder, publication checks and a GitHub
+Actions workflow. Pull requests build and validate the site. Deployment runs
+only from `main` after the build passes. Added original REW and floor-plan
+download links and documented Windows builds, data updates and release steps.
 
 ## Files changed
 
-- processing/Build-ComparisonData.ps1, webapp/comparison-data.json
-- webapp/index.html, webapp/comparison.js, webapp/styles.css
-- tests/Test-ComparisonData.ps1, tests/Test-Comparison.js
-- docs/ACOUSTIC_METHODOLOGY.md, docs/COMPARISON_WEBSITE.md, PROGRESS.md
+- processing/Build-Pages.ps1, tests/Test-PagesBuild.ps1
+- .github/workflows/pages.yml, webapp/index.html
+- README.md, docs/PUBLICATION.md, PROGRESS.md
 
 ## Validation performed
 
-- Comparison data build and independent variance check passed.
-- Comparison and interpolation JavaScript checks passed using the available
-  JavaScript runtime.
-- Floor data and local subdirectory/download checks passed.
+- Processed data, comparison data, floor data and local site PowerShell checks passed.
+- Comparison and interpolation JavaScript checks passed in the available JavaScript runtime.
+- Pages build checks passed, including repeat-build hashes, page links and selected source hashes.
 - Git whitespace check passed.
 
 ## Known issues / open questions
 
-The spread includes broad tonal tilt and detail retained by the display bins.
-It does not measure seat-to-seat variation or establish sound quality. Physical
-location mapping and marker placement still require user confirmation. Visual
-browser review of the new expandable summary remains useful.
+GitHub-hosted workflow and live Pages deployment remain unverified until the PR
+runs and an approved merge publishes it. Pages must be enabled with GitHub
+Actions as the source. Original MDAT metadata has not been fully decoded.
+Review the originals in REW for personal information before release. Floor-plan
+mapping remains provisional.
 
 ## Next recommended task
 
-Review the within-sweep summary and its interpretation before selecting a
-separate spatial-variability analysis for Milestone 6.
+Review the PR and public files, then enable Pages and approve the release when
+ready. Do not merge without user approval.
