@@ -1,12 +1,11 @@
 # Project Progress
 
-This file is the handoff point between AI Coding Agent sessions. Update it at the end of every task.
-
 ## Current status
-- [ ] Source REW files added
-- [ ] Original floor plan added
-- [ ] Annotated floor plan added
-- [ ] Milestone 0: data audit
+
+- [x] Source REW files added
+- [x] Original floor plan added
+- [x] Annotated floor plan added
+- [x] Milestone 0: data audit (SPL and RT60 export formats checked)
 - [ ] Milestone 1: validated data extraction and processing
 - [ ] Milestone 2: first comparison website
 - [ ] Milestone 3: frequency exploration and explanations
@@ -16,19 +15,38 @@ This file is the handoff point between AI Coding Agent sessions. Update it at th
 - [ ] Milestone 7: GitHub Pages publication
 
 ## Last completed task
-Recorded user decisions on publishing, normalization, location mapping, frequency processing, subdirectory testing, and accessibility in docs/IMPLEMENTATION_PLAN.md.
+
+Validated the supplied REW frequency-response and RT60 text exports.
+Updated paths for the SPL/RT60 folder organization. Original MDAT files
+remain unchanged.
 
 ## Files changed
-docs/IMPLEMENTATION_PLAN.md, PROGRESS.md.
+
+- processing/Inventory-Mdat.ps1
+- processing/Test-RewExports.ps1
+- processing/Test-RewRt60Exports.ps1
+- source-data/rew/exports/
+- docs/DATA_AUDIT.md
+- PROGRESS.md
 
 ## Validation performed
-Confirmed the decisions are recorded in the implementation plan. No website or data processing was implemented.
+
+Ran the inventory script successfully. It found 20 numbered name candidates
+per session and the excluded new-session far-field candidate. Compared
+reported hashes with independent PowerShell file hashes. Read all 41 REW text
+SPL exports and checked numeric columns, frequency ordering, phase variation,
+headers and expected names. Checked all 41 RT60 exports for names, columns,
+band counts and numeric fields. Compared example values with the REW text.
+
 ## Known issues / open questions
-- Actual `.mdat` contents and extractable fields have not yet been audited in this project.
-- Confirm whether individual SPL, Clarity, and RT60 data are available for all intended measurements.
-- Determine whether REW's stored measurement data includes reliable calibration/level metadata.
-- Need to map each numbered measurement to its exact physical location using the user's written chair-location descriptions and annotated floor plan.
-- Absolute playback/calibration level between sessions is unknown.
+
+- No binary numeric decoder or independent REW graph comparison was validated.
+- T60M is zero throughout and unavailable. Decay fit quality needs review
+  before displaying results. No independent impulse-response validation was done.
+- Full frequency-grid equality has not yet been checked.
+- Playback level comparability and physical location mapping remain unresolved.
 
 ## Next recommended task
-Add the source files, then begin Milestone 0 in `docs/IMPLEMENTATION_PLAN.md`.
+
+After review and merge approval, begin Milestone 1 with a reproducible
+frequency-response text importer and full frequency-grid checks.
