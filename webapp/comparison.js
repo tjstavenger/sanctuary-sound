@@ -62,6 +62,26 @@ function chartBounds(data, view, metric) {
   return [Math.floor(min / step) * step, Math.max(step, Math.ceil(max / step) * step)];
 }
 
+function sweepSummaryRows(data) {
+  return ['L', 'R'].map(speaker => {
+    const old = data.sessions.old[speaker].sweep_spread;
+    const fresh = data.sessions.new[speaker].sweep_spread;
+    return { speaker, old, fresh, difference: fresh.mean_db - old.mean_db };
+  });
+}
+
+function renderSweepSummary(data) {
+  const body = document.querySelector('#sweep-table tbody');
+  body.replaceChildren(...sweepSummaryRows(data).map(({ speaker, old, fresh, difference }) => {
+    const row = document.createElement('tr');
+    const format = stats => `${stats.mean_db.toFixed(1)} (${stats.min_db.toFixed(1)}–${stats.max_db.toFixed(1)})`;
+    [speaker === 'L' ? 'Left' : 'Right', format(old), format(fresh), difference.toFixed(1)].forEach(value => {
+      const cell = document.createElement('td'); cell.textContent = value; row.append(cell);
+    });
+    return row;
+  }));
+}
+
 function renderComparison(data) {
   const chart = document.querySelector('#chart');
   const metricControl = document.querySelector('#metric');
@@ -154,11 +174,12 @@ if (typeof document !== 'undefined') {
   }).then(data => {
     if (data.schema_version !== 1) throw new Error('Unsupported data');
     renderComparison(data);
+    renderSweepSummary(data);
   }).catch(() => {
     document.querySelector('#explanation').textContent = 'The chart data could not be loaded. Open this page through the local web server and try again.';
   });
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { chartSeries, chartBounds, frequencyRanges, restrictFrequencyRange, frequencyTicks };
+  module.exports = { chartSeries, chartBounds, frequencyRanges, restrictFrequencyRange, frequencyTicks, sweepSummaryRows };
 }

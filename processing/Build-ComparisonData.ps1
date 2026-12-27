@@ -27,6 +27,20 @@ foreach ($session in @('old', 'new')) {
         $spl = @(for ($i = 0; $i -lt $bins.Centers.Length; $i++) {
             [math]::Round(($curves | ForEach-Object { $_[$i] } | Measure-Object -Average).Average, 3)
         })
+        # Population standard deviation across equally weighted log-frequency bins,
+        # calculated for each sweep before summarizing across locations.
+        $sweepSpreads = @(foreach ($curve in $curves) {
+            $mean = ($curve | Measure-Object -Average).Average
+            $squares = 0.0
+            foreach ($value in $curve) { $squares += [math]::Pow($value - $mean, 2) }
+            [math]::Sqrt($squares / $curve.Length)
+        })
+        $spreadStats = $sweepSpreads | Measure-Object -Average -Minimum -Maximum
+        $sweepSpread = [ordered]@{
+            mean_db = [math]::Round($spreadStats.Average, 3)
+            min_db = [math]::Round($spreadStats.Minimum, 3)
+            max_db = [math]::Round($spreadStats.Maximum, 3)
+        }
         $bands = @($measurements[0].rew_metrics | Where-Object { $null -ne $_.band_hz } | ForEach-Object {
             $hz = $_.band_hz
             $rows = @($measurements | ForEach-Object { @($_.rew_metrics | Where-Object { $_.band_hz -eq $hz }) })
@@ -40,7 +54,7 @@ foreach ($session in @('old', 'new')) {
             }
             [pscustomobject]$entry
         })
-        $sessions[$session][$speaker] = [ordered]@{ count = 10; spl = $spl; bands = $bands }
+        $sessions[$session][$speaker] = [ordered]@{ count = 10; spl = $spl; bands = $bands; sweep_spread = $sweepSpread }
     }
 }
 $result = [ordered]@{ schema_version = 1; frequency_hz = @($bins.Centers); sessions = $sessions }

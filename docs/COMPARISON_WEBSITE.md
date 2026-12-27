@@ -20,6 +20,17 @@ The reference is shared by both speakers within a session and is based on
 describe relative shape. Averaging dB values here summarizes curves and
 does not predict two speakers playing together.
 
+## Within-sweep spread
+
+The optional summary calculates the population standard deviation across the
+180 unrounded display bins for each individual sweep. Bins receive equal weight.
+For each speaker and session, the dataset stores the mean, minimum and maximum
+of the ten deviations in dB, rounded to three decimals. The table displays one
+decimal and the new-minus-old difference of the stored means. This describes
+frequency variation within sweeps, including broad tonal tilt. It does not
+measure differences between seats or establish sound quality. Constant offsets
+do not affect the deviation.
+
 ## Optional frequency exploration
 
 The frequency-response chart can display the full range or one of three
@@ -79,6 +90,12 @@ right labels show the annotated speaker positions. The current preview assumes
 the same numbered location for each session and speaker. Confirm that mapping
 before treating placement as final. No difference map is shown because
 physical pairing has not been confirmed.
+
+Four dashed seating-area outlines are traced from the annotated plan in the
+same pixel coordinate system. They identify the left, left-center, right-center
+and right seating sections. They are orientation aids and do not establish
+measurement pairing or exact seating boundaries. The soundboard alcove lies
+outside the four sections.
 
 Rebuild with `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\processing\Build-FloorData.ps1`.
 Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\Test-FloorData.ps1`.
