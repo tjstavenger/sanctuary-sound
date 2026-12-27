@@ -1,56 +1,38 @@
-# Project Progress
+﻿# Project Progress
 
 ## Current status
 
-- [x] Source REW files and floor plans added
-- [x] Milestone 0: data audit
-- [x] Milestone 1: validated data extraction and processing
-- [x] Milestone 2: first comparison website (merged into main)
-- [x] Milestone 3: frequency exploration and explanations, ready for review
-- [ ] Milestone 4: measured-point floor-plan view
-- [ ] Milestone 5: interpolation
-- [ ] Milestone 6: advanced analysis and refinements
-- [ ] Milestone 7: GitHub Pages publication
-
-Milestone 3 is on `milestone/3-frequency-exploration`. Review and merge
-approval are pending.
+Milestones 0–3 are merged. Milestone 4 is in progress on
+`milestone/4-measured-floor-plan`. Review is pending.
 
 ## Last completed task
 
-Added optional bass, midrange and treble views to the frequency-response chart.
-The full range remains the default. Range descriptions explain common listening
-effects, and expandable sections explain speech frequency overlap, SPL, clarity
-and decay. Links point to REW guides and an ASHA speech review.
+Added a measured-point floor-plan preview with a simplified blueprint outline,
+speaker landmarks, selectable session, speaker, metric and frequency, keyboard
+selectable markers and a values table. The separate location file follows the
+annotated plan and the supplied location descriptions. The map uses individual
+measurement values and a common color scale. No interpolation is included.
 
 ## Files changed
 
-- `webapp/index.html`, `webapp/styles.css`, `webapp/comparison.js`
-- `tests/Test-Comparison.js`
-- `docs/COMPARISON_WEBSITE.md`
-- `PROGRESS.md`
+- webapp/index.html, styles.css, floor.js, floor-locations.json, floor-data.json
+- processing/Build-FloorData.ps1, tests/Test-FloorData.ps1
+- docs/COMPARISON_WEBSITE.md, source-data/floorplan/locations.txt, PROGRESS.md
 
 ## Validation performed
 
-- Comparison calculation and range-selection tests passed in the available
-  JavaScript runtime. The standalone Node.js command was unavailable locally.
-- PowerShell comparison-data checks passed.
-- PowerShell local subdirectory and download checks passed.
-- Git whitespace checks passed.
+- Floor data generation and identity/coordinate checks passed.
+- Git whitespace check passed.
 
 ## Known issues / open questions
 
-- The three ranges are teaching categories. The optional custom range was
-  omitted to keep the controls simple.
-- Location mapping awaits user confirmation. Numbered positions are not
-  assumed to be paired across sessions.
-- Playback levels may differ. Normalized SPL describes relative shape.
-- Chart bins and session averages hide fine detail and location variation.
-- T20 fit screening is heuristic. REW acoustic calculations and room
-  conditions have not been independently validated from impulse responses.
-- T60M is unavailable. No floor-plan view or interpolation exists.
-- Original MDAT files remain unchanged. Deployment is not configured.
+The preview assumes numbered REW measurements refer to the same numbered
+positions for each session and speaker. Confirm this mapping before finalizing
+the map or enabling spatial differences. Marker coordinates are approximate
+from the annotated image. T20 screening does not validate the acoustic fit.
+No interpolation or deployment is configured.
 
 ## Next recommended task
 
-Review Milestone 3 and approve its merge when ready. After merging, confirm
-the physical measurement locations before starting the Milestone 4 map.
+Confirm the numbered location mapping and marker placements with the user,
+then finalize Milestone 4 for review.

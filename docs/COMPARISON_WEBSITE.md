@@ -68,3 +68,22 @@ varies. The site does not show a floor plan or interpolation.
 Run the commands in the README. The preview URL includes a repository-style
 subdirectory so relative links can be checked before the publication
 milestone. The preview server binds to the local loopback interface.
+
+## Floor-plan placement preview
+
+The simplified SVG outline follows the original blueprint geometry and omits
+outdated seating. Coordinates in webapp/floor-locations.json use the annotated
+image's pixel coordinates, measured from its top left. The numbered locations
+follow source-data/floorplan/locations.txt and the annotated image. Left and
+right labels show the annotated speaker positions. The current preview assumes
+the same numbered location for each session and speaker. Confirm that mapping
+before treating placement as final. No difference map is shown because
+physical pairing has not been confirmed.
+
+Rebuild with `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\processing\Build-FloorData.ps1`.
+Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\Test-FloorData.ps1`.
+Relative response uses the nearest exported sample to each selected frequency
+and subtracts the shared session reference. C50, C80 and T20 use the selected
+REW band. T20 requires a positive value and absolute fit correlation of at
+least 0.95. Colors share a scale across sessions and speakers for the selected
+metric and frequency. Gray indicates unavailable data. No interpolation is used.

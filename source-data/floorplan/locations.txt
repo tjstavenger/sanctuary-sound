@@ -1,0 +1,10 @@
+1. Left section, wall, front (second row, second chair)
+2. Left section, wall, back (second row, second chair)
+3. Left center section, center, front (second row)
+4. Left center section, center, middle
+5. Left center section, center, back (last row)
+6. Right center section, center aisle, front (second row)
+7. Right center section, center aisle, middle
+8. Right center section, center aisle, back
+9. Right section, right aisle, middle
+10. Soundboard alcove
