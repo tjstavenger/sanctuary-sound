@@ -52,6 +52,8 @@ caption { text-align: left; padding: 8px; }
 .landmark { fill: #e3ebe5; stroke: #8ca29a; stroke-width: 5; }
 .floor-geometry text, #floor-speakers text { text-anchor: middle; font-size: 29px; fill: #344c49; }
 .floor-geometry .small-landmark { font-size: 23px; }
+.seating-outlines { fill: none; stroke: #415b80; stroke-width: 6; stroke-dasharray: 17 10; stroke-linejoin: round; }
+.seating-labels { fill: #304765; stroke: #fff; stroke-width: 6; paint-order: stroke; font-size: 22px; font-weight: 700; text-anchor: middle; }
 .floor-point { cursor: pointer; }
 .floor-point circle { stroke: #203e43; stroke-width: 5; }
 .floor-point text, #floor-speakers text { text-anchor: middle; dominant-baseline: central; font-size: 29px; font-weight: 700; pointer-events: none; }

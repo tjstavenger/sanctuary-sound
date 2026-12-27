@@ -91,6 +91,12 @@ the same numbered location for each session and speaker. Confirm that mapping
 before treating placement as final. No difference map is shown because
 physical pairing has not been confirmed.
 
+Four dashed seating-area outlines are traced from the annotated plan in the
+same pixel coordinate system. They identify the left, left-center, right-center
+and right seating sections. They are orientation aids and do not establish
+measurement pairing or exact seating boundaries. The soundboard alcove lies
+outside the four sections.
+
 Rebuild with `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\processing\Build-FloorData.ps1`.
 Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\Test-FloorData.ps1`.
 Relative response uses the nearest exported sample to each selected frequency
