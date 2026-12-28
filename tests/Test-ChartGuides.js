@@ -19,5 +19,10 @@ for (const label of ['About the L+R prediction', 'What does this chart tell me?'
 }
 assert.ok(map >= 0 && html.indexOf('What does this map tell me?') > map);
 assert.doesNotMatch(html, /combined-coverage/);
+assert.doesNotMatch(html, /proposed locations|Placement preview|Placement is still a preview|Location preview values/i);
+for (const metric of ['spl', 'c50_db', 'c80_db', 't20_s']) {
+  assert.match(floorGuide(metric), /measured location/);
+  assert.doesNotMatch(floorGuide(metric), /proposed location/);
+}
 assert.doesNotMatch(fs.readFileSync('webapp/comparison.js', 'utf8'), /Approved prediction coverage per bin/);
 console.log('Chart guide checks passed.');

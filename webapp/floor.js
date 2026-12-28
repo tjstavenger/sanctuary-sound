@@ -1,13 +1,13 @@
-/* Measured values and optional spatial estimates at proposed plan positions. */
+/* Measured values and optional spatial estimates at plan locations. */
 function floorGuide(metric, speaker = 'L', session = 'old') {
   if (speaker === 'LR') return 'These points are calculated predictions for identical mono input. ' +
     (session === 'difference' ? 'Compare only confirmed matching locations. ' : '') +
     'Interference can change rapidly between seats. Blue is lower and red is higher on the scale.';
   const descriptions = {
-    spl: 'Compare relative level at the selected frequency across proposed locations.',
-    c50_db: 'Compare sound in the first 50 milliseconds with later sound at each proposed location. Higher C50 means more early sound relative to late sound.',
-    c80_db: 'Compare sound in the first 80 milliseconds with later sound at each proposed location. Higher C80 means more early sound relative to late sound.',
-    t20_s: 'Compare how quickly sound fades at each proposed location. Higher T20 means sound lingers longer.'
+    spl: 'Compare relative level at the selected frequency across measured locations.',
+    c50_db: 'Compare sound in the first 50 milliseconds with later sound at each measured location. Higher C50 means more early sound relative to late sound.',
+    c80_db: 'Compare sound in the first 80 milliseconds with later sound at each measured location. Higher C80 means more early sound relative to late sound.',
+    t20_s: 'Compare how quickly sound fades at each measured location. Higher T20 means sound lingers longer.'
   };
   return (descriptions[metric] ?? '') + (session === 'difference' ? ' Differences use confirmed matching locations.' : '') +
     ' Blue is lower and red is higher on the scale.';
@@ -137,10 +137,10 @@ function renderFloor(plan, data, combined, bands) {
     limits.textContent = band ? 'Effective range: ' + band.effective_hz.map(n => Number(n.toFixed(2))).join('–') +
       ' Hz. Legend: band-average relative level (dB).' : '';
     get('floor-guide-text').textContent = band && speaker !== 'LR'
-      ? 'Compare the band-average relative level across proposed locations. ' +
+      ? 'Compare the band-average relative level across measured locations. ' +
         (session === 'difference' ? 'Differences use confirmed matching locations. ' : '') +
         'Blue is lower and red is higher on the scale.'
-      : (band ? 'Compare the band-average relative level across proposed locations. ' : '') + floorGuide(metric, speaker, session);
+      : (band ? 'Compare the band-average relative level across measured locations. ' : '') + floorGuide(metric, speaker, session);
     const unit = metric === 't20_s' ? 's' : 'dB';
     const valueAt = (point, view) => floorMapValue(plan, data, combined, point, view, speaker, metric, hz, bands);
     // Keep the same scale across sessions. Differences use symmetric bounds.
@@ -194,8 +194,7 @@ function renderFloor(plan, data, combined, bands) {
         get('floor-estimate-note').textContent = 'An estimated heatmap is unavailable with fewer than three non-collinear locations with values.';
       }
       if (hull.length) get('floor-estimate-note').textContent = 'Estimated heatmap across the marked seating areas. Colors use nearby points. Beyond the outermost points, estimates are less reliable. ' +
-        (speaker === 'LR' ? 'L+R interference can change rapidly between seats, making this surface especially uncertain. ' : '') +
-        (floorMappingConfirmed(plan) ? '' : 'Placement is still a preview.');
+        (speaker === 'LR' ? 'L+R interference can change rapidly between seats, making this surface especially uncertain.' : '');
     }
     const kind = (session === 'difference' ? 'Calculated difference' : speaker === 'LR' ? 'Calculated prediction' : 'Measured value') +
       (band ? ' · band average' : '');

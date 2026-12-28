@@ -75,7 +75,7 @@
     </section>
 <section class="panel floor-panel" aria-labelledby="floor-heading">
   <h2 id="floor-heading">Explore locations on the floor plan</h2>
-  <p id="placement-note">Placement preview. The numbered positions follow the annotated plan. The connection between each number and the REW measurements is awaiting confirmation.</p>
+  <p id="placement-note">Numbered points show where measurements were taken on the annotated plan. Matching locations across sessions requires separate confirmation.</p>
   <div class="controls" id="floor-controls">
     <label class="metric">Session <select id="floor-session"><option value="old">Old</option><option value="new">New</option><option value="difference" disabled>New − old</option></select></label>
     <label class="metric">Speaker <select id="floor-speaker"><option value="L">Left</option><option value="R">Right</option><option value="LR" selected>L+R predicted</option></select></label>
@@ -125,21 +125,21 @@
     <div class="floor-info">
       <p><strong>Front of sanctuary is at the top.</strong></p>
       <p>Dashed outlines mark the four seating areas shown on the annotated plan. The soundboard alcove is outside these areas.</p>
-        <p>Numbers represent proposed locations. Select a number to inspect its measurement. In measured-points mode, colors show values at each point only.</p>
+        <p>Numbers mark the measurement locations. Select a number to inspect its measurement. In measured-points mode, colors show values at each point only.</p>
       <p id="floor-scale"></p>
         <div id="floor-color-key" class="floor-color-legend" aria-label="Heatmap color legend">
           <div class="floor-color-key" aria-hidden="true"></div>
           <div class="floor-color-labels"><span id="floor-key-low"></span><span id="floor-key-mid"></span><span id="floor-key-high"></span></div>
         </div>
-        <p id="floor-estimate-note" class="range-explanation" hidden>Estimated heatmap across the marked seating areas. Beyond the outermost measurements, estimates are less reliable. Placement is still a preview.</p>
+        <p id="floor-estimate-note" class="range-explanation" hidden>Estimated heatmap across the marked seating areas. Beyond the outermost measurements, estimates are less reliable.</p>
       <p id="floor-selection" aria-live="polite">Select a numbered point.</p>
-      <details><summary>Values as a table</summary><div class="table-wrap"><table id="floor-table"><caption>Location preview values</caption><thead><tr><th>Point</th><th>Value</th></tr></thead><tbody></tbody></table></div></details>
+      <details><summary>Values as a table</summary><div class="table-wrap"><table id="floor-table"><caption>Measurement location values</caption><thead><tr><th>Point</th><th>Value</th></tr></thead><tbody></tbody></table></div></details>
       <p class="floor-caption">The plan is a simplified outline based on the blueprint. Individual response frequencies use the nearest exported sample or approved L+R display bin. Range summaries use the unsmoothed curves and the shared session reference. Clarity and decay use REW one-third-octave bands and are unavailable for L+R. Missing values are gray. The heatmap estimates values between and beyond points.</p>
     </div>
   </div>
   <div class="chart-guide">
     <strong>What does this map tell me?</strong>
-    <p id="floor-guide-text">Compare the relative level at the selected frequency across proposed locations. Blue is lower and red is higher on the scale.</p>
+    <p id="floor-guide-text">Compare the relative level at the selected frequency across measured locations. Blue is lower and red is higher on the scale.</p>
     <details><summary>About frequency ranges</summary>
       <p>Bass adds weight, midrange carries much of the body of voices, and treble adds brightness. These teaching bands end at 8,000 Hz; higher frequencies also contribute detail and are included in the full range where measured.</p>
       <p>Band colors show relative level averaged across frequency, with equal weight per octave. They describe coverage across a range, not actual speech or music loudness. Predicting program levels requires a source spectrum and calibrated playback levels.</p>

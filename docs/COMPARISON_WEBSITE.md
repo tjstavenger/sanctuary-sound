@@ -120,15 +120,15 @@ Run the commands in the README. The preview URL includes a repository-style
 subdirectory so relative links can be checked before the publication
 milestone. The preview server binds to the local loopback interface.
 
-## Floor-plan placement preview
+## Floor-plan measurement locations
 
 The simplified SVG outline follows the original blueprint geometry and omits
 outdated seating. Coordinates in webapp/floor-locations.json use the annotated
 image's pixel coordinates, measured from its top left. The numbered locations
 follow source-data/floorplan/locations.txt and the annotated image. Left and
-right labels show the annotated speaker positions. The current preview assumes
-the same numbered location for each session and speaker. Confirm that mapping
-before treating placement as final. The difference option remains disabled
+right labels show the annotated speaker positions. The numbered points mark
+actual measurement locations. The display currently uses the same numbered
+location for each session and speaker. The difference option remains disabled
 until physical mapping is confirmed.
 
 For a reviewed mapping, set `placement_status` and
@@ -180,8 +180,8 @@ selected metric and frequency. Markers remain visible above the surface.
 
 The surface is a visual estimate, especially uncertain in gaps and beyond
 the outermost measurements. It cannot capture local reflections or rapid frequency-dependent
-changes. The plan coordinates and measurement-to-location mapping remain
-provisional. No symmetry assumptions are used. Predicted L+R interference can
+changes. Cross-session measurement matching remains unconfirmed. No symmetry
+assumptions are used. Predicted L+R interference can
 change rapidly between seats, making its interpolated surface particularly
 uncertain. Spatial differences require confirmed mapping and values in both
 sessions. The current mapping remains unconfirmed.
