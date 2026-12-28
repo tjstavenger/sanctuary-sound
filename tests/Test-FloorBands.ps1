@@ -21,8 +21,12 @@ Near ([FloorBands]::Mean($axis,$db,100,200,60)) ([FloorBands]::Mean($axis,$db,10
 if ($null -ne [FloorBands]::Mean($axis,$db,900,1000,0)) { throw 'Out-of-range band accepted.' }
 $temp = Join-Path ([IO.Path]::GetTempPath()) ('floor-bands-' + [guid]::NewGuid().ToString('N') + '.json')
 try {
-    [FloorBands]::Build((Join-Path $root 'data/processed/measurements.json'),$temp,[string[]]@())
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root 'processing/Build-FloorBands.ps1') -OutputPath $temp
+    if ($LASTEXITCODE -ne 0) { throw 'Approved band build failed.' }
     if ((Get-FileHash $temp).Hash -ne (Get-FileHash (Join-Path $root 'webapp/floor-bands.json')).Hash) { throw 'Band build differs.' }
+    [FloorBands]::Build((Join-Path $root 'data/processed/measurements.json'),$temp,[string[]]@())
+    $unapproved = Get-Content -Raw $temp | ConvertFrom-Json
+    if (@($unapproved.records | Where-Object { $_.speaker -eq 'LR' -and $null -ne $_.values.full }).Count -ne 0) { throw 'Unapproved prediction exposed.' }
     # Exercise the calculation with an explicitly synthetic approval.
     [FloorBands]::Build((Join-Path $root 'data/processed/measurements.json'),$temp,[string[]]@('old-1:50:20000'))
     $data = Get-Content -Raw $temp | ConvertFrom-Json

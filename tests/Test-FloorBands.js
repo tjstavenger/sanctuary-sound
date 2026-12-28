@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { floorMapValue, floorBandValue } = require('../webapp/floor.js');
+const { floorHull } = require('../webapp/interpolation.js');
 const read = path => JSON.parse(fs.readFileSync(path, 'utf8').replace(/^\uFEFF/, ''));
 const bands = read('webapp/floor-bands.json');
 assert.deepEqual(bands.bands.map(b => b.id), ['bass', 'mid', 'treble', 'full']);
@@ -8,8 +9,19 @@ assert.ok(bands.bands[3].effective_hz[1] > 19000);
 assert.equal(bands.records.length, 60);
 for (const r of bands.records) {
   for (const b of bands.bands) {
-    if (r.speaker === 'LR') assert.equal(r.values[b.id], null);
-    else assert.ok(Number.isFinite(r.values[b.id]));
+    assert.ok(Number.isFinite(r.values[b.id]), `${r.session} ${r.speaker} ${r.number} ${b.id} missing`);
+  }
+}
+const actualPlan = read('webapp/floor-locations.json');
+const actualData = read('webapp/floor-data.json');
+const actualCombined = read('webapp/combined-data.json');
+for (const session of ['old', 'new']) {
+  for (const band of bands.bands) {
+    const samples = actualPlan.points.map(p => ({ ...p,
+      value: floorMapValue(actualPlan, actualData, actualCombined, p.number, session, 'LR', 'spl', band.id, bands)
+    })).filter(p => Number.isFinite(p.value));
+    assert.equal(samples.length, actualPlan.points.length);
+    assert.ok(floorHull(samples).length >= 3, `${session} ${band.id} heatmap lacks coverage`);
   }
 }
 const plan = { placement_status: 'unconfirmed', points: [{ number: 1 }],
