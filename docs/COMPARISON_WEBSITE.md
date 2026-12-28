@@ -216,7 +216,18 @@ coverage of those samples.
 L+R sums complex pressures on the original grid first and requires approval
 over the entire effective band. The same modeled-pair approval applies.
 
-The legend shows band-average relative level, not calibrated playback SPL.
+For SPL maps (individual frequencies and bands), the color scale is centered
+on the median of the available Old and New location values for the selected
+speaker and frequency selection. Each location in each session has equal
+weight. Yellow is 0 dB from this shared median. The endpoints are symmetric
+and extend to the most distant location value. Switching speaker or frequency
+recalculates the center and bounds. Interpolated and mirrored values do not
+contribute to the median or bounds. L+R uses only available approved predictions.
+Difference maps retain New minus Old in dB, centered at zero change. Other
+metrics retain their existing scales. Point labels and the table show values
+relative to the shared median on centered SPL maps.
+
+The underlying band values are relative levels, not calibrated playback SPL.
 These summaries describe coverage across a frequency range. Predicting speech
 or music levels requires a source spectrum and calibrated playback levels.
 Differences require confirmed physical matches and values in both sessions.

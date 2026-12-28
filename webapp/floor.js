@@ -80,6 +80,17 @@ function floorBounds(values, difference = false) {
   return difference ? [-limit, limit] : [Math.min(...valid), Math.max(...valid)];
 }
 
+// Center coverage on the typical measured location for this selection.
+// Both sessions share the center and bounds. Estimates never enter this list.
+function floorMedianScale(values) {
+  const sorted = values.filter(Number.isFinite).sort((a, b) => a - b);
+  if (!sorted.length) return null;
+  const mid = Math.floor(sorted.length / 2);
+  const median = sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+  const limit = Math.max(...sorted.map(value => Math.abs(value - median)));
+  return { median, low: -limit, high: limit };
+}
+
 // Mirror the opposite speaker's values across the assumed plan centerline.
 // Actual samples at the same position always take precedence.
 function floorSamples(plan, speaker, valueAt, useSymmetry = false) {
@@ -101,7 +112,7 @@ function floorSamples(plan, speaker, valueAt, useSymmetry = false) {
 
 function floorColor(value, low, high) {
   if (value == null) return '#c7cfcc';
-  const fraction = Math.max(0, Math.min(1, (value - low) / (high - low || 1)));
+  const fraction = high === low ? 0.5 : Math.max(0, Math.min(1, (value - low) / (high - low)));
   const stops = [[36, 89, 166], [49, 184, 198], [255, 224, 115], [242, 138, 56], [181, 31, 54]];
   const position = fraction * (stops.length - 1);
   const index = Math.min(Math.floor(position), stops.length - 2);
@@ -161,30 +172,39 @@ function renderFloor(plan, data, combined, bands) {
         'Blue is lower and red is higher on the scale.'
       : (band ? 'Compare the band-average relative level across measured locations. ' : '') + floorGuide(metric, speaker, session);
     const unit = metric === 't20_s' ? 's' : 'dB';
-    const valueAt = (point, view, side = speaker) => floorMapValue(plan, data, combined, point, view, side, metric, hz, bands);
+    const rawValueAt = (point, view, side = speaker) => floorMapValue(plan, data, combined, point, view, side, metric, hz, bands);
     const symmetryControl = get('floor-symmetry');
     symmetryControl.disabled = get('floor-mode').value !== 'estimated' || !Number.isFinite(plan.symmetry?.axis_x);
     const symmetry = symmetryControl.checked && !symmetryControl.disabled;
     get('floor-symmetry-note').hidden = !symmetry;
     // Keep the same scale across sessions. Differences use symmetric bounds.
-    const all = band ? plan.points.flatMap(p => (session === 'difference' ? ['difference'] : ['old', 'new'])
-      .flatMap(s => (symmetry && speaker !== 'LR' ? ['L', 'R'] : [speaker]).map(side => valueAt(p.number, s, side)))).filter(Number.isFinite) : session === 'difference'
+    const center = metric === 'spl' && session !== 'difference'
+      ? floorMedianScale(plan.points.flatMap(p => ['old', 'new'].map(s => rawValueAt(p.number, s)))) : null;
+    const all = metric === 'spl' && session !== 'difference' ? [] : band ? plan.points.flatMap(p => (session === 'difference' ? ['difference'] : ['old', 'new'])
+      .flatMap(s => (symmetry && speaker !== 'LR' ? ['L', 'R'] : [speaker]).map(side => rawValueAt(p.number, s, side)))).filter(Number.isFinite) : session === 'difference'
       ? plan.points.flatMap(p => ['L', 'R', 'LR'].map(s => floorMapValue(plan, data, combined, p.number, session, s, metric, hz))).filter(Number.isFinite)
       : speaker === 'LR'
-        ? plan.points.flatMap(p => ['old', 'new'].map(s => valueAt(p.number, s))).filter(Number.isFinite)
+        ? plan.points.flatMap(p => ['old', 'new'].map(s => rawValueAt(p.number, s))).filter(Number.isFinite)
         : data.records.map(r => floorValue(r, metric, hz)).filter(Number.isFinite);
-    const [low, high] = floorBounds(all, session === 'difference') ?? [0, 0];
-    get('floor-color-key').hidden = !all.length;
-    if (all.length) {
+    const valueAt = (point, view, side = speaker) => {
+      const value = rawValueAt(point, view, side);
+      return center && Number.isFinite(value) ? value - center.median : value;
+    };
+    const [low, high] = center ? [center.low, center.high] : floorBounds(all, session === 'difference') ?? [0, 0];
+    const hasScale = Boolean(center) || all.length > 0;
+    get('floor-color-key').hidden = !hasScale;
+    if (hasScale) {
       const label = value => value.toFixed(1) + ' ' + unit;
       get('floor-key-low').textContent = label(low);
       get('floor-key-mid').textContent = high === low ? '' : label((low + high) / 2);
       get('floor-key-high').textContent = high === low ? '' : label(high);
     }
-    get('floor-scale').textContent = all.length
-      ? (band ? (session === 'difference' ? 'Band-average relative level difference: ' : 'Band-average relative level: ') : 'Color scale: ') +
+    get('floor-scale').textContent = hasScale
+      ? (center ? 'Level from shared median: ' : band ? 'Band-average relative level difference: ' : 'Color scale: ') +
         low.toFixed(1) + ' to ' + high.toFixed(1) + ' ' + unit + ' (blue to red).'
       : speaker === 'LR' ? 'No approved L+R predictions are available for this selection.' : 'No values available.';
+    if (center) get('floor-guide-text').textContent += ' Yellow is the median of available Old and New locations for this selection. ' +
+      'Values show dB above or below that median. Both sessions use the same scale.';
     const points = get('floor-points'), body = get('floor-table').tBodies[0];
     points.replaceChildren();
     body.replaceChildren();
@@ -273,5 +293,5 @@ if (typeof document !== 'undefined') {
 }
 
 if (typeof module !== 'undefined' && module.exports) module.exports = {
-  floorValue, floorColor, floorGuide, floorMappingConfirmed, floorLocation, floorPrediction, floorMapValue, floorBounds, floorBandValue, floorSamples
+  floorValue, floorColor, floorGuide, floorMappingConfirmed, floorLocation, floorPrediction, floorMapValue, floorBounds, floorMedianScale, floorBandValue, floorSamples
 };

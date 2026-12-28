@@ -1,5 +1,28 @@
 # Project Progress
 
+## Median-centered SPL heatmap
+
+Centered the SPL heatmap on the pooled Old/New median for the selected speaker
+and frequency or band. Both sessions share symmetric bounds covering all
+available location values. Point labels and the legend show dB from the median.
+Mirrored and interpolated estimates do not influence the scale. Difference and
+other metric scales are unchanged.
+
+Files changed: webapp/floor.js, tests/Test-MedianScale.js,
+docs/COMPARISON_WEBSITE.md and PROGRESS.md.
+
+Validation: median scale, interpolation, symmetry, combined floor, floor band,
+chart guide, comparison and combined explorer JavaScript checks passed in the
+available JavaScript runtime. Floor data, floor bands, local site and Pages
+build checks passed. Git whitespace check passed.
+
+Limitations: the median describes available locations, and a hot spot can still
+stretch the scale. Colors cannot be compared directly after changing speaker or
+frequency. Browser interaction was not verified.
+
+Next recommended task: review the centered legend and point labels in the
+published map.
+
 ## Optional room symmetry for heatmaps
 
 Added a default-off room symmetry option to the estimated heatmap. It reflects
