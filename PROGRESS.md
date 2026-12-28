@@ -199,3 +199,21 @@ used a standalone preview with the same map code and data.
 ## Next recommended task
 
 Verify the seating heatmap on the published site after the merge.
+
+## Combined speaker Stage 2
+
+Added a deterministic derived-data builder for vector sum, RMS average and
+vector average. It combines raw samples before shared-reference normalization
+and display binning. The checked-in output includes source IDs, timing status,
+coverage, cancellation counts and relative power summaries. All predictions
+remain withheld from public use because physical timing is unconfirmed.
+
+Files changed: processing/CombinedDerived.cs, processing/Build-CombinedDerived.ps1,
+tests/Test-CombinedDerived.ps1, data/derived/combined-stage-2.json,
+docs/COMBINED_STAGE_2_DERIVED.md and PROGRESS.md.
+
+Validation: derived-data checks passed, including reproducibility, formula
+and error cases, coverage and REW example agreement. Stage 1 checks passed.
+No UI or source measurements changed. Physical timing and usable frequency
+ranges remain unconfirmed. Next recommended task: review timing and level
+evidence before authorizing any public L+R view.
