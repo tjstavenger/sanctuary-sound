@@ -29,4 +29,30 @@ function floorEstimate(points, x, y) {
   return count ? exact / count : weights ? weighted / weights : null;
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = { floorHull, floorEstimate };
+// The hull is convex and ordered by floorHull. Boundary points count as inside.
+function floorInsideHull(hull, x, y) {
+  if (hull.length < 3) return false;
+  let positive = false, negative = false;
+  for (let i = 0; i < hull.length; i++) {
+    const a = hull[i], b = hull[(i + 1) % hull.length];
+    const cross = (b.x - a.x) * (y - a.y) - (b.y - a.y) * (x - a.x);
+    if (cross > 1e-8) positive = true;
+    if (cross < -1e-8) negative = true;
+    if (positive && negative) return false;
+  }
+  return true;
+}
+
+// Markers take precedence over the estimated surface, even when a value is missing.
+function floorHoverResult(markers, samples, hull, x, y, inSeating, estimated) {
+  let nearest = null, distance = 28 ** 2;
+  for (const marker of markers) {
+    const d = (marker.x - x) ** 2 + (marker.y - y) ** 2;
+    if (d <= distance) { nearest = marker; distance = d; }
+  }
+  if (nearest) return { ...nearest };
+  if (!estimated || !inSeating || !hull.length) return null;
+  return { source: floorInsideHull(hull, x, y) ? 'estimated' : 'extrapolated', value: floorEstimate(samples, x, y) };
+}
+
+if (typeof module !== 'undefined' && module.exports) module.exports = { floorHull, floorEstimate, floorInsideHull, floorHoverResult };
