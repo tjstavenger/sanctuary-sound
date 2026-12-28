@@ -1,5 +1,29 @@
 # Project Progress
 
+## C50 and comparison chart scales
+
+Removed C80 from the chart and floor-map controls and their explanations.
+Original measurements and generated data remain unchanged. Comparison charts
+now fit the displayed values with padded, rounded vertical ticks. C50 includes
+a dashed 0 dB line for equal early and late energy. In Difference view, zero
+means no change in C50.
+
+Files changed: webapp/comparison.js, webapp/floor.js, webapp/index.html,
+webapp/styles.css, tests/Test-Comparison.js, tests/Test-ChartGuides.js,
+docs/COMPARISON_WEBSITE.md and PROGRESS.md.
+
+Validation: comparison, chart guide, combined explorer, combined floor,
+interpolation, floor bands, median scale and symmetry JavaScript checks passed
+in the available Node runtime. Local site and Pages build checks passed.
+Git whitespace checks passed.
+
+Limitations: browser layout has not been visually verified. C50 includes
+early reflections as well as direct sound. Vertical scales can change when
+the selection changes.
+
+Next recommended task: review the C50 zero line and chart readability on a
+small screen.
+
 ## Median-centered SPL heatmap
 
 Centered the SPL heatmap on the pooled Old/New median for the selected speaker

@@ -93,7 +93,7 @@ describe the measurement views and decay analysis.
 
 ## Clarity and decay
 
-C50 and C80 are arithmetic means of the REW dB values in each one-third-octave
+C50 is the arithmetic mean of the REW dB values in each one-third-octave
 band. T20 is the arithmetic mean of REW T20 values in seconds. A band is
 displayed only if all ten values are present. For T20, each value must also
 be positive with an absolute REW fit correlation of at least 0.95. This
@@ -105,12 +105,13 @@ and is not displayed.
 
 Difference is the new session mean minus the old session mean at the same
 frequency or band. A difference is unavailable if either summary is missing.
-All views of a metric share vertical bounds across speakers and sessions,
-with symmetric bounds for differences. Measurements are summarized
+The chart fits its vertical bounds to the displayed series, with rounded ticks
+and padding. C50 and difference views include zero. C50 has a dashed zero line
+for equal early and late energy, or no change in the Difference view. Measurements are summarized
 independently, without pairing numbered positions. Left and right are never
 combined. Averages can conceal variation between locations.
 
-C50 and C80 describe early versus late energy and cannot establish speech
+C50 describes early versus late energy and cannot establish speech
 intelligibility. T20 extrapolates a portion of the decay and fit quality
 varies. The floor plan defaults to an estimated heatmap and also offers measured points.
 
@@ -150,7 +151,7 @@ outside the four sections.
 Rebuild with `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\processing\Build-FloorData.ps1`.
 Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\Test-FloorData.ps1`.
 Relative response uses the nearest exported sample to each selected frequency
-and subtracts the shared session reference. C50, C80 and T20 use the selected
+and subtracts the shared session reference. C50 and T20 use the selected
 REW band. T20 requires a positive value and absolute fit correlation of at
 least 0.95. Colors share a scale across sessions and speakers for the selected
 metric and frequency. Gray indicates unavailable data. The estimated heatmap is
@@ -158,7 +159,7 @@ the default display. Circles show measured values. L+R squares show calculated
 predictions using the nearest log-frequency display bin from the approved
 projection, including its range and cancellation mask. These bins average
 relative dB samples and can differ from a single-frequency sample. Missing
-or unapproved predictions are gray. C50, C80 and T20 are unavailable for L+R
+or unapproved predictions are gray. C50 and T20 are unavailable for L+R
 until a combined impulse-response workflow is separately validated.
 
 ## Optional spatial estimates

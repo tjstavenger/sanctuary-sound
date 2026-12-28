@@ -35,7 +35,6 @@
         <label class="metric">Measurement <select id="metric">
           <option value="spl">Frequency response</option>
           <option value="c50_db">Clarity · C50</option>
-          <option value="c80_db">Clarity · C80</option>
           <option value="t20_s">Decay · T20</option>
         </select></label>
         <label class="metric" id="range-control">Frequency range <select id="range">
@@ -79,7 +78,7 @@
   <div class="controls" id="floor-controls">
     <label class="metric">Session <select id="floor-session"><option value="old">Old</option><option value="new">New</option><option value="difference" disabled>New − old</option></select></label>
     <label class="metric">Speaker <select id="floor-speaker"><option value="L">Left</option><option value="R">Right</option><option value="LR" selected>L+R predicted</option></select></label>
-    <label class="metric">Measurement <select id="floor-metric"><option value="spl">Relative response</option><option value="c50_db">Clarity C50</option><option value="c80_db">Clarity C80</option><option value="t20_s">Decay T20</option></select></label>
+    <label class="metric">Measurement <select id="floor-metric"><option value="spl">Relative response</option><option value="c50_db">Clarity C50</option><option value="t20_s">Decay T20</option></select></label>
     <label class="metric">Frequency or range <select id="floor-frequency"><optgroup label="Individual frequency"><option>500</option><option>1000</option><option>2000</option><option>4000</option><option>8000</option></optgroup><optgroup label="Relative response ranges"><option value="bass">Bass (50–250 Hz)</option><option value="mid">Midrange (250–2,000 Hz)</option><option value="treble">Treble (2,000–8,000 Hz)</option><option value="full" selected>Full Spectrum</option></optgroup></select></label>
     <label class="metric">Map display <select id="floor-mode"><option value="measured">Measured points</option><option value="estimated" selected>Estimated heatmap</option></select></label>
       <label class="metric"><span><input type="checkbox" id="floor-symmetry"> Use room symmetry</span></label>
@@ -167,7 +166,7 @@
       </details>
       <details><summary>About sound level, clarity and decay</summary>
         <p>SPL means sound pressure level. Here, frequency response shows relative level at different frequencies after a shared session adjustment. It does not establish absolute loudness across sessions.</p>
-        <p>C50 and C80 compare early and later sound using 50 and 80 millisecond windows. They are acoustic indicators and cannot tell us how well a listener understands speech. Noise, hearing and the speaker’s voice also matter.</p>
+        <p>C50 compares sound energy in the first 50 milliseconds with later energy. At 0 dB, these are equal. Early sound includes direct sound and early reflections. C50 cannot tell us how well a listener understands speech. Noise, hearing and the speaker’s voice also matter.</p>
         <p>T20 estimates reverberation time from a portion of the sound decay. Fit quality varies. Bands are shown only when all ten measurements have positive T20 and an absolute fit correlation of at least 0.95. This screening rule does not guarantee accuracy.</p>
         <p>See REW’s <a href="https://www.roomeqwizard.com/betahelp/help/html/graph_splphase.html">SPL and phase guide</a> and <a href="https://www.roomeqwizard.com/betahelp/help/html/graph_filteredir.html">filtered impulse response guide</a> for technical details.</p>
       </details>
