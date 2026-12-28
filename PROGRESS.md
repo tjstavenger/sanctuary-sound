@@ -1,5 +1,31 @@
 ﻿# Project Progress
 
+## Combined speaker Stage 5: frequency range maps
+
+Added bass, midrange, treble and full range selections to the floor map.
+Summaries use log frequency weighted linear power at each location before
+spatial estimation. The legend shows relative band level, and the controls
+show effective frequency limits. Individual frequency and REW metric views
+remain available. L+R requires approval for the whole band; spatial
+differences still require confirmed physical matches.
+
+Files changed: processing/FloorBands.cs, processing/Build-FloorBands.ps1,
+webapp/floor-bands.json, webapp/floor.js, webapp/index.html,
+processing/Build-Pages.ps1, tests/Test-FloorBands.ps1,
+tests/Test-FloorBands.js, tests/Test-LocalSite.ps1, tests/Test-PagesBuild.ps1,
+docs/COMPARISON_WEBSITE.md, .gitattributes and PROGRESS.md.
+
+Validation: band calculation and reproducibility, floor data, spatial
+JavaScript, local site, Pages build and Git whitespace checks passed.
+A standalone Chrome preview showed the bass heatmap and legend. The local
+HTTP preview could not be reached from Chrome. Keyboard and mobile layout
+review remain outstanding.
+
+Known limits: placement is provisional, no L+R pairs are approved, and
+band values do not predict calibrated speech or music levels.
+Next recommended task: review Stage 5 in the PR, including keyboard and
+mobile behavior. Await merge approval.
+
 ## Combined speaker Stage 4 — spatial views
 
 Added predicted L+R to the floor plan using the approved public projection.

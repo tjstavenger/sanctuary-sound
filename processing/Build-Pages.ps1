@@ -12,7 +12,7 @@ $files = @(
     'webapp/index.html', 'webapp/styles.css', 'webapp/comparison.js',
     'webapp/combined.js', 'webapp/combined-data.json',
     'webapp/interpolation.js', 'webapp/floor.js', 'webapp/comparison-data.json',
-    'webapp/floor-data.json', 'webapp/floor-locations.json',
+    'webapp/floor-data.json', 'webapp/floor-locations.json', 'webapp/floor-bands.json',
     'data/processed/measurements.json', 'data/processed/measurements.csv',
     'data/processed/decay-bands.csv',
     'source-data/rew/old-speakers-2026-01-03.mdat',

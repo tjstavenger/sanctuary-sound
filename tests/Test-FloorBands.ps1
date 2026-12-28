@@ -1,0 +1,38 @@
+$ErrorActionPreference = 'Stop'
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+Add-Type -Path @((Join-Path $root 'processing/CombinedDerived.cs'), (Join-Path $root 'processing/FloorBands.cs'))
+function Near([double]$Actual, [double]$Expected) {
+    if ([math]::Abs($Actual - $Expected) -gt 1e-9) { throw "Expected $Expected, got $Actual" }
+}
+$axis = [double[]]@(100, 200, 800)
+$constant = [double[]]@(70, 70, 70)
+Near ([FloorBands]::Mean($axis,$constant,100,800,60)) 10
+# Midpoints are sqrt(100*200) and sqrt(200*800); clip to the requested band.
+$db = [double[]]@(60, 70, 80)
+$low = 125.0; $high = 500.0
+$a = [math]::Sqrt(100*200); $b = [math]::Sqrt(200*800)
+$expected = 10*[math]::Log10(([math]::Log($a/$low)*1 + [math]::Log($b/$a)*10 + [math]::Log($high/$b)*100) / [math]::Log($high/$low))
+Near ([FloorBands]::Mean($axis,$db,$low,$high,60)) $expected
+Near ([FloorBands]::Mean($axis,$db,$low,$high,0) - 60) $expected
+if ($null -ne [FloorBands]::Mean($axis,[double[]]@(60,[double]::NaN,80),100,800,0)) { throw 'Missing sample accepted.' }
+if ($null -ne [FloorBands]::Mean($axis,[double[]]@([double]::NegativeInfinity,[double]::NegativeInfinity,[double]::NegativeInfinity),100,800,0)) { throw 'All-zero band accepted.' }
+Near ([FloorBands]::Mean([double[]]@(100,400),[double[]]@(0,[double]::NegativeInfinity),100,400,0)) (10*[math]::Log10(0.5))
+Near ([FloorBands]::Mean($axis,$db,100,200,60)) ([FloorBands]::Mean($axis,$db,100,200,0)-60)
+if ($null -ne [FloorBands]::Mean($axis,$db,900,1000,0)) { throw 'Out-of-range band accepted.' }
+$temp = Join-Path ([IO.Path]::GetTempPath()) ('floor-bands-' + [guid]::NewGuid().ToString('N') + '.json')
+try {
+    [FloorBands]::Build((Join-Path $root 'data/processed/measurements.json'),$temp,[string[]]@())
+    if ((Get-FileHash $temp).Hash -ne (Get-FileHash (Join-Path $root 'webapp/floor-bands.json')).Hash) { throw 'Band build differs.' }
+    # Exercise the calculation with an explicitly synthetic approval.
+    [FloorBands]::Build((Join-Path $root 'data/processed/measurements.json'),$temp,[string[]]@('old-1:50:20000'))
+    $data = Get-Content -Raw $temp | ConvertFrom-Json
+    $approved = $data.records | Where-Object { $_.session -eq 'old' -and $_.number -eq 1 -and $_.speaker -eq 'LR' }
+    if ($null -eq $approved.values.full -or $null -eq $approved.values.bass) { throw 'Approved band missing.' }
+    $other = $data.records | Where-Object { $_.session -eq 'new' -and $_.number -eq 1 -and $_.speaker -eq 'LR' }
+    if ($null -ne $other.values.full) { throw 'Unapproved prediction exposed.' }
+    [FloorBands]::Build((Join-Path $root 'data/processed/measurements.json'),$temp,[string[]]@('old-1:250:2000'))
+    $data = Get-Content -Raw $temp | ConvertFrom-Json
+    $approved = $data.records | Where-Object { $_.session -eq 'old' -and $_.number -eq 1 -and $_.speaker -eq 'LR' }
+    if ($null -eq $approved.values.mid -or $null -ne $approved.values.full -or $null -ne $approved.values.bass) { throw 'Range gate failed.' }
+} finally { if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp } }
+Write-Output 'Floor band calculation checks passed.'

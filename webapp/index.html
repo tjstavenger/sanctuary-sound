@@ -81,12 +81,17 @@
     <label class="metric">Session <select id="floor-session"><option value="old">Old</option><option value="new">New</option><option value="difference" disabled>New − old</option></select></label>
     <label class="metric">Speaker <select id="floor-speaker"><option value="L">Left</option><option value="R">Right</option><option value="LR">L+R predicted</option></select></label>
     <label class="metric">Measurement <select id="floor-metric"><option value="spl">Relative response</option><option value="c50_db">Clarity C50</option><option value="c80_db">Clarity C80</option><option value="t20_s">Decay T20</option></select></label>
-    <label class="metric">Frequency <select id="floor-frequency"><option>500</option><option selected>1000</option><option>2000</option><option>4000</option><option>8000</option></select></label>
+    <label class="metric">Frequency or range <select id="floor-frequency"><optgroup label="Individual frequency"><option>500</option><option selected>1000</option><option>2000</option><option>4000</option><option>8000</option></optgroup><optgroup label="Relative response ranges"><option value="bass">Bass (50–250 Hz)</option><option value="mid">Midrange (250–2,000 Hz)</option><option value="treble">Treble (2,000–8,000 Hz)</option><option value="full">Full measured range</option></optgroup></select></label>
     <label class="metric">Map display <select id="floor-mode"><option value="measured">Measured points</option><option value="estimated">Estimated heatmap</option></select></label>
   </div>
   <div class="chart-guide">
     <strong>What does this map tell me?</strong>
     <p id="floor-guide-text">Compare the relative level at the selected frequency across proposed locations. Blue is lower and red is higher on the scale.</p>
+    <details><summary>About frequency ranges</summary>
+      <p>Bass adds weight, midrange carries much of the body of voices, and treble adds brightness. These teaching bands end at 8,000 Hz; higher frequencies also contribute detail and are included in the full range where measured.</p>
+      <p>Band colors show relative level averaged across frequency, with equal weight per octave. They describe coverage across a range, not actual speech or music loudness. Predicting program levels requires a source spectrum and calibrated playback levels.</p>
+    </details>
+    <p id="floor-band-limits" hidden></p>
       <p>Circles show measured values. Squares show calculated predictions or differences. The heatmap estimates values between and beyond them.</p>
       <p>L+R points are calculated predictions for identical mono input. Interference can change rapidly between seats, making L+R heatmaps especially uncertain.</p>
   </div>
@@ -141,7 +146,7 @@
         <p id="floor-estimate-note" class="range-explanation" hidden>Estimated heatmap across the marked seating areas. Beyond the outermost measurements, estimates are less reliable. Placement is still a preview.</p>
       <p id="floor-selection" aria-live="polite">Select a numbered point.</p>
       <details><summary>Values as a table</summary><div class="table-wrap"><table id="floor-table"><caption>Location preview values</caption><thead><tr><th>Point</th><th>Value</th></tr></thead><tbody></tbody></table></div></details>
-      <p class="floor-caption">The plan is a simplified outline based on the blueprint. Measured relative response uses the shared session reference and the nearest exported sample. L+R uses the nearest approved display bin. Clarity and decay use REW one-third-octave bands and are unavailable for L+R. Missing values are gray. The optional heatmap estimates values between points.</p>
+      <p class="floor-caption">The plan is a simplified outline based on the blueprint. Individual response frequencies use the nearest exported sample or approved L+R display bin. Range summaries use the unsmoothed curves and the shared session reference. Clarity and decay use REW one-third-octave bands and are unavailable for L+R. Missing values are gray. The optional heatmap estimates values between points.</p>
     </div>
   </div>
   <p id="floor-error" role="status"></p>
