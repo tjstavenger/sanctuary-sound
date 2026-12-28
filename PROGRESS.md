@@ -1,5 +1,19 @@
 # Project Progress
 
+## Measurement display review
+
+Reviewed published chart samples against the checked-in projections and validated
+the processed data against the REW text exports. Documented normalization,
+binning, prediction and spatial-estimate limitations in
+`docs/MEASUREMENT_REVIEW.md`. No runtime or source data changed.
+
+Validation: processed-data, comparison-data, floor-data, floor-band and combined
+projection checks passed. Published left, right and L+R chart samples matched.
+Original MDAT hashes match the inventory; numeric contents remain unverified.
+
+Next recommended task: re-export representative measurements from the original
+MDAT files in REW for an independent numerical comparison.
+
 ## Seating-only heatmap calculations
 
 Restricted heatmap scales and spatial estimates to measurements inside the
