@@ -3,38 +3,36 @@
 ## Current status
 
 Milestones 0–7 are merged. PR #8 was approved and merged into main.
-GitHub Pages is published at https://tjstavenger.github.io/sanctuary-sound/.
+GitHub Pages was published at https://tjstavenger.github.io/sanctuary-sound/.
+The seating heatmap update is prepared on `fix/seating-heatmap-coverage` for the Pages workflow.
 
 ## Last completed task
 
-Added a reproducible Pages package builder, publication checks and a GitHub
-Actions workflow. Pull requests build and validate the site. Deployment runs
-only from `main` after the build passes. Added original REW and floor-plan
-download links and documented Windows builds, data updates and release steps.
+Extended the optional estimated heatmap across the four marked seating sections.
+The map retains measured markers and leaves aisles and other areas uncolored.
+Added a higher-contrast blue-to-red scale and a numeric legend that updates with
+the selected measurement. Estimates beyond the measured boundary are labeled
+as less reliable extrapolations.
 
 ## Files changed
 
-- processing/Build-Pages.ps1, tests/Test-PagesBuild.ps1
-- .github/workflows/pages.yml, webapp/index.html
-- README.md, docs/PUBLICATION.md, PROGRESS.md
+- webapp/floor.js, webapp/index.html, webapp/styles.css
+- tests/Test-Interpolation.js, docs/COMPARISON_WEBSITE.md, PROGRESS.md
 
 ## Validation performed
 
-- Processed data, comparison data, floor data and local site PowerShell checks passed.
-- Comparison and interpolation JavaScript checks passed in the available JavaScript runtime.
-- Pages build checks passed, including repeat-build hashes, page links and selected source hashes.
-- GitHub Actions release run 52190771625 passed. Live site and download HEAD requests returned HTTP 200.
+- Interpolation and comparison JavaScript checks passed in the available JavaScript runtime.
+- Floor data, local site and Pages build checks passed.
+- A standalone browser preview confirmed seating-section coverage and the legend.
 - Git whitespace check passed.
 
 ## Known issues / open questions
 
-The release workflow passed validation, build and deployment. The live site
-and public downloads returned HTTP 200. GitHub Actions reported Node.js 20
-deprecation warnings for some actions. Original MDAT metadata has not been
-fully decoded.
-Review new originals in REW for personal information before future releases. Floor-plan
-mapping remains provisional.
+Floor-plan placement remains provisional. Estimates beyond the measured region
+are especially uncertain. Original MDAT metadata has not been fully decoded.
+The local HTTP preview was unreachable from the browser, so visual verification
+used a standalone preview with the same map code and data.
 
 ## Next recommended task
 
-Review the live site and continue monitoring the Pages workflow on future changes.
+Verify the seating heatmap on the published site after the merge.
