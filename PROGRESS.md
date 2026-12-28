@@ -1,4 +1,19 @@
-﻿# Project Progress
+# Project Progress
+
+## Clarify measurement locations
+
+Updated the map labels and guides to identify the numbered points as actual
+measurement locations. Removed proposal and placement-preview wording.
+Cross-session matching remains separately gated on documented confirmation.
+
+Files changed: webapp/index.html, webapp/floor.js,
+docs/COMPARISON_WEBSITE.md, tests/Test-ChartGuides.js and PROGRESS.md.
+
+Validation: chart guide and combined floor JavaScript checks passed in the
+available Node runtime. Git whitespace checks passed. The standalone node
+command was unavailable in PowerShell. Browser layout was not checked.
+
+Next recommended task: review the map wording in the local preview.
 ## Default to the estimated heatmap
 
 The floor map now opens in Estimated heatmap mode. Measured points remains
