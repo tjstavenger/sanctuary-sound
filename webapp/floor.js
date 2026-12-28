@@ -1,15 +1,12 @@
 /* Measured values and optional spatial estimates at plan locations. */
 function floorGuide(metric, speaker = 'L', session = 'old') {
-  if (speaker === 'LR') return 'These points are calculated predictions for identical mono input. ' +
-    (session === 'difference' ? 'Compare only confirmed matching locations. ' : '') +
-    'Interference can change rapidly between seats. Blue is lower and red is higher on the scale.';
+  if (speaker === 'LR') return 'Squares show calculated predictions for identical mono input. Interference can change rapidly between seats.';
   const descriptions = {
-    spl: 'Compare relative level at the selected frequency across measured locations.',
-    c50_db: 'Compare sound in the first 50 milliseconds with later sound at each measured location. Higher C50 means more early sound relative to late sound.',
-    t20_s: 'Compare how quickly sound fades at each measured location. Higher T20 means sound lingers longer.'
+    spl: 'Compare relative sound levels across locations.',
+    c50_db: 'Higher C50 means more early sound relative to late sound.',
+    t20_s: 'Higher T20 means sound lingers longer.'
   };
-  return (descriptions[metric] ?? '') + (session === 'difference' ? ' Differences use confirmed matching locations.' : '') +
-    ' Blue is lower and red is higher on the scale.';
+  return (descriptions[metric] ?? '') + (session === 'difference' ? ' Differences use matching locations.' : '');
 }
 
 function floorValue(record, metric, hz) {
@@ -140,7 +137,6 @@ function renderFloor(plan, data, combined, bands) {
     return element;
   };
   const speakers = get('floor-speakers');
-  if (floorMappingConfirmed(plan)) get('placement-note').textContent = 'Numbered positions use the confirmed physical mapping.';
   Object.entries(plan.speakers).forEach(([name, point]) => {
     speakers.append(make('rect', { x: point.x - 22, y: point.y - 22, width: 44, height: 44, rx: 5, fill: '#d9e5f3', stroke: '#4659a0', 'stroke-width': 4 }));
     speakers.append(make('text', { x: point.x, y: point.y + 2, 'dominant-baseline': 'central' }, name));
@@ -202,8 +198,7 @@ function renderFloor(plan, data, combined, bands) {
       ? (center ? 'Level from shared median: ' : band ? 'Band-average relative level difference: ' : 'Color scale: ') +
         low.toFixed(1) + ' to ' + high.toFixed(1) + ' ' + unit + ' (blue to red).'
       : speaker === 'LR' ? 'No approved L+R predictions are available for this selection.' : 'No values available.';
-    if (center) get('floor-guide-text').textContent += ' Yellow is the median of available Old and New locations for this selection. ' +
-      'Values show dB above or below that median. Both sessions use the same scale.';
+    if (center) get('floor-guide-text').textContent += ' Yellow marks the shared Old/New median.';
     const points = get('floor-points'), body = get('floor-table').tBodies[0];
     points.replaceChildren();
     body.replaceChildren();
@@ -245,9 +240,8 @@ function renderFloor(plan, data, combined, bands) {
       } else {
         get('floor-estimate-note').textContent = 'An estimated heatmap is unavailable with fewer than three non-collinear locations with values.';
       }
-      if (hull.length) get('floor-estimate-note').textContent = 'Estimated heatmap across the marked seating areas. Colors use nearby points. Beyond the outermost points, estimates are less reliable. ' +
-        (symmetry ? 'Mirrored points are assumptions and do not add measurements. ' : '') +
-        (speaker === 'LR' ? 'L+R interference can change rapidly between seats, making this surface especially uncertain.' : '');
+      if (hull.length) get('floor-estimate-note').textContent = 'Colors between points are estimates. Values beyond measured locations are less reliable.' +
+        (speaker === 'LR' ? ' L+R interference can vary rapidly between seats.' : '');
     }
     const kind = (session === 'difference' ? 'Calculated difference' : speaker === 'LR' ? 'Calculated prediction' : 'Measured value') +
       (band ? ' · band average' : '');

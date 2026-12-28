@@ -26,8 +26,8 @@ legend, .metric { font-size: .85rem; font-weight: 650; color: #345057; margin-bo
 select { margin-top: 5px; min-height: 42px; max-width: 100%; }
 .legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: .9rem; margin: 8px 0; }
 .range-explanation { padding: 10px 14px; border-left: 3px solid #397268; background: #f0f6f2; border-radius: 3px; }
-.chart-guide { padding: 12px 16px; margin: 0 0 16px; border-left: 3px solid #397268; background: #f0f6f2; border-radius: 3px; }
-.chart-guide p { margin: 3px 0 0; }
+.chart-description { margin: 10px 0 4px; }
+.learn-link { font-size: .9rem; margin: 0 0 10px; }
 .legend span { display: inline-flex; align-items: center; gap: 7px; }
 .swatch { width: 23px; height: 3px; display: inline-block; background: var(--series); }
 .chart { width: 100%; }
@@ -36,7 +36,7 @@ select { margin-top: 5px; min-height: 42px; max-width: 100%; }
 .zero-line { stroke: #526563; stroke-width: 1.7; stroke-dasharray: 6 4; }
 .axis-label { fill: #42585e; font-size: 13px; }
 .series { fill: none; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
-.notes, footer { padding: 27px 0 10px; max-width: 800px; }
+footer { padding: 27px 0 10px; max-width: 800px; }
 footer { border-top: 1px solid #d6dfda; margin-top: 20px; padding-bottom: 32px; }
 details { margin-top: 12px; }
 summary { color: #245b53; cursor: pointer; font-weight: 600; }
@@ -62,7 +62,6 @@ caption { text-align: left; padding: 8px; }
 .floor-point text, #floor-speakers text { text-anchor: middle; dominant-baseline: central; font-size: 29px; font-weight: 700; pointer-events: none; }
 .floor-point:focus circle, .floor-point.selected circle,
 .floor-point:focus rect, .floor-point.selected rect { stroke: #b45309; stroke-width: 10; }
-.floor-caption { font-size: .9rem; color: #42585e; }
 .floor-color-legend { max-width: 300px; }
 .floor-color-key { height: 14px; border: 1px solid #805548; border-radius: 4px; background: linear-gradient(to right, #2459a6, #31b8c6 25%, #ffe073 50%, #f28a38 75%, #b51f36); }
 .floor-color-labels { display: flex; justify-content: space-between; gap: 4px; font-size: .8rem; color: #344c49; }

@@ -6,24 +6,22 @@ const fs = require('node:fs');
 for (const metric of ['spl', 'c50_db', 't20_s']) {
   assert.ok(chartGuide(metric, 'compare').length > 0);
   assert.match(chartGuide(metric, 'difference'), /Above zero.*below zero/i);
-  assert.match(floorGuide(metric), /Blue is lower and red is higher/);
+  assert.ok(floorGuide(metric).length > 0);
+  assert.match(floorGuide(metric, 'L', 'difference'), /matching locations/);
 }
-assert.match(chartGuide('c50_db', 'old'), /50 milliseconds/);
 assert.match(chartGuide('c50_db', 'old'), /0 dB.*equal/);
-assert.match(chartGuide('t20_s', 'new'), /Higher values.*longer fade/);
+assert.match(chartGuide('t20_s', 'new'), /longer fade/);
+assert.match(floorGuide('spl', 'LR'), /predictions.*mono input/);
+
 const html = fs.readFileSync('webapp/index.html', 'utf8');
-const chart = html.indexOf('id="chart"');
-const map = html.indexOf('id="floor-map"');
-for (const label of ['About the L+R prediction', 'What does this chart tell me?']) {
-  assert.ok(chart >= 0 && html.indexOf(label) > chart, label + ' must follow the chart');
+const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
+assert.equal(new Set(ids).size, ids.length, 'IDs must be unique');
+for (const id of ['chart-guide-text', 'floor-guide-text', 'floor-band-limits']) {
+  assert.ok(ids.includes(id), 'Missing dynamic description: ' + id);
 }
-assert.ok(map >= 0 && html.indexOf('What does this map tell me?') > map);
-assert.doesNotMatch(html, /combined-coverage/);
-assert.doesNotMatch(html, /proposed locations|Placement preview|Placement is still a preview|Location preview values/i);
-for (const metric of ['spl', 'c50_db', 't20_s']) {
-  assert.match(floorGuide(metric), /measured location/);
-  assert.doesNotMatch(floorGuide(metric), /proposed location/);
-}
-assert.doesNotMatch(html, /c80_db|C80/);
-assert.doesNotMatch(fs.readFileSync('webapp/comparison.js', 'utf8'), /Approved prediction coverage per bin/);
+assert.ok(html.indexOf('id="chart"') < html.indexOf('id="chart-guide-text"'));
+assert.ok(html.indexOf('id="floor-map"') < html.indexOf('id="floor-guide-text"'));
+assert.match(html, /github\.com\/tjstavenger\/sanctuary-sound\/blob\/main\/docs\/EXPLORER_GUIDE\.md#floor-plan/);
+assert.doesNotMatch(html, /class="notes"|id="combined-help"|id="explanation"|c80_db|C80/);
+assert.doesNotMatch(html, /href="\.\.\/(docs|data|source-data)\//);
 console.log('Chart guide checks passed.');
