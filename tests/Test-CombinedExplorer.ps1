@@ -12,6 +12,7 @@ try {
     $derived = Get-Content -Raw (Join-Path $root 'data/derived/combined-stage-2.json') | ConvertFrom-Json
     $report = Get-Content -Raw (Join-Path $root 'data/validation/combined-stage-1.json') | ConvertFrom-Json
     # Synthetic evidence tests the gate without changing the real report.
+    foreach ($pair in $derived.pairs) { $pair.public_prediction_allowed = $false }
     $derived.pairs[0].timing_status = 'pass'
     $derived.pairs[0].public_prediction_allowed = $true
     $report.pairs[0].status = 'pass'

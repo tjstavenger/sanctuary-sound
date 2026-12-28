@@ -1,5 +1,42 @@
 ﻿# Project Progress
 
+## Chart and map defaults
+
+Set the chart and floor map to L+R predicted and Full Spectrum on load.
+The map display mode remains Measured points until Estimated heatmap is selected.
+
+Files changed: webapp/index.html, tests/Test-CombinedExplorer.js and PROGRESS.md.
+Validation: chart and map default assertions and floor band checks passed.
+Next recommended task: review the defaults in the local site.
+
+## Combined speaker measurement review
+
+The operator accepted the 1.821 dB and 1.806 dB localized peaks and authorized
+using the two representative REW sums to check the calculation for all pairs.
+All 20 pairs now have modeled L+R predictions within the shared comparison
+range. Only location 1 in each session was compared directly with REW.
+Other pairs have source identity, hash and frequency-grid checks.
+
+Files changed: processing/CombinedValidation.cs, processing/CombinedDerived.cs,
+processing/Validate-CombinedPairs.ps1, data/validation/combined-review.json,
+data/validation/combined-stage-1.json, data/derived/combined-stage-2.json,
+webapp/combined-data.json, webapp/index.html, tests/Test-CombinedValidation.ps1,
+tests/Test-CombinedDerived.ps1, tests/Test-CombinedExplorer.ps1, README.md,
+docs/COMBINED_STAGE_1_VALIDATION.md, docs/COMBINED_STAGE_2_DERIVED.md,
+docs/COMBINED_SPEAKER_PLAN.md,
+docs/COMPARISON_WEBSITE.md and PROGRESS.md.
+
+Validation: audit, derived build and public projection completed with 20 pairs.
+Combined validation, derived and projection tests, floor band tests, local
+site checks, Pages build and link checks, six JavaScript tests and Git
+whitespace checks passed. Browser interaction was not checked.
+
+Known limits: individual REW comparisons exist only for the two reference
+pairs. Physical floor matching remains unconfirmed. Predictions assume coherent
+mono playback and unchanged timing, gain and polarity.
+
+Next recommended task: review the L+R views in the local site.
+
 ## Combined speaker Stage 5: frequency range maps
 
 Added bass, midrange, treble and full range selections to the floor map.

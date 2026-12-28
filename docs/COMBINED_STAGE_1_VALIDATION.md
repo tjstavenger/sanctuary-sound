@@ -33,11 +33,27 @@ difference divided by the sum of input magnitudes. It includes near-nulls.
 
 Flags are localized within the reported ranges, with maximum normalized
 errors 0.0759 and 0.0823 respectively. Their cause is unresolved. Both
-examples meet the numerical percentage target, but neither establishes
-shared physical timing and level. They are partial with no usable range
-approved. Other pairs fail the evidence gate until compared. Obtain REW
-window, timing, polarity and gain settings, confirm reference geometry, and
-collect additional representative A+B exports before approving ranges.
+examples meet the numerical percentage target. Physical timing and level
+were subsequently confirmed by the operator as described below.
+
+## Subsequent measurement review
+
+The measurement operator confirmed the measurements are valid and correct.
+For this review that confirmation is taken to cover the shared timing reference,
+unchanged microphone and reference geometry within each pair, consistent gain
+and polarity, and no independent impulse alignment. These are operator-reported
+conditions, rather than settings independently recovered from the exports.
+
+The operator explicitly accepted the largest recorded non-null discrepancies
+of 1.821 dB (old) and 1.806 dB (new) for this modeling purpose and audience.
+The cause of the localized flags remains unresolved. Location 1 in each
+session was checked directly from 50.170898 to 19999.877930 Hz. The operator
+then authorized applying the checked calculation to all other pairs without
+additional REW sum exports. Their source grids are checked against the
+reference grid. These predictions have not been independently compared with
+REW. Decisions and source hashes are recorded in
+data/validation/combined-review.json. The audit requires a new review if a
+source changes or the reference errors increase.
 
 ## Floor placement
 
@@ -46,4 +62,4 @@ Its coordinates are provisional. Within-session pairing does not confirm
 old/new physical matches. Confirm the annotated plan against session notes
 separately before enabling spatial differences.
 
-No derived public data or interface changes are made in this stage.
+Spatial differences still require confirmed physical matching.

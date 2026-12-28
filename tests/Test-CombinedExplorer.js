@@ -1,8 +1,17 @@
 // Run with Node.js: node tests/Test-CombinedExplorer.js
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const data = require('../webapp/combined-data.json');
 const comparison = require('../webapp/comparison-data.json');
 const { combinedSeries, combinedBounds } = require('../webapp/combined.js');
+const html = fs.readFileSync('webapp/index.html', 'utf8');
+const speakerRadios = [...html.matchAll(/<input\b[^>]*name="speaker"[^>]*>/g)].map(m => m[0]);
+assert.equal(speakerRadios.filter(radio => /\bchecked\b/.test(radio)).length, 1);
+assert.match(speakerRadios.find(radio => /\bchecked\b/.test(radio)), /value="LR"/);
+const select = id => html.match(new RegExp('<select id="' + id + '">([\\s\\S]*?)</select>'))[1];
+assert.match(select('range'), /<option value="all" selected>Full Spectrum<\/option>/);
+assert.match(select('floor-speaker'), /<option value="LR" selected>/);
+assert.match(select('floor-frequency'), /<option value="full" selected>Full Spectrum<\/option>/);
 assert.deepEqual(data.frequency_hz, comparison.frequency_hz);
 assert.equal(data.schema_version, 1);
 for (const pair of data.pairs) {

@@ -30,8 +30,10 @@ physical reference evidence and an approved frequency range. Only complete
 display intervals inside that range are included. Difference requires ten
 available locations in each session at the bin. This keeps the two summaries
 equally weighted over complete session populations. Coverage is shown in the
-chart controls area. No current pairs meet the evidence gate, so L+R is
-unavailable until further validation.
+chart controls area. Location 1 in each session was checked directly against
+REW. With operator confirmation, the validated calculation is applied to all
+20 pairs over the shared comparison range. Other pairs have not been
+individually compared with REW. Difference requires all ten locations in both sessions.
 
 The prediction assumes identical mono input, shared timing, unchanged gain
 and polarity, and linear behavior. Routing and room conditions can change
@@ -182,7 +184,7 @@ changes. The plan coordinates and measurement-to-location mapping remain
 provisional. No symmetry assumptions are used. Predicted L+R interference can
 change rapidly between seats, making its interpolated surface particularly
 uncertain. Spatial differences require confirmed mapping and values in both
-sessions. The current data has no approved L+R pairs or confirmed mapping.
+sessions. The current mapping remains unconfirmed.
 
 Run the JavaScript checks from the repository root with
 `node tests/Test-Interpolation.js` and `node tests/Test-Comparison.js` when
@@ -211,7 +213,7 @@ The generated band metadata records the effective limits and number of
 shared grid samples with positive weight. A numeric result requires full
 coverage of those samples.
 L+R sums complex pressures on the original grid first and requires approval
-over the entire effective band. No current pairs are approved.
+over the entire effective band. The same modeled-pair approval applies.
 
 The legend shows band-average relative level, not calibrated playback SPL.
 These summaries describe coverage across a frequency range. Predicting speech

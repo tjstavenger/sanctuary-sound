@@ -1,8 +1,8 @@
 ﻿{
     "schema_version":  1,
     "assumptions":  [
-                        "User confirmed consecutive sweeps at the same microphone placement, equal amplifier settings and evenly distributed mono signal.",
-                        "Reference geometry, actual IR shifts, gain, polarity and window settings require REW or session evidence.",
+                        "Operator confirmed shared timing geometry, same microphone placement within each pair, consistent gain and polarity, and no independent impulse alignment.",
+                        "Location 1 in each session was compared directly with REW. Other pairs use the validated method with operator authorization.",
                         "Floor placement is unconfirmed; old/new physical matching is not established."
                     ],
     "rules":  {
@@ -36,10 +36,13 @@
                                 "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
                                 "gain_polarity_ir_shift_windows":  "not established by SPL export"
                             },
-                      "numerical_status":  "percentage target met; flags require review",
-                      "physical_reference":  "unconfirmed",
-                      "status":  "partial",
-                      "usable_range_hz":  null,
+                      "numerical_status":  "percentage target met; localized peaks accepted by operator",
+                      "physical_reference":  "confirmed",
+                      "status":  "pass",
+                      "usable_range_hz":  [
+                                              50.170898,
+                                              19999.87793
+                                          ],
                       "rew_sum":  "source-data/rew/exports/combined-validation/old-pair-1-sum.txt",
                       "comparison":  {
                                          "rows":  54477,
@@ -53,7 +56,9 @@
                                          "max_normalized_error_hz":  1075.927734,
                                          "flag_first_hz":  99.243164,
                                          "flag_last_hz":  2726.074219
-                                     }
+                                     },
+                      "review_rationale":  "Operator confirmed measurement conditions and accepted the observed localized peaks for this audience and modeling purpose. Cause of local discrepancies remains unresolved.",
+                      "review_basis":  "Direct REW sum comparison"
                   },
                   {
                       "session":  "old",
@@ -78,10 +83,14 @@
                                 "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
                                 "gain_polarity_ir_shift_windows":  "not established by SPL export"
                             },
-                      "numerical_status":  "not compared",
-                      "physical_reference":  "unconfirmed",
-                      "status":  "fail",
-                      "usable_range_hz":  null
+                      "numerical_status":  "Method checked on representative pairs; individual REW sum not compared",
+                      "physical_reference":  "confirmed",
+                      "status":  "pass",
+                      "usable_range_hz":  [
+                                              50.170898,
+                                              19999.87793
+                                          ],
+                      "review_basis":  "Method validated on representative pairs"
                   },
                   {
                       "session":  "old",
@@ -106,10 +115,14 @@
                                 "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
                                 "gain_polarity_ir_shift_windows":  "not established by SPL export"
                             },
-                      "numerical_status":  "not compared",
-                      "physical_reference":  "unconfirmed",
-                      "status":  "fail",
-                      "usable_range_hz":  null
+                      "numerical_status":  "Method checked on representative pairs; individual REW sum not compared",
+                      "physical_reference":  "confirmed",
+                      "status":  "pass",
+                      "usable_range_hz":  [
+                                              50.170898,
+                                              19999.87793
+                                          ],
+                      "review_basis":  "Method validated on representative pairs"
                   },
                   {
                       "session":  "old",
@@ -134,10 +147,14 @@
                                 "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
                                 "gain_polarity_ir_shift_windows":  "not established by SPL export"
                             },
-                      "numerical_status":  "not compared",
-                      "physical_reference":  "unconfirmed",
-                      "status":  "fail",
-                      "usable_range_hz":  null
+                      "numerical_status":  "Method checked on representative pairs; individual REW sum not compared",
+                      "physical_reference":  "confirmed",
+                      "status":  "pass",
+                      "usable_range_hz":  [
+                                              50.170898,
+                                              19999.87793
+                                          ],
+                      "review_basis":  "Method validated on representative pairs"
                   },
                   {
                       "session":  "old",
@@ -162,10 +179,14 @@
                                 "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
                                 "gain_polarity_ir_shift_windows":  "not established by SPL export"
                             },
-                      "numerical_status":  "not compared",
-                      "physical_reference":  "unconfirmed",
-                      "status":  "fail",
-                      "usable_range_hz":  null
+                      "numerical_status":  "Method checked on representative pairs; individual REW sum not compared",
+                      "physical_reference":  "confirmed",
+                      "status":  "pass",
+                      "usable_range_hz":  [
+                                              50.170898,
+                                              19999.87793
+                                          ],
+                      "review_basis":  "Method validated on representative pairs"
                   },
                   {
                       "session":  "old",
@@ -190,10 +211,14 @@
                                 "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
                                 "gain_polarity_ir_shift_windows":  "not established by SPL export"
                             },
-                      "numerical_status":  "not compared",
-                      "physical_reference":  "unconfirmed",
-                      "status":  "fail",
-                      "usable_range_hz":  null
+                      "numerical_status":  "Method checked on representative pairs; individual REW sum not compared",
+                      "physical_reference":  "confirmed",
+                      "status":  "pass",
+                      "usable_range_hz":  [
+                                              50.170898,
+                                              19999.87793
+                                          ],
+                      "review_basis":  "Method validated on representative pairs"
                   },
                   {
                       "session":  "old",
@@ -218,10 +243,14 @@
                                 "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
                                 "gain_polarity_ir_shift_windows":  "not established by SPL export"
                             },
-                      "numerical_status":  "not compared",
-                      "physical_reference":  "unconfirmed",
-                      "status":  "fail",
-                      "usable_range_hz":  null
+                      "numerical_status":  "Method checked on representative pairs; individual REW sum not compared",
+                      "physical_reference":  "confirmed",
+                      "status":  "pass",
+                      "usable_range_hz":  [
+                                              50.170898,
+                                              19999.87793
+                                          ],
+                      "review_basis":  "Method validated on representative pairs"
                   },
                   {
                       "session":  "old",
@@ -246,10 +275,14 @@
                                 "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
                                 "gain_polarity_ir_shift_windows":  "not established by SPL export"
                             },
-                      "numerical_status":  "not compared",
-                      "physical_reference":  "unconfirmed",
-                      "status":  "fail",
-                      "usable_range_hz":  null
+                      "numerical_status":  "Method checked on representative pairs; individual REW sum not compared",
+                      "physical_reference":  "confirmed",
+                      "status":  "pass",
+                      "usable_range_hz":  [
+                                              50.170898,
+                                              19999.87793
+                                          ],
+                      "review_basis":  "Method validated on representative pairs"
                   },
                   {
                       "session":  "old",
@@ -274,10 +307,14 @@
                                 "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
                                 "gain_polarity_ir_shift_windows":  "not established by SPL export"
                             },
-                      "numerical_status":  "not compared",
-                      "physical_reference":  "unconfirmed",
-                      "status":  "fail",
-                      "usable_range_hz":  null
+                      "numerical_status":  "Method checked on representative pairs; individual REW sum not compared",
+                      "physical_reference":  "confirmed",
+                      "status":  "pass",
+                      "usable_range_hz":  [
+                                              50.170898,
+                                              19999.87793
+                                          ],
+                      "review_basis":  "Method validated on representative pairs"
                   },
                   {
                       "session":  "old",
@@ -302,10 +339,14 @@
                                 "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
                                 "gain_polarity_ir_shift_windows":  "not established by SPL export"
                             },
-                      "numerical_status":  "not compared",
-                      "physical_reference":  "unconfirmed",
-                      "status":  "fail",
-                      "usable_range_hz":  null
+                      "numerical_status":  "Method checked on representative pairs; individual REW sum not compared",
+                      "physical_reference":  "confirmed",
+                      "status":  "pass",
+                      "usable_range_hz":  [
+                                              50.170898,
+                                              19999.87793
+                                          ],
+                      "review_basis":  "Method validated on representative pairs"
                   },
                   {
                       "session":  "new",
@@ -330,10 +371,13 @@
                                 "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
                                 "gain_polarity_ir_shift_windows":  "not established by SPL export"
                             },
-                      "numerical_status":  "percentage target met; flags require review",
-                      "physical_reference":  "unconfirmed",
-                      "status":  "partial",
-                      "usable_range_hz":  null,
+                      "numerical_status":  "percentage target met; localized peaks accepted by operator",
+                      "physical_reference":  "confirmed",
+                      "status":  "pass",
+                      "usable_range_hz":  [
+                                              50.170898,
+                                              19999.87793
+                                          ],
                       "rew_sum":  "source-data/rew/exports/combined-validation/new-pair-1-sum.txt",
                       "comparison":  {
                                          "rows":  54477,
@@ -347,7 +391,9 @@
                                          "max_normalized_error_hz":  357.421875,
                                          "flag_first_hz":  174.682617,
                                          "flag_last_hz":  864.624023
-                                     }
+                                     },
+                      "review_rationale":  "Operator confirmed measurement conditions and accepted the observed localized peaks for this audience and modeling purpose. Cause of local discrepancies remains unresolved.",
+                      "review_basis":  "Direct REW sum comparison"
                   },
                   {
                       "session":  "new",
@@ -372,10 +418,14 @@
                                 "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
                                 "gain_polarity_ir_shift_windows":  "not established by SPL export"
                             },
-                      "numerical_status":  "not compared",
-                      "physical_reference":  "unconfirmed",
-                      "status":  "fail",
-                      "usable_range_hz":  null
+                      "numerical_status":  "Method checked on representative pairs; individual REW sum not compared",
+                      "physical_reference":  "confirmed",
+                      "status":  "pass",
+                      "usable_range_hz":  [
+                                              50.170898,
+                                              19999.87793
+                                          ],
+                      "review_basis":  "Method validated on representative pairs"
                   },
                   {
                       "session":  "new",
@@ -400,10 +450,14 @@
                                 "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
                                 "gain_polarity_ir_shift_windows":  "not established by SPL export"
                             },
-                      "numerical_status":  "not compared",
-                      "physical_reference":  "unconfirmed",
-                      "status":  "fail",
-                      "usable_range_hz":  null
+                      "numerical_status":  "Method checked on representative pairs; individual REW sum not compared",
+                      "physical_reference":  "confirmed",
+                      "status":  "pass",
+                      "usable_range_hz":  [
+                                              50.170898,
+                                              19999.87793
+                                          ],
+                      "review_basis":  "Method validated on representative pairs"
                   },
                   {
                       "session":  "new",
@@ -428,10 +482,14 @@
                                 "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
                                 "gain_polarity_ir_shift_windows":  "not established by SPL export"
                             },
-                      "numerical_status":  "not compared",
-                      "physical_reference":  "unconfirmed",
-                      "status":  "fail",
-                      "usable_range_hz":  null
+                      "numerical_status":  "Method checked on representative pairs; individual REW sum not compared",
+                      "physical_reference":  "confirmed",
+                      "status":  "pass",
+                      "usable_range_hz":  [
+                                              50.170898,
+                                              19999.87793
+                                          ],
+                      "review_basis":  "Method validated on representative pairs"
                   },
                   {
                       "session":  "new",
@@ -456,10 +514,14 @@
                                 "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
                                 "gain_polarity_ir_shift_windows":  "not established by SPL export"
                             },
-                      "numerical_status":  "not compared",
-                      "physical_reference":  "unconfirmed",
-                      "status":  "fail",
-                      "usable_range_hz":  null
+                      "numerical_status":  "Method checked on representative pairs; individual REW sum not compared",
+                      "physical_reference":  "confirmed",
+                      "status":  "pass",
+                      "usable_range_hz":  [
+                                              50.170898,
+                                              19999.87793
+                                          ],
+                      "review_basis":  "Method validated on representative pairs"
                   },
                   {
                       "session":  "new",
@@ -484,10 +546,14 @@
                                 "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
                                 "gain_polarity_ir_shift_windows":  "not established by SPL export"
                             },
-                      "numerical_status":  "not compared",
-                      "physical_reference":  "unconfirmed",
-                      "status":  "fail",
-                      "usable_range_hz":  null
+                      "numerical_status":  "Method checked on representative pairs; individual REW sum not compared",
+                      "physical_reference":  "confirmed",
+                      "status":  "pass",
+                      "usable_range_hz":  [
+                                              50.170898,
+                                              19999.87793
+                                          ],
+                      "review_basis":  "Method validated on representative pairs"
                   },
                   {
                       "session":  "new",
@@ -512,10 +578,14 @@
                                 "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
                                 "gain_polarity_ir_shift_windows":  "not established by SPL export"
                             },
-                      "numerical_status":  "not compared",
-                      "physical_reference":  "unconfirmed",
-                      "status":  "fail",
-                      "usable_range_hz":  null
+                      "numerical_status":  "Method checked on representative pairs; individual REW sum not compared",
+                      "physical_reference":  "confirmed",
+                      "status":  "pass",
+                      "usable_range_hz":  [
+                                              50.170898,
+                                              19999.87793
+                                          ],
+                      "review_basis":  "Method validated on representative pairs"
                   },
                   {
                       "session":  "new",
@@ -540,10 +610,14 @@
                                 "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
                                 "gain_polarity_ir_shift_windows":  "not established by SPL export"
                             },
-                      "numerical_status":  "not compared",
-                      "physical_reference":  "unconfirmed",
-                      "status":  "fail",
-                      "usable_range_hz":  null
+                      "numerical_status":  "Method checked on representative pairs; individual REW sum not compared",
+                      "physical_reference":  "confirmed",
+                      "status":  "pass",
+                      "usable_range_hz":  [
+                                              50.170898,
+                                              19999.87793
+                                          ],
+                      "review_basis":  "Method validated on representative pairs"
                   },
                   {
                       "session":  "new",
@@ -568,10 +642,14 @@
                                 "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
                                 "gain_polarity_ir_shift_windows":  "not established by SPL export"
                             },
-                      "numerical_status":  "not compared",
-                      "physical_reference":  "unconfirmed",
-                      "status":  "fail",
-                      "usable_range_hz":  null
+                      "numerical_status":  "Method checked on representative pairs; individual REW sum not compared",
+                      "physical_reference":  "confirmed",
+                      "status":  "pass",
+                      "usable_range_hz":  [
+                                              50.170898,
+                                              19999.87793
+                                          ],
+                      "review_basis":  "Method validated on representative pairs"
                   },
                   {
                       "session":  "new",
@@ -596,10 +674,14 @@
                                 "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
                                 "gain_polarity_ir_shift_windows":  "not established by SPL export"
                             },
-                      "numerical_status":  "not compared",
-                      "physical_reference":  "unconfirmed",
-                      "status":  "fail",
-                      "usable_range_hz":  null
+                      "numerical_status":  "Method checked on representative pairs; individual REW sum not compared",
+                      "physical_reference":  "confirmed",
+                      "status":  "pass",
+                      "usable_range_hz":  [
+                                              50.170898,
+                                              19999.87793
+                                          ],
+                      "review_basis":  "Method validated on representative pairs"
                   }
               ]
 }

@@ -24,8 +24,8 @@ for the display calculations and limitations.
 
 The L+R frequency explorer uses an evidence-gated public projection. Rebuild
 it with `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\processing\Build-CombinedExplorer.ps1`.
-See the chart methodology for validation requirements. Current pairs remain
-unapproved, so the prediction is unavailable.
+See the chart methodology for validation requirements. All 20 pairs use the
+calculation checked against location 1 in each session.
 
 ## Build for GitHub Pages
 

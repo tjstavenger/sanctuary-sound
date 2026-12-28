@@ -46,7 +46,7 @@ try {
     $data = Get-Content -Raw $output | ConvertFrom-Json
     if ($data.pairs.Count -ne 20 -or $data.frequency_hz.Count -ne 180) { throw 'Unexpected dimensions' }
     foreach ($pair in $data.pairs) {
-        if ($pair.public_prediction_allowed -or $pair.left_id -ne "$($pair.session)-L-$($pair.location_id)" -or $pair.right_id -ne "$($pair.session)-R-$($pair.location_id)") { throw 'Invalid pair' }
+        if (!$pair.public_prediction_allowed -or $pair.left_id -ne "$($pair.session)-L-$($pair.location_id)" -or $pair.right_id -ne "$($pair.session)-R-$($pair.location_id)") { throw 'Invalid pair' }
         if ($pair.sample_count.Count -ne 180 -or $pair.predicted_sum_relative_db.Count -ne 180) { throw 'Invalid bins' }
         if (($pair.sample_count | Measure-Object -Sum).Sum -ne 54477) { throw 'Incomplete coverage' }
         foreach ($v in $pair.sample_count) { if ($v -le 0) { throw 'Empty bin' } }
