@@ -44,6 +44,10 @@
         </select></label>
       </div>
       <p id="range-explanation" class="range-explanation" hidden></p>
+      <div class="chart-guide">
+        <strong>What does this chart tell me?</strong>
+        <p id="chart-guide-text" aria-live="polite">See how the balance of bass, voices and treble changes across frequencies.</p>
+      </div>
       <div id="chart-content" aria-live="polite">
         <p id="explanation">Loading measurements…</p>
         <div id="legend" class="legend"></div>
@@ -51,7 +55,7 @@
       </div>
       <details id="table-details"><summary>View chart values as a table</summary><div class="table-wrap"><table id="values"><caption>Values shown in the chart</caption><thead></thead><tbody></tbody></table></div></details>
       <details id="sweep-details"><summary>How much does each sweep vary across frequency?</summary>
-        <p>A larger spread means the response changes more across the measured frequency range. This describes the shape of each sweep, without measuring how seats differ from one another.</p>
+        <p>What does this table tell me? A larger spread means some frequencies stand out more than others within a measurement. It does not tell you how seats differ from one another.</p>
         <div class="table-wrap"><table id="sweep-table"><caption>Within-sweep spread in dB</caption><thead><tr><th scope="col">Speaker</th><th scope="col">Old mean (range)</th><th scope="col">New mean (range)</th><th scope="col">New − old mean</th></tr></thead><tbody></tbody></table></div>
         <details><summary>How the spread is calculated</summary><p>For each sweep, we calculate the population standard deviation of the 180 log-frequency bin levels. Each bin has equal weight. The table gives the mean and the minimum-to-maximum range of those ten individual deviations for each speaker and session. A constant level offset does not change the deviation. The result includes broad tonal tilt and fine variation retained by the bins.</p></details>
       </details>
@@ -65,6 +69,11 @@
     <label class="metric">Measurement <select id="floor-metric"><option value="spl">Relative response</option><option value="c50_db">Clarity C50</option><option value="c80_db">Clarity C80</option><option value="t20_s">Decay T20</option></select></label>
     <label class="metric">Frequency <select id="floor-frequency"><option>500</option><option selected>1000</option><option>2000</option><option>4000</option><option>8000</option></select></label>
     <label class="metric">Map display <select id="floor-mode"><option value="measured">Measured points</option><option value="estimated">Estimated heatmap</option></select></label>
+  </div>
+  <div class="chart-guide">
+    <strong>What does this map tell me?</strong>
+    <p id="floor-guide-text">Compare the relative level at the selected frequency across proposed locations. Blue is lower and red is higher on the scale.</p>
+    <p>Numbered points represent measurements at proposed locations. The heatmap estimates values between and beyond them.</p>
   </div>
   <div class="floor-layout">
     <svg id="floor-map" viewBox="120 120 1250 1450" role="group" aria-label="Sanctuary floor plan, front at top">

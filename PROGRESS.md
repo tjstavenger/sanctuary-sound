@@ -1,5 +1,22 @@
 # Project Progress
 
+## Chart reading guides (feature branch)
+
+Added short, selection-aware explanations for frequency response, C50, C80,
+T20 and difference views. The floor map explains its selected metric, color
+scale and estimated locations. The sweep spread table now has a plain-language
+summary.
+
+Files changed: `webapp/index.html`, `webapp/comparison.js`, `webapp/floor.js`,
+`webapp/styles.css`, `tests/Test-ChartGuides.js`, and `PROGRESS.md`.
+
+Chart guide, comparison and interpolation JavaScript checks passed in the
+available JavaScript runtime. The local site check and `git diff --check` passed.
+The `node` command is unavailable in the PowerShell PATH. Visual layout has
+not been checked in a browser for this change.
+
+Next recommended task: review the explanations in the local site.
+
 ## Current status
 
 Milestones 0–7 are merged. PR #8 was approved and merged into main.
