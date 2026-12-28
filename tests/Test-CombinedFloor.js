@@ -41,7 +41,7 @@ assert.deepEqual(floorBounds([1, 8, null]), [1, 8]);
 assert.equal(floorBounds([null]), null);
 assert.match(floorGuide('spl', 'LR'), /calculated predictions/);
 const html = fs.readFileSync('webapp/index.html', 'utf8');
-assert.match(html, /value="LR">L\+R predicted/);
+assert.match(html, /value="LR" selected>L\+R predicted/);
 assert.match(html, /value="difference" disabled/);
 const readJson = path => JSON.parse(fs.readFileSync(path, 'utf8').replace(/^\uFEFF/, ''));
 const actualPlan = readJson('webapp/floor-locations.json');

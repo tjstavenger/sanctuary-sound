@@ -130,22 +130,6 @@ function renderComparison(data, combined) {
     const result = predicted ? combinedSeries(combined, view, locationControl.value) : chartSeries(data, speaker, view, metric);
     const { x, series } = restrictFrequencyRange(result, range);
     const [low, high] = predicted ? combinedBounds(combined, view) : chartBounds(data, view, metric);
-    const coverage = document.querySelector('#combined-coverage');
-    coverage.hidden = !predicted;
-    if (predicted) {
-      const indices = result.x.map((hz, i) => hz >= frequencyRanges[range].min && hz < frequencyRanges[range].max ? i : -1).filter(i => i >= 0);
-      const describe = session => {
-        const counts = indices.map(i => result.counts[session][i]);
-        return Math.min(...counts) + '–' + Math.max(...counts) + ' of ' + (individual && locationControl.value !== 'all' ? '1' : '10');
-      };
-      const available = series.some(item => item.values.some(Number.isFinite));
-      const noPrediction = combined.pairs.length === 0
-        ? 'Prediction unavailable until physical timing and level evidence is confirmed. '
-        : 'Prediction unavailable for this selection or range. ';
-      coverage.textContent = (available ? 'Approved prediction coverage per bin · ' : noPrediction + 'Coverage per bin · ') +
-        (view !== 'new' ? 'Old ' + describe('old') + ' ' : '') + (view !== 'old' ? 'New ' + describe('new') : '') +
-        (view === 'difference' ? '. Differences require all ten locations in each session.' : '.');
-    }
     const width = Math.max(260, Math.round(chart.clientWidth));
     const height = width < 520 ? 310 : 370;
     const left = 52, right = width - 15, top = 18, bottom = height - 52;

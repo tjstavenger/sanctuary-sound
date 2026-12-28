@@ -51,7 +51,11 @@
           <option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
         </select></label>
       </div>
-      <p id="combined-coverage" class="range-explanation" role="status" hidden></p>
+      <div id="chart-content" aria-live="polite">
+        <div id="chart" class="chart"></div>
+        <div id="legend" class="legend"></div>
+        <p id="explanation">Loading measurements…</p>
+      </div>
       <details id="combined-help" hidden><summary>About the L+R prediction</summary>
         <p>This predicts both speakers playing the same mono signal at the measured drive levels. Stereo material can behave differently. Timing errors, changed routing, gain, polarity, room conditions or nonlinear behavior can change the result.</p>
         <p>At each frequency, the complex pressures are added using their measured phases. The predicted level is 20 log10 |pL + pR|, where p = 10^(SPL/20) exp(i phase). The shared session reference is subtracted after summation. Display bins average the resulting dB samples.</p>
@@ -61,11 +65,6 @@
       <div class="chart-guide">
         <strong>What does this chart tell me?</strong>
         <p id="chart-guide-text" aria-live="polite">See how the balance of bass, voices and treble changes across frequencies.</p>
-      </div>
-      <div id="chart-content" aria-live="polite">
-        <p id="explanation">Loading measurements…</p>
-        <div id="legend" class="legend"></div>
-        <div id="chart" class="chart"></div>
       </div>
       <details id="table-details"><summary>View chart values as a table</summary><div class="table-wrap"><table id="values"><caption>Values shown in the chart</caption><thead></thead><tbody></tbody></table></div></details>
       <details id="sweep-details"><summary>How much does each sweep vary across frequency?</summary>
@@ -83,17 +82,6 @@
     <label class="metric">Measurement <select id="floor-metric"><option value="spl">Relative response</option><option value="c50_db">Clarity C50</option><option value="c80_db">Clarity C80</option><option value="t20_s">Decay T20</option></select></label>
     <label class="metric">Frequency or range <select id="floor-frequency"><optgroup label="Individual frequency"><option>500</option><option>1000</option><option>2000</option><option>4000</option><option>8000</option></optgroup><optgroup label="Relative response ranges"><option value="bass">Bass (50–250 Hz)</option><option value="mid">Midrange (250–2,000 Hz)</option><option value="treble">Treble (2,000–8,000 Hz)</option><option value="full" selected>Full Spectrum</option></optgroup></select></label>
     <label class="metric">Map display <select id="floor-mode"><option value="measured">Measured points</option><option value="estimated">Estimated heatmap</option></select></label>
-  </div>
-  <div class="chart-guide">
-    <strong>What does this map tell me?</strong>
-    <p id="floor-guide-text">Compare the relative level at the selected frequency across proposed locations. Blue is lower and red is higher on the scale.</p>
-    <details><summary>About frequency ranges</summary>
-      <p>Bass adds weight, midrange carries much of the body of voices, and treble adds brightness. These teaching bands end at 8,000 Hz; higher frequencies also contribute detail and are included in the full range where measured.</p>
-      <p>Band colors show relative level averaged across frequency, with equal weight per octave. They describe coverage across a range, not actual speech or music loudness. Predicting program levels requires a source spectrum and calibrated playback levels.</p>
-    </details>
-    <p id="floor-band-limits" hidden></p>
-      <p>Circles show measured values. Squares show calculated predictions or differences. The heatmap estimates values between and beyond them.</p>
-      <p>L+R points are calculated predictions for identical mono input. Interference can change rapidly between seats, making L+R heatmaps especially uncertain.</p>
   </div>
   <div class="floor-layout">
     <svg id="floor-map" viewBox="120 120 1250 1450" role="group" aria-label="Sanctuary floor plan, front at top">
@@ -148,6 +136,17 @@
       <details><summary>Values as a table</summary><div class="table-wrap"><table id="floor-table"><caption>Location preview values</caption><thead><tr><th>Point</th><th>Value</th></tr></thead><tbody></tbody></table></div></details>
       <p class="floor-caption">The plan is a simplified outline based on the blueprint. Individual response frequencies use the nearest exported sample or approved L+R display bin. Range summaries use the unsmoothed curves and the shared session reference. Clarity and decay use REW one-third-octave bands and are unavailable for L+R. Missing values are gray. The optional heatmap estimates values between points.</p>
     </div>
+  </div>
+  <div class="chart-guide">
+    <strong>What does this map tell me?</strong>
+    <p id="floor-guide-text">Compare the relative level at the selected frequency across proposed locations. Blue is lower and red is higher on the scale.</p>
+    <details><summary>About frequency ranges</summary>
+      <p>Bass adds weight, midrange carries much of the body of voices, and treble adds brightness. These teaching bands end at 8,000 Hz; higher frequencies also contribute detail and are included in the full range where measured.</p>
+      <p>Band colors show relative level averaged across frequency, with equal weight per octave. They describe coverage across a range, not actual speech or music loudness. Predicting program levels requires a source spectrum and calibrated playback levels.</p>
+    </details>
+    <p id="floor-band-limits" hidden></p>
+      <p>Circles show measured values. Squares show calculated predictions or differences. The heatmap estimates values between and beyond them.</p>
+      <p>L+R points are calculated predictions for identical mono input. Interference can change rapidly between seats, making L+R heatmaps especially uncertain.</p>
   </div>
   <p id="floor-error" role="status"></p>
 </section>

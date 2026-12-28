@@ -1,5 +1,40 @@
 ﻿# Project Progress
 
+## Put visualizations before their guides
+
+Removed the per-bin prediction coverage notice. Moved the L+R explanation,
+chart guide and map guide below their respective visualizations. The chart
+and floor map now follow their controls.
+
+Files changed: webapp/index.html, webapp/comparison.js,
+tests/Test-ChartGuides.js and PROGRESS.md.
+
+Validation: chart guide ordering, comparison and combined explorer JavaScript
+checks passed. Local site and Pages build checks passed.
+Browser layout was not verified.
+Next recommended task: review the layout in the local preview.
+
+## Fix L+R estimated band heatmaps
+
+Rebuilt the checked-in floor band summaries using the current validated
+prediction approvals. The previous file still contained null L+R bands from
+before those approvals, leaving the map without values for interpolation.
+Updated regression tests to verify all current bands have values and enough
+non-collinear locations, and to check reproducibility with the approval gate.
+Updated the combined floor test's selector assertion for the current controls.
+
+Files changed: webapp/floor-bands.json, tests/Test-FloorBands.js,
+tests/Test-FloorBands.ps1, tests/Test-CombinedFloor.js and PROGRESS.md.
+
+Validation: floor band calculation and reproducibility checks, JavaScript floor
+band, combined floor and interpolation checks, local site checks and Pages
+build checks passed.
+
+Limitations: L+R remains a modeled prediction and spatial estimates remain
+uncertain. Browser interaction and the published site were not verified.
+Next recommended task: verify the full-spectrum L+R estimated map in the local
+preview.
+
 ## Chart and map defaults
 
 Set the chart and floor map to L+R predicted and Full Spectrum on load.
