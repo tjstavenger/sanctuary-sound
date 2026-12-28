@@ -21,7 +21,8 @@ function Test-PublishedLinks([string]$Directory) {
             if (-not (Test-Path -LiteralPath (Join-Path $Directory $relative) -PathType Leaf)) { throw "Missing linked file: $link" }
         }
     }
-    foreach ($file in @('webapp/comparison-data.json', 'webapp/floor-data.json', 'webapp/floor-locations.json',
+    foreach ($file in @('webapp/comparison-data.json', 'webapp/combined-data.json', 'webapp/combined.js',
+        'webapp/floor.js', 'webapp/interpolation.js', 'webapp/floor-data.json', 'webapp/floor-locations.json',
         'source-data/rew/old-speakers-2026-01-03.mdat', 'source-data/rew/new-speakers-2026-12-26.mdat')) {
         $published = Join-Path $Directory $file
         if (-not (Test-Path -LiteralPath $published -PathType Leaf)) { throw "Missing $file" }

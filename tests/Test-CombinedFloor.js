@@ -1,0 +1,53 @@
+// Run with Node.js: node tests/Test-CombinedFloor.js
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const { floorMappingConfirmed, floorLocation, floorPrediction, floorMapValue, floorBounds, floorGuide } = require('../webapp/floor.js');
+const plan = {
+  placement_status: 'unconfirmed',
+  points: [{ number: 1 }, { number: 2 }],
+  physical_mapping: { status: 'unconfirmed', evidence: '', matches: [] }
+};
+const data = { records: [
+  { session: 'old', speaker: 'L', number: 1, spl: { '1000': 2 } },
+  { session: 'new', speaker: 'L', number: 2, spl: { '1000': 5 } }
+] };
+const combined = { frequency_hz: [500, 1000, 2000], pairs: [
+  { session: 'old', location_id: 1, usable_range_hz: [500, 2000], values: [1, 3, null] },
+  { session: 'new', location_id: 2, usable_range_hz: [500, 2000], values: [2, 7, 8] }
+] };
+const value = (session, speaker, metric = 'spl', hz = 1000) =>
+  floorMapValue(plan, data, combined, 1, session, speaker, metric, hz);
+assert.equal(value('old', 'L'), 2);
+assert.equal(value('old', 'LR'), 3);
+assert.equal(value('difference', 'L'), null);
+assert.equal(value('old', 'LR', 'c50_db'), null);
+assert.equal(value('old', 'LR', 'spl', 2000), null);
+assert.equal(floorPrediction(combined, 'old', 1, 3000), null);
+assert.equal(floorPrediction(combined, 'new', 1, 1000), null);
+plan.placement_status = 'confirmed';
+plan.physical_mapping = { status: 'confirmed', evidence: 'Synthetic test mapping', matches: [
+  { point: 1, old_number: 1, new_number: 2 }, { point: 2, old_number: 2, new_number: 1 }
+] };
+assert.ok(floorMappingConfirmed(plan));
+assert.equal(floorLocation(plan, 1, 'new'), 2);
+assert.equal(value('difference', 'L'), 3);
+assert.equal(value('difference', 'LR'), 4);
+assert.equal(value('difference', 'LR', 't20_s'), null);
+plan.physical_mapping.matches[1].new_number = 2;
+assert.equal(floorMappingConfirmed(plan), false);
+assert.equal(value('difference', 'LR'), null);
+assert.deepEqual(floorBounds([null, -3, 2], true), [-3, 3]);
+assert.deepEqual(floorBounds([1, 8, null]), [1, 8]);
+assert.equal(floorBounds([null]), null);
+assert.match(floorGuide('spl', 'LR'), /calculated predictions/);
+const html = fs.readFileSync('webapp/index.html', 'utf8');
+assert.match(html, /value="LR">L\+R predicted/);
+assert.match(html, /value="difference" disabled/);
+const readJson = path => JSON.parse(fs.readFileSync(path, 'utf8').replace(/^\uFEFF/, ''));
+const actualPlan = readJson('webapp/floor-locations.json');
+const actualCombined = readJson('webapp/combined-data.json');
+const actualData = readJson('webapp/floor-data.json');
+if (!floorMappingConfirmed(actualPlan)) {
+  assert.equal(floorMapValue(actualPlan, actualData, actualCombined, 1, 'difference', 'L', 'spl', 1000), null);
+}
+console.log('Combined floor checks passed.');

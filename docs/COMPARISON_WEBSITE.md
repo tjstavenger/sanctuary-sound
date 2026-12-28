@@ -50,7 +50,8 @@ The projection requires matching passed Stage 1 and Stage 2 records,
 two-number inclusive interval. Evidence must be reviewed before those
 records are changed. The Stage 1 audit currently records unconfirmed
 references and requires a reviewed update to support an approval. RMS and
-vector averages remain diagnostic only. Spatial views are unchanged.
+vector averages remain diagnostic only. Spatial predictions use this same
+approved public projection.
 
 The reference is shared by both speakers within a session and is based on
 500–2000 Hz. Playback and calibration levels may differ, so these curves
@@ -125,8 +126,17 @@ image's pixel coordinates, measured from its top left. The numbered locations
 follow source-data/floorplan/locations.txt and the annotated image. Left and
 right labels show the annotated speaker positions. The current preview assumes
 the same numbered location for each session and speaker. Confirm that mapping
-before treating placement as final. No difference map is shown because
-physical pairing has not been confirmed.
+before treating placement as final. The difference option remains disabled
+until physical mapping is confirmed.
+
+For a reviewed mapping, set `placement_status` and
+`physical_mapping.status` to `confirmed` in floor-locations.json, record
+the evidence in `physical_mapping.evidence`, and list one match per plan
+point with `point`, `old_number` and `new_number`. Each number must occur
+once in its respective column. The mapping applies to both speakers within
+each session. A matching number alone is insufficient evidence. Differences
+are New minus Old at the confirmed location, with symmetric color bounds.
+The current mapping has no confirmation.
 
 Four dashed seating-area outlines are traced from the annotated plan in the
 same pixel coordinate system. They identify the left, left-center, right-center
@@ -141,7 +151,12 @@ and subtracts the shared session reference. C50, C80 and T20 use the selected
 REW band. T20 requires a positive value and absolute fit correlation of at
 least 0.95. Colors share a scale across sessions and speakers for the selected
 metric and frequency. Gray indicates unavailable data. Measured points are the
-default display.
+default display. Circles show measured values. L+R squares show calculated
+predictions using the nearest log-frequency display bin from the approved
+projection, including its range and cancellation mask. These bins average
+relative dB samples and can differ from a single-frequency sample. Missing
+or unapproved predictions are gray. C50, C80 and T20 are unavailable for L+R
+until a combined impulse-response workflow is separately validated.
 
 ## Optional spatial estimates
 
@@ -164,8 +179,13 @@ selected metric and frequency. Markers remain visible above the surface.
 The surface is a visual estimate, especially uncertain in gaps and beyond
 the outermost measurements. It cannot capture local reflections or rapid frequency-dependent
 changes. The plan coordinates and measurement-to-location mapping remain
-provisional. No symmetry assumptions or spatial difference map are used.
+provisional. No symmetry assumptions are used. Predicted L+R interference can
+change rapidly between seats, making its interpolated surface particularly
+uncertain. Spatial differences require confirmed mapping and values in both
+sessions. The current data has no approved L+R pairs or confirmed mapping.
 
 Run the JavaScript checks from the repository root with
 `node tests/Test-Interpolation.js` and `node tests/Test-Comparison.js` when
 Node.js is installed.
+Run `node tests/Test-CombinedFloor.js` for the spatial prediction and mapping
+checks. Synthetic fixtures exercise approved cases without altering evidence.
