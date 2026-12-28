@@ -18,6 +18,10 @@
     ]
   },
   "coordinate_system": "Annotated plan pixels, origin top left; width 1452, height 1664",
+  "symmetry": {
+    "axis_x": 755,
+    "note": "Assumed vertical centerline at the midpoint of the plotted speakers; acoustic symmetry is unverified."
+  },
   "width": 1452,
   "height": 1664,
   "points": [

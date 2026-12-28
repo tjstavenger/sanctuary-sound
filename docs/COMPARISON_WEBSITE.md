@@ -225,3 +225,20 @@ Interpolation remains a spatial estimate of the location summaries.
 Rebuild with `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\processing\Build-FloorBands.ps1`.
 Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\Test-FloorBands.ps1`
 and `node tests/Test-FloorBands.js` from the repository root.
+
+## Optional room symmetry
+
+The estimated heatmap can include mirrored samples using the default-off
+“Use room symmetry” checkbox. The assumed vertical axis is `symmetry.axis_x`
+in `webapp/floor-locations.json`, currently 755 plan pixels, midway between
+the plotted speakers. This is a modeling assumption, not a surveyed centerline.
+For Left, the model reflects Right-speaker values across the axis, and vice
+versa. L+R predictions are reflected as L+R. Differences require the existing
+confirmed session mapping and values in both sessions. The same assumption is
+applied to each selected metric or frequency range.
+
+Measured samples take precedence at identical coordinates. Mirrored samples
+are shown as dashed diamonds and listed separately in the values table. They
+are not additional measurements. Symmetry assumes matching speaker behavior,
+aiming, seating and room acoustics. Reflections and L+R interference may differ
+substantially between sides. The option is disabled in measured-points mode.

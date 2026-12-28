@@ -82,7 +82,9 @@
     <label class="metric">Measurement <select id="floor-metric"><option value="spl">Relative response</option><option value="c50_db">Clarity C50</option><option value="c80_db">Clarity C80</option><option value="t20_s">Decay T20</option></select></label>
     <label class="metric">Frequency or range <select id="floor-frequency"><optgroup label="Individual frequency"><option>500</option><option>1000</option><option>2000</option><option>4000</option><option>8000</option></optgroup><optgroup label="Relative response ranges"><option value="bass">Bass (50–250 Hz)</option><option value="mid">Midrange (250–2,000 Hz)</option><option value="treble">Treble (2,000–8,000 Hz)</option><option value="full" selected>Full Spectrum</option></optgroup></select></label>
     <label class="metric">Map display <select id="floor-mode"><option value="measured">Measured points</option><option value="estimated" selected>Estimated heatmap</option></select></label>
+      <label class="metric"><span><input type="checkbox" id="floor-symmetry"> Use room symmetry</span></label>
   </div>
+    <p class="range-explanation" id="floor-symmetry-note" hidden>Mirrored estimates assume matching acoustics and speaker placement on both sides. Diamonds show inferred points. Actual measurements take priority.</p>
   <div class="floor-layout">
     <svg id="floor-map" viewBox="120 120 1250 1450" role="group" aria-label="Sanctuary floor plan, front at top">
       <defs>
@@ -120,6 +122,7 @@
         </g>
       </g>
       <g id="floor-speakers" aria-hidden="true"></g>
+      <g id="floor-mirrored-points" aria-hidden="true"></g>
       <g id="floor-points"></g>
     </svg>
     <div class="floor-info">
@@ -133,7 +136,7 @@
         </div>
         <p id="floor-estimate-note" class="range-explanation" hidden>Estimated heatmap across the marked seating areas. Beyond the outermost measurements, estimates are less reliable.</p>
       <p id="floor-selection" aria-live="polite">Select a numbered point.</p>
-      <details><summary>Values as a table</summary><div class="table-wrap"><table id="floor-table"><caption>Measurement location values</caption><thead><tr><th>Point</th><th>Value</th></tr></thead><tbody></tbody></table></div></details>
+        <details><summary>Values as a table</summary><div class="table-wrap"><table id="floor-table"><caption>Location values and optional mirrored estimates</caption><thead><tr><th>Point</th><th>Value</th></tr></thead><tbody></tbody></table></div></details>
       <p class="floor-caption">The plan is a simplified outline based on the blueprint. Individual response frequencies use the nearest exported sample or approved L+R display bin. Range summaries use the unsmoothed curves and the shared session reference. Clarity and decay use REW one-third-octave bands and are unavailable for L+R. Missing values are gray. The heatmap estimates values between and beyond points.</p>
     </div>
   </div>
