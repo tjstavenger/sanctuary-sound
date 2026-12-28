@@ -6,6 +6,9 @@ const read = path => JSON.parse(fs.readFileSync(path, 'utf8').replace(/^\uFEFF/,
 const bands = read('webapp/floor-bands.json');
 assert.deepEqual(bands.bands.map(b => b.id), ['bass', 'mid', 'treble', 'full']);
 assert.ok(bands.bands[3].effective_hz[1] > 19000);
+assert.deepEqual(bands.bands[0].effective_hz, [150, 250]);
+assert.equal(bands.bands[3].effective_hz[0], 150);
+assert.ok(Math.abs(bands.bands[3].effective_hz[1] - 19999.87793) < 0.00001);
 assert.equal(bands.records.length, 60);
 for (const r of bands.records) {
   for (const b of bands.bands) {

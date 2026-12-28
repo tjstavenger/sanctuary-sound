@@ -211,15 +211,22 @@ checks. Synthetic fixtures exercise approved cases without altering evidence.
 
 ## Frequency range maps
 
-Choose Bass (50–250 Hz), Midrange (250–2,000 Hz), Treble (2,000–8,000 Hz),
-or Full measured range (50–20,000 Hz) under frequency or range. The current
-shared grid limits the effective full range to 50.170898–19,999.87793 Hz;
-bass starts at 50.170898 Hz. Full includes frequencies above 8,000 Hz.
+Choose Bass (150–250 Hz), Midrange (250–2,000 Hz), Treble (2,000–8,000 Hz),
+or Full range (150–20,000 Hz) under frequency or range. The effective upper
+limit is approximately 19,999.88 Hz. Full includes frequencies above 8,000 Hz.
+
+The microphone channels have a 150 Hz high-pass filter. Coverage summaries
+exclude samples below 150 Hz so the filter's low-frequency roll-off does not
+dominate the interpretation of system coverage. The cutoff is a practical
+analysis boundary, and the filter may still affect values above it. Raw
+measurements remain unchanged. Individual map frequencies start at 500 Hz.
+The 500–2,000 Hz session reference is unchanged.
 The individual frequency choices remain available. Clarity and decay use
 individual REW bands only.
 
 Each location is summarized before spatial estimation. Each unsmoothed sample
-represents the interval between adjacent geometric midpoints, clipped to the
+represents the interval between adjacent geometric midpoints, with the interval
+boundary crossing 150 Hz set to 150 Hz to exclude below-cutoff samples, clipped to the
 measured endpoints and requested band. Its weight is the natural log of the
 interval's upper to lower frequency ratio. Shared edges have zero width.
 The summary is 10 log10(sum(weight × 10^(SPL/10)) / sum(weight)), with the

@@ -6,6 +6,9 @@ function Near([double]$Actual, [double]$Expected) {
 }
 $axis = [double[]]@(100, 200, 800)
 $constant = [double[]]@(70, 70, 70)
+# Even an extreme sample below the microphone cutoff must not affect coverage.
+Near ([FloorBands]::Mean([double[]]@(100,200,400),[double[]]@(120,70,70),150,400,60)) 10
+Near ([FloorBands]::Mean([double[]]@(100,200,400),[double[]]@([double]::NaN,70,70),150,400,60)) 10
 Near ([FloorBands]::Mean($axis,$constant,100,800,60)) 10
 # Midpoints are sqrt(100*200) and sqrt(200*800); clip to the requested band.
 $db = [double[]]@(60, 70, 80)

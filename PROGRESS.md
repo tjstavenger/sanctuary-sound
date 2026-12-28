@@ -1,5 +1,23 @@
 # Project Progress
 
+## Heatmap microphone high-pass limit
+
+Excluded samples below 150 Hz from Bass and Full range map summaries to account
+for the microphone channel high-pass filter. Regenerated the band data and
+updated the map labels and linked methodology and explorer guide. Raw data,
+individual frequencies and session normalization remain unchanged.
+
+Files changed: processing/FloorBands.cs, webapp/floor-bands.json,
+webapp/index.html, docs/COMPARISON_WEBSITE.md, docs/EXPLORER_GUIDE.md,
+tests/Test-FloorBands.ps1, tests/Test-FloorBands.js,
+tests/Test-CombinedExplorer.js and PROGRESS.md.
+
+Validation: all ten JavaScript checks, Pages build and link checks, floor-band calculation and reproducibility checks, local site
+checks and Git whitespace checks passed. The cutoff is a practical boundary.
+Filter roll-off can extend above 150 Hz. Next recommended task is to review
+the updated map in the published explorer.
+
+
 ## Seating-only heatmap calculations
 
 Restricted heatmap scales and spatial estimates to measurements inside the

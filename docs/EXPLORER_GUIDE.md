@@ -30,7 +30,7 @@ The estimated heatmap uses nearby points to estimate values across the marked se
 
 Room symmetry optionally adds mirrored estimates, shown as dashed diamonds. This assumes similar acoustics and speaker behavior on both sides. Actual measurements take priority. Differences use operator-confirmed matching locations across sessions.
 
-Frequency-range maps summarize relative level across the selected range with equal weight per octave. They cannot predict the loudness of speech or music without a source spectrum and calibrated playback levels. See the [chart methodology](COMPARISON_WEBSITE.md) for calculation details.
+Frequency-range maps summarize relative level across the selected range with equal weight per octave. The map excludes frequencies below 150 Hz because the microphone channels use a 150 Hz high-pass filter. The full range retains frequencies up to 20,000 Hz. They cannot predict the loudness of speech or music without a source spectrum and calibrated playback levels. See the [chart methodology](COMPARISON_WEBSITE.md) for calculation details.
 
 ## Explore the data
 
