@@ -1,4 +1,20 @@
 ﻿# Project Progress
+## Default to the estimated heatmap
+
+The floor map now opens in Estimated heatmap mode. Measured points remains
+available in the display selector. Existing estimation and uncertainty labels
+are unchanged.
+
+Files changed: webapp/index.html, tests/Test-CombinedExplorer.js,
+docs/COMPARISON_WEBSITE.md and PROGRESS.md.
+
+Validation: combined explorer, interpolation and floor band JavaScript checks
+passed in the available Node runtime. Local site and Git whitespace checks
+passed. The standalone node command was unavailable in PowerShell.
+
+Known limits: spatial estimates remain uncertain, especially beyond measured
+locations. Browser interaction was not checked.
+Next recommended task: review the default map in the local preview.
 
 ## Put visualizations before their guides
 

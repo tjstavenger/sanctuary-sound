@@ -112,7 +112,7 @@ combined. Averages can conceal variation between locations.
 
 C50 and C80 describe early versus late energy and cannot establish speech
 intelligibility. T20 extrapolates a portion of the decay and fit quality
-varies. The floor plan offers a separate optional estimated view.
+varies. The floor plan defaults to an estimated heatmap and also offers measured points.
 
 ## Local checks
 
@@ -152,8 +152,8 @@ Relative response uses the nearest exported sample to each selected frequency
 and subtracts the shared session reference. C50, C80 and T20 use the selected
 REW band. T20 requires a positive value and absolute fit correlation of at
 least 0.95. Colors share a scale across sessions and speakers for the selected
-metric and frequency. Gray indicates unavailable data. Measured points are the
-default display. Circles show measured values. L+R squares show calculated
+metric and frequency. Gray indicates unavailable data. The estimated heatmap is
+the default display. Circles show measured values. L+R squares show calculated
 predictions using the nearest log-frequency display bin from the approved
 projection, including its range and cancellation mask. These bins average
 relative dB samples and can differ from a single-frequency sample. Missing

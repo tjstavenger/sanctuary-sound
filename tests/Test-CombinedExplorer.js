@@ -12,6 +12,8 @@ const select = id => html.match(new RegExp('<select id="' + id + '">([\\s\\S]*?)
 assert.match(select('range'), /<option value="all" selected>Full Spectrum<\/option>/);
 assert.match(select('floor-speaker'), /<option value="LR" selected>/);
 assert.match(select('floor-frequency'), /<option value="full" selected>Full Spectrum<\/option>/);
+assert.match(select('floor-mode'), /<option value="estimated" selected>Estimated heatmap<\/option>/);
+assert.doesNotMatch(select('floor-mode'), /<option value="measured" selected>/);
 assert.deepEqual(data.frequency_hz, comparison.frequency_hz);
 assert.equal(data.schema_version, 1);
 for (const pair of data.pairs) {
