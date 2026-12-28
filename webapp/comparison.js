@@ -6,6 +6,17 @@ const metrics = {
   t20_s: { label: 'T20', unit: 's', explanation: 'T20 estimates the time for sound to decay using part of the measured decay.' }
 };
 const colors = { old: '#a45b25', new: '#176e65', difference: '#4659a0' };
+  const chartGuides = {
+    spl: 'See how bass, voice frequencies and treble balance out. Higher parts of the line have more level relative to the shared reference.',
+    c50_db: 'See how sound in the first 50 milliseconds compares with later sound. Higher C50 means more early sound relative to late sound, which can help speech clarity.',
+    c80_db: 'See how much sound arrives in the first 80 milliseconds compared with later sound. Higher C80 means more early sound relative to late sound.',
+    t20_s: 'See how long sound takes to fade, as estimated from part of its decay. Higher values mean a longer fade and potentially more lingering sound.'
+  };
+
+  function chartGuide(metric, view) {
+    return chartGuides[metric] + (view === 'difference'
+      ? ' Above zero means the new value is higher; below zero means it is lower.' : '');
+  }
 const frequencyRanges = {
   all: { min: 0, max: Infinity, description: '' },
   bass: { min: 0, max: 250, description: 'Bass, below 250 Hz, adds weight and warmth. Too much may sound boomy, and too little may sound thin.' },
@@ -137,6 +148,7 @@ function renderComparison(data) {
       svg.append(element('path', { d: path, stroke: colors[item.key], class: 'series' }));
     });
     chart.replaceChildren(svg);
+    document.querySelector('#chart-guide-text').textContent = chartGuide(metric, view);
     document.querySelector('#explanation').textContent = metrics[metric].explanation +
       (view === 'difference' ? ' Difference is the new session summary minus the old session summary.' : ' Lines show the mean across the ten measurements for each session.');
     const legend = document.querySelector('#legend');
@@ -181,5 +193,5 @@ if (typeof document !== 'undefined') {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { chartSeries, chartBounds, frequencyRanges, restrictFrequencyRange, frequencyTicks, sweepSummaryRows };
+    module.exports = { chartSeries, chartBounds, frequencyRanges, restrictFrequencyRange, frequencyTicks, sweepSummaryRows, chartGuide };
 }

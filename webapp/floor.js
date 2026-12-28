@@ -1,4 +1,14 @@
 /* Measured values and optional spatial estimates at proposed plan positions. */
+function floorGuide(metric) {
+  const descriptions = {
+    spl: 'Compare relative level at the selected frequency across proposed locations.',
+    c50_db: 'Compare sound in the first 50 milliseconds with later sound at each proposed location. Higher C50 means more early sound relative to late sound.',
+    c80_db: 'Compare sound in the first 80 milliseconds with later sound at each proposed location. Higher C80 means more early sound relative to late sound.',
+    t20_s: 'Compare how quickly sound fades at each proposed location. Higher T20 means sound lingers longer.'
+  };
+  return descriptions[metric] + ' Blue is lower and red is higher on the scale.';
+}
+
 function floorValue(record, metric, hz) {
   if (!record) return null;
   if (metric === 'spl') return record.spl[String(hz)] ?? null;
@@ -44,6 +54,7 @@ function renderFloor(plan, data) {
   function draw() {
     const session = get('floor-session').value, speaker = get('floor-speaker').value;
     const metric = get('floor-metric').value, hz = Number(get('floor-frequency').value);
+    get('floor-guide-text').textContent = floorGuide(metric);
     const unit = metric === 't20_s' ? 's' : 'dB';
     const records = data.records.filter(r => r.session === session && r.speaker === speaker);
     // Use the same scale for both sessions and speakers for this selection.
@@ -132,4 +143,4 @@ if (typeof document !== 'undefined') {
   }).catch(() => { document.getElementById('floor-error').textContent = 'The floor-plan data could not be loaded.'; });
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = { floorValue, floorColor };
+if (typeof module !== 'undefined' && module.exports) module.exports = { floorValue, floorColor, floorGuide };
