@@ -1,5 +1,16 @@
 # Project Progress
 
+## Heatmap frequency-range planning
+
+Added Stage 5 to the combined speaker plan for bass, midrange, treble and
+full-range heatmaps. It specifies log-frequency weighted power summaries,
+normalization, prediction labels and validation checks.
+
+Files changed: `docs/COMBINED_SPEAKER_PLAN.md` and `PROGRESS.md`.
+Validation: documentation review and `git diff --check`. No runtime changes.
+The band summaries and L+R timing remain unvalidated. Next task remains
+validation of one old and one new pair against REW A+B.
+
 ## Combined speaker planning
 
 Created a staged plan for measured L/R selections and a validated predicted

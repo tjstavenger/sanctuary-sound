@@ -95,6 +95,29 @@ all three. Do not silently present an average as the predicted sum.
 - Update methodology, help, tests and Pages build checks. Review the local site
   before proposing publication. Retain separate L/R measured views throughout.
 
+## Stage 5 — Add frequency-range heatmaps
+
+- Keep the existing individual-frequency choices and add Bass (50–250 Hz),
+  Midrange (250–2,000 Hz), Treble (2,000–8,000 Hz), and Full measured range.
+  Clamp to the actual shared frequency grid and display the effective limits.
+  Treat adjacent band boundaries consistently so bins are not counted twice.
+- At each location, calculate a band summary from the unsmoothed curve. Use an
+  equal-per-log-frequency weighted mean of linear power, converted back to dB
+  `10*log10(sum(w * 10^(SPL/10)) / sum(w))`, with weights from log-frequency
+  intervals. This avoids letting the dense high-frequency Hz samples dominate.
+  Document edge handling and missing data. For predicted L+R, sum complex
+  pressures at each frequency first, then calculate the band summary.
+- Apply the same method, limits and documented session normalization to Old,
+  New and Difference views. Label the legend as band-average relative level.
+  The result describes coverage across a frequency range, not actual speech or
+  music SPL. A real program-level prediction would require a source spectrum
+  and calibrated playback levels. Explain this in expandable help.
+- Calculate summaries at locations before spatial interpolation. Keep measured
+  L/R, predicted L+R and interpolated surfaces distinguishable. Test constant
+  curves, unequal bin spacing, band edges, missing data and agreement with a
+  direct calculation. Check legend, keyboard controls and existing single-
+  frequency behavior. Review the local heatmap before publication.
+
 ## References and decision gates
 
 - [REW All SPL graph and averaging](https://www.roomeqwizard.com/betahelp/help/html/graph_allspl.html)
