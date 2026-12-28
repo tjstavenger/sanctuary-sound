@@ -1,6 +1,7 @@
 ﻿{
   "schema_version": 1,
   "placement_status": "unconfirmed",
+  "physical_mapping": {"status":"unconfirmed","evidence":"","matches":[]},
   "coordinate_system": "Annotated plan pixels, origin top left; width 1452, height 1664",
   "width": 1452,
   "height": 1664,

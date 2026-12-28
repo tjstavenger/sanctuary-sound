@@ -1,5 +1,28 @@
 ﻿# Project Progress
 
+## Combined speaker Stage 4 — spatial views
+
+Added predicted L+R to the floor plan using the approved public projection.
+Calculated points use squares and measured values use circles. Optional
+interpolation is labeled as an estimate, with an additional warning about
+rapid L+R interference changes. Combined clarity and decay remain unavailable.
+Spatial differences require a complete, documented physical mapping. The
+current mapping is unconfirmed and no L+R pairs are approved.
+
+Files changed: webapp/floor.js, webapp/index.html, webapp/styles.css,
+webapp/floor-locations.json, tests/Test-CombinedFloor.js,
+tests/Test-PagesBuild.ps1, docs/COMPARISON_WEBSITE.md and PROGRESS.md.
+
+Validation: spatial, interpolation, chart guide, comparison and combined
+explorer JavaScript checks passed in the available Node runtime. Floor data,
+combined validation, derived data, projection, local site and Pages build
+checks passed. Synthetic fixtures exercise approved predictions and mapped
+differences. The in-app browser timed out connecting to the local server, so
+visual and keyboard review remains unverified.
+
+Next recommended task: confirm physical placement and timing evidence for
+representative locations, then review the local map. Stage 5 has not started.
+
 ## Combined speaker Stage 1
 
 Mapped 20 within-session pairs and audited their available export metadata.
