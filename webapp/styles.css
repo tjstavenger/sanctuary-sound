@@ -66,3 +66,8 @@ caption { text-align: left; padding: 8px; }
 .floor-color-labels { display: flex; justify-content: space-between; gap: 4px; font-size: .8rem; color: #344c49; }
 #floor-selection { padding: 12px; background: #edf4ef; border-radius: 6px; }
 @media (max-width: 650px) { .floor-layout { grid-template-columns: 1fr; gap: 14px; } }
+@media (max-width: 520px) {
+  .controls .metric { max-width: 100%; }
+  .choices { max-width: 100%; }
+  #combined-coverage, #combined-help { overflow-wrap: anywhere; }
+}

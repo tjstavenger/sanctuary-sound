@@ -15,6 +15,43 @@ and session with equal weight. The x coordinate is the geometric center
 of the interval. The final interval includes the last frequency sample.
 These display bins smooth fine detail and are not raw measurements.
 
+## Predicted L+R frequency response
+
+The optional L+R selection uses the Stage 2 vector sum of raw complex
+pressures for each within-session pair. The shared session reference is
+subtracted after summation. Each display bin averages the resulting dB
+samples, and each session summary gives available locations equal weight.
+Cancellation bins are unavailable in dB. Old and New can also show one
+approved location within that session. Location numbers do not establish
+physical matches across sessions.
+
+The public projection includes only pairs marked passed with confirmed
+physical reference evidence and an approved frequency range. Only complete
+display intervals inside that range are included. Difference requires ten
+available locations in each session at the bin. This keeps the two summaries
+equally weighted over complete session populations. Coverage is shown in the
+chart controls area. No current pairs meet the evidence gate, so L+R is
+unavailable until further validation.
+
+The prediction assumes identical mono input, shared timing, unchanged gain
+and polarity, and linear behavior. Routing and room conditions can change
+the result. Stereo program material can behave differently. Session
+normalization prevents conclusions about absolute loudness.
+
+Rebuild the public projection in PowerShell after rebuilding the derived data
+and reviewing the validation evidence
+
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\processing\Build-CombinedExplorer.ps1
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\Test-CombinedExplorer.ps1
+    node tests/Test-CombinedExplorer.js
+
+The projection requires matching passed Stage 1 and Stage 2 records,
+`physical_reference` set to `confirmed`, and `usable_range_hz` as a
+two-number inclusive interval. Evidence must be reviewed before those
+records are changed. The Stage 1 audit currently records unconfirmed
+references and requires a reviewed update to support an approval. RMS and
+vector averages remain diagnostic only. Spatial views are unchanged.
+
 The reference is shared by both speakers within a session and is based on
 500–2000 Hz. Playback and calibration levels may differ, so these curves
 describe relative shape. Averaging dB values here summarizes curves and

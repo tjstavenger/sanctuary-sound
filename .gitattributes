@@ -1,3 +1,6 @@
 data/processed/*.json text eol=lf
 data/processed/*.csv text eol=lf
 webapp/comparison-data.json text eol=lf
+data/derived/*.json text eol=lf
+data/validation/*.json text eol=lf
+webapp/combined-data.json text eol=lf

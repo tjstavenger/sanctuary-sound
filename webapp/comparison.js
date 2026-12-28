@@ -93,10 +93,11 @@ function renderSweepSummary(data) {
   }));
 }
 
-function renderComparison(data) {
+function renderComparison(data, combined) {
   const chart = document.querySelector('#chart');
   const metricControl = document.querySelector('#metric');
   const rangeControl = document.querySelector('#range');
+  const locationControl = document.querySelector('#combined-location');
   const ns = 'http://www.w3.org/2000/svg';
   function element(tag, attrs, content) {
     const node = document.createElementNS(ns, tag);
@@ -105,6 +106,9 @@ function renderComparison(data) {
     return node;
   }
   function draw() {
+    const combinedRadio = document.querySelector('input[name="speaker"][value="LR"]');
+    combinedRadio.disabled = metricControl.value !== 'spl';
+    if (combinedRadio.disabled && combinedRadio.checked) document.querySelector('input[name="speaker"][value="L"]').checked = true;
     const speaker = document.querySelector('input[name="speaker"]:checked').value;
     const view = document.querySelector('input[name="view"]:checked').value;
     const metric = metricControl.value;
@@ -113,8 +117,35 @@ function renderComparison(data) {
     const rangeExplanation = document.querySelector('#range-explanation');
     rangeExplanation.textContent = frequencyRanges[range].description;
     rangeExplanation.hidden = !frequencyRanges[range].description;
-    const { x, series } = restrictFrequencyRange(chartSeries(data, speaker, view, metric), range);
-    const [low, high] = chartBounds(data, view, metric);
+    const predicted = speaker === 'LR';
+    const individual = predicted && (view === 'old' || view === 'new');
+    document.querySelector('#location-control').hidden = !individual;
+    if (!individual) locationControl.value = 'all';
+    for (const option of locationControl.options) {
+      option.disabled = option.value !== 'all' && !combined.pairs.some(pair =>
+        pair.session === view && String(pair.location_id) === option.value);
+    }
+    if (individual && locationControl.selectedOptions[0]?.disabled) locationControl.value = 'all';
+    document.querySelector('#combined-help').hidden = !predicted;
+    const result = predicted ? combinedSeries(combined, view, locationControl.value) : chartSeries(data, speaker, view, metric);
+    const { x, series } = restrictFrequencyRange(result, range);
+    const [low, high] = predicted ? combinedBounds(combined, view) : chartBounds(data, view, metric);
+    const coverage = document.querySelector('#combined-coverage');
+    coverage.hidden = !predicted;
+    if (predicted) {
+      const indices = result.x.map((hz, i) => hz >= frequencyRanges[range].min && hz < frequencyRanges[range].max ? i : -1).filter(i => i >= 0);
+      const describe = session => {
+        const counts = indices.map(i => result.counts[session][i]);
+        return Math.min(...counts) + '–' + Math.max(...counts) + ' of ' + (individual && locationControl.value !== 'all' ? '1' : '10');
+      };
+      const available = series.some(item => item.values.some(Number.isFinite));
+      const noPrediction = combined.pairs.length === 0
+        ? 'Prediction unavailable until physical timing and level evidence is confirmed. '
+        : 'Prediction unavailable for this selection or range. ';
+      coverage.textContent = (available ? 'Approved prediction coverage per bin · ' : noPrediction + 'Coverage per bin · ') +
+        (view !== 'new' ? 'Old ' + describe('old') + ' ' : '') + (view !== 'old' ? 'New ' + describe('new') : '') +
+        (view === 'difference' ? '. Differences require all ten locations in each session.' : '.');
+    }
     const width = Math.max(260, Math.round(chart.clientWidth));
     const height = width < 520 ? 310 : 370;
     const left = 52, right = width - 15, top = 18, bottom = height - 52;
@@ -122,7 +153,7 @@ function renderComparison(data) {
     const sx = value => left + Math.log(value / xMin) / Math.log(xMax / xMin) * (right - left);
     const sy = value => bottom - (value - low) / (high - low) * (bottom - top);
     const svg = element('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-labelledby': 'svg-title svg-desc' });
-    svg.append(element('title', { id: 'svg-title' }, `${metrics[metric].label}, ${speaker === 'L' ? 'left' : 'right'} speaker`));
+    svg.append(element('title', { id: 'svg-title' }, `${metrics[metric].label}, ${predicted ? 'L+R predicted' : speaker === 'L' ? 'left speaker' : 'right speaker'}`));
     svg.append(element('desc', { id: 'svg-desc' }, 'Session summaries by frequency. Values are also available in the table below. Gaps indicate unavailable values.'));
     for (let i = 0; i <= 4; i++) {
       const value = low + (high - low) * i / 4, y = sy(value);
@@ -149,8 +180,12 @@ function renderComparison(data) {
     });
     chart.replaceChildren(svg);
     document.querySelector('#chart-guide-text').textContent = chartGuide(metric, view);
-    document.querySelector('#explanation').textContent = metrics[metric].explanation +
-      (view === 'difference' ? ' Difference is the new session summary minus the old session summary.' : ' Lines show the mean across the ten measurements for each session.');
+    document.querySelector('#explanation').textContent = predicted
+      ? 'Predicted response for identical mono input. ' + (individual && locationControl.value !== 'all'
+        ? 'Showing one location in this session.' : view === 'difference'
+          ? 'Difference is the new session summary minus the old session summary.'
+          : 'Lines summarize approved locations with equal weight.')
+      : metrics[metric].explanation + (view === 'difference' ? ' Difference is the new session summary minus the old session summary.' : ' Lines show the mean across the ten measurements for each session.');
     const legend = document.querySelector('#legend');
     legend.replaceChildren(...series.map(item => {
       const label = document.createElement('span');
@@ -180,12 +215,18 @@ function renderComparison(data) {
 }
 
 if (typeof document !== 'undefined') {
-  fetch('comparison-data.json').then(response => {
+  const load = path => fetch(path).then(response => {
     if (!response.ok) throw new Error('Data unavailable');
     return response.json();
-  }).then(data => {
+  });
+  Promise.all([load('comparison-data.json'), load('combined-data.json').catch(() => null)]).then(([data, combined]) => {
     if (data.schema_version !== 1) throw new Error('Unsupported data');
-    renderComparison(data);
+    if (!combined || combined.schema_version !== 1 || !Array.isArray(combined.pairs) ||
+      combined.frequency_hz.length !== data.frequency_hz.length ||
+      combined.frequency_hz.some((hz, i) => Math.abs(hz - data.frequency_hz[i]) > 1e-7)) {
+      combined = { frequency_hz: data.frequency_hz, pairs: [] };
+    }
+    renderComparison(data, combined);
     renderSweepSummary(data);
   }).catch(() => {
     document.querySelector('#explanation').textContent = 'The chart data could not be loaded. Open this page through the local web server and try again.';

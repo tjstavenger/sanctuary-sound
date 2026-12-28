@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sanctuary Sound Explorer | Lord of Life</title>
   <link rel="stylesheet" href="styles.css">
+  <script defer src="combined.js"></script>
   <script defer src="comparison.js"></script>
   <script defer src="interpolation.js"></script>
   <script defer src="floor.js"></script>
@@ -23,6 +24,7 @@
         <fieldset><legend>Speaker</legend><div class="choices">
           <label><input type="radio" name="speaker" value="L" checked><span>Left</span></label>
           <label><input type="radio" name="speaker" value="R"><span>Right</span></label>
+          <label><input type="radio" name="speaker" value="LR"><span>L+R predicted</span></label>
         </div></fieldset>
         <fieldset><legend>View</legend><div class="choices">
           <label><input type="radio" name="view" value="compare" checked><span>Compare</span></label>
@@ -42,7 +44,19 @@
           <option value="mid">Midrange</option>
           <option value="treble">Treble</option>
         </select></label>
+        <label class="metric" id="location-control" hidden>Location <select id="combined-location">
+          <option value="all">Session summary</option>
+          <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+          <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+          <option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+        </select></label>
       </div>
+      <p id="combined-coverage" class="range-explanation" role="status" hidden></p>
+      <details id="combined-help" hidden><summary>About the L+R prediction</summary>
+        <p>This predicts both speakers playing the same mono signal at the measured drive levels. Stereo material can behave differently. Timing errors, changed routing, gain, polarity, room conditions or nonlinear behavior can change the result.</p>
+        <p>At each frequency, the complex pressures are added using their measured phases. The predicted level is 20 log10 |pL + pR|, where p = 10^(SPL/20) exp(i phase). The shared session reference is subtracted after summation. Display bins average the resulting dB samples.</p>
+        <p>Only pairs and frequency ranges with confirmed timing and level evidence are shown. Session differences require all ten locations in each session at that bin. Location numbers do not establish physical matches across sessions.</p>
+      </details>
       <p id="range-explanation" class="range-explanation" hidden></p>
       <div class="chart-guide">
         <strong>What does this chart tell me?</strong>

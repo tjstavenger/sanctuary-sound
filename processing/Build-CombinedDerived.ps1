@@ -14,8 +14,12 @@ $statuses = @(foreach ($session in @('old','new')) {
         if ($matches[0].status -eq 'pass' -and $null -eq $matches[0].usable_range_hz) {
             throw 'Passed pair requires an approved range'
         }
-        # This stage supports whole-grid diagnostics only. A partial range cannot authorize the whole grid.
-        if ($matches[0].status -eq 'pass') { throw 'Review approved ranges before enabling public predictions' }
+        if ($matches[0].status -eq 'pass') {
+            $range = @($matches[0].usable_range_hz)
+            if ($matches[0].physical_reference -ne 'confirmed' -or $range.Count -ne 2 -or $null -eq $range[0] -or $null -eq $range[1] -or $range[0] -le 0 -or $range[1] -le $range[0]) {
+                throw 'Passed pair requires confirmed physical reference and an approved range.'
+            }
+        }
         [string]$matches[0].status
     }
 })
