@@ -189,3 +189,36 @@ Run the JavaScript checks from the repository root with
 Node.js is installed.
 Run `node tests/Test-CombinedFloor.js` for the spatial prediction and mapping
 checks. Synthetic fixtures exercise approved cases without altering evidence.
+
+## Frequency range maps
+
+Choose Bass (50–250 Hz), Midrange (250–2,000 Hz), Treble (2,000–8,000 Hz),
+or Full measured range (50–20,000 Hz) under frequency or range. The current
+shared grid limits the effective full range to 50.170898–19,999.87793 Hz;
+bass starts at 50.170898 Hz. Full includes frequencies above 8,000 Hz.
+The individual frequency choices remain available. Clarity and decay use
+individual REW bands only.
+
+Each location is summarized before spatial estimation. Each unsmoothed sample
+represents the interval between adjacent geometric midpoints, clipped to the
+measured endpoints and requested band. Its weight is the natural log of the
+interval's upper to lower frequency ratio. Shared edges have zero width.
+The summary is 10 log10(sum(weight × 10^(SPL/10)) / sum(weight)), with the
+shared session reference subtracted. Subtracting the reference before averaging
+power gives the same result. Missing required samples make the band unavailable;
+true cancellation contributes zero power, and an all-zero band has no dB value.
+The generated band metadata records the effective limits and number of
+shared grid samples with positive weight. A numeric result requires full
+coverage of those samples.
+L+R sums complex pressures on the original grid first and requires approval
+over the entire effective band. No current pairs are approved.
+
+The legend shows band-average relative level, not calibrated playback SPL.
+These summaries describe coverage across a frequency range. Predicting speech
+or music levels requires a source spectrum and calibrated playback levels.
+Differences require confirmed physical matches and values in both sessions.
+Interpolation remains a spatial estimate of the location summaries.
+
+Rebuild with `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\processing\Build-FloorBands.ps1`.
+Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\Test-FloorBands.ps1`
+and `node tests/Test-FloorBands.js` from the repository root.

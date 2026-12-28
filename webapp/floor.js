@@ -51,14 +51,23 @@ function floorPrediction(data, session, number, hz) {
   return Number.isFinite(pair.values?.[index]) ? pair.values[index] : null;
 }
 
-function floorMapValue(plan, data, combined, point, session, speaker, metric, hz) {
+function floorBandValue(bands, session, speaker, number, band) {
+  if (!bands?.bands?.some(b => b.id === band)) return null;
+  const value = bands.records.find(r => r.session === session && r.speaker === speaker && r.number === number)?.values?.[band];
+  return Number.isFinite(value) ? value : null;
+}
+
+function floorMapValue(plan, data, combined, point, session, speaker, metric, hz, bands = null) {
   if (session === 'difference') {
     if (!floorMappingConfirmed(plan)) return null;
-    const old = floorMapValue(plan, data, combined, point, 'old', speaker, metric, hz);
-    const fresh = floorMapValue(plan, data, combined, point, 'new', speaker, metric, hz);
+    const old = floorMapValue(plan, data, combined, point, 'old', speaker, metric, hz, bands);
+    const fresh = floorMapValue(plan, data, combined, point, 'new', speaker, metric, hz, bands);
     return Number.isFinite(old) && Number.isFinite(fresh) ? fresh - old : null;
   }
   const number = floorLocation(plan, point, session);
+  if (bands?.bands?.some(b => b.id === hz)) {
+    return metric === 'spl' ? floorBandValue(bands, session, speaker, number, hz) : null;
+  }
   if (speaker === 'LR') return metric === 'spl' ? floorPrediction(combined, session, number, hz) : null;
   const record = data.records.find(r => r.session === session && r.speaker === speaker && r.number === number);
   return floorValue(record, metric, hz);
@@ -92,7 +101,7 @@ function floorPointInk(value, low, high) {
   return (light + 0.05) / (dark + 0.05) >= 1.05 / (light + 0.05) ? '#132d29' : '#fff';
 }
 
-function renderFloor(plan, data, combined) {
+function renderFloor(plan, data, combined, bands) {
   const ns = 'http://www.w3.org/2000/svg';
   const get = id => document.getElementById(id);
   const make = (tag, attrs, text) => {
@@ -114,12 +123,29 @@ function renderFloor(plan, data, combined) {
     const metricControl = get('floor-metric');
     Array.from(metricControl.options).forEach(option => { option.disabled = speaker === 'LR' && option.value !== 'spl'; });
     if (speaker === 'LR') metricControl.value = 'spl';
-    const metric = get('floor-metric').value, hz = Number(get('floor-frequency').value);
-    get('floor-guide-text').textContent = floorGuide(metric, speaker, session);
+    const frequencyControl = get('floor-frequency');
+    const metric = metricControl.value;
+    Array.from(frequencyControl.options).forEach(option => {
+      option.disabled = metric !== 'spl' && bands.bands.some(b => b.id === option.value);
+    });
+    if (frequencyControl.selectedOptions[0]?.disabled) frequencyControl.value = '1000';
+    const choice = frequencyControl.value;
+    const band = bands.bands.find(b => b.id === choice);
+    const hz = band ? choice : Number(choice);
+    const limits = get('floor-band-limits');
+    limits.hidden = !band;
+    limits.textContent = band ? 'Effective range: ' + band.effective_hz.map(n => Number(n.toFixed(2))).join('–') +
+      ' Hz. Legend: band-average relative level (dB).' : '';
+    get('floor-guide-text').textContent = band && speaker !== 'LR'
+      ? 'Compare the band-average relative level across proposed locations. ' +
+        (session === 'difference' ? 'Differences use confirmed matching locations. ' : '') +
+        'Blue is lower and red is higher on the scale.'
+      : (band ? 'Compare the band-average relative level across proposed locations. ' : '') + floorGuide(metric, speaker, session);
     const unit = metric === 't20_s' ? 's' : 'dB';
-    const valueAt = (point, view) => floorMapValue(plan, data, combined, point, view, speaker, metric, hz);
+    const valueAt = (point, view) => floorMapValue(plan, data, combined, point, view, speaker, metric, hz, bands);
     // Keep the same scale across sessions. Differences use symmetric bounds.
-    const all = session === 'difference'
+    const all = band ? plan.points.flatMap(p => (session === 'difference' ? ['difference'] : ['old', 'new'])
+      .map(s => valueAt(p.number, s))).filter(Number.isFinite) : session === 'difference'
       ? plan.points.flatMap(p => ['L', 'R', 'LR'].map(s => floorMapValue(plan, data, combined, p.number, session, s, metric, hz))).filter(Number.isFinite)
       : speaker === 'LR'
         ? plan.points.flatMap(p => ['old', 'new'].map(s => valueAt(p.number, s))).filter(Number.isFinite)
@@ -133,7 +159,8 @@ function renderFloor(plan, data, combined) {
       get('floor-key-high').textContent = high === low ? '' : label(high);
     }
     get('floor-scale').textContent = all.length
-      ? 'Color scale: ' + low.toFixed(1) + ' to ' + high.toFixed(1) + ' ' + unit + ' (blue to red).'
+      ? (band ? (session === 'difference' ? 'Band-average relative level difference: ' : 'Band-average relative level: ') : 'Color scale: ') +
+        low.toFixed(1) + ' to ' + high.toFixed(1) + ' ' + unit + ' (blue to red).'
       : speaker === 'LR' ? 'No approved L+R predictions are available for this selection.' : 'No values available.';
     const points = get('floor-points'), body = get('floor-table').tBodies[0];
     points.replaceChildren();
@@ -170,7 +197,8 @@ function renderFloor(plan, data, combined) {
         (speaker === 'LR' ? 'L+R interference can change rapidly between seats, making this surface especially uncertain. ' : '') +
         (floorMappingConfirmed(plan) ? '' : 'Placement is still a preview.');
     }
-    const kind = session === 'difference' ? 'Calculated difference' : speaker === 'LR' ? 'Calculated prediction' : 'Measured value';
+    const kind = (session === 'difference' ? 'Calculated difference' : speaker === 'LR' ? 'Calculated prediction' : 'Measured value') +
+      (band ? ' · band average' : '');
     const describe = (number, value) => 'Point ' + number + ' · ' + kind + ' · ' + (value == null ? 'Unavailable' : value.toFixed(1) + ' ' + unit);
     const updateSelection = () => {
       get('floor-selection').textContent = selected == null ? 'Select a numbered point.' : describe(selected, valueAt(selected, session));
@@ -202,15 +230,15 @@ function renderFloor(plan, data, combined) {
 }
 
 if (typeof document !== 'undefined') {
-  Promise.all(['floor-locations.json', 'floor-data.json', 'combined-data.json'].map(path => fetch(path).then(response => {
+  Promise.all(['floor-locations.json', 'floor-data.json', 'combined-data.json', 'floor-bands.json'].map(path => fetch(path).then(response => {
     if (!response.ok) throw new Error('Floor data unavailable');
     return response.json();
-  }))).then(([plan, data, combined]) => {
-    if (plan.schema_version !== 1 || data.schema_version !== 1 || combined.schema_version !== 1) throw new Error('Unsupported floor data');
-    renderFloor(plan, data, combined);
+  }))).then(([plan, data, combined, bands]) => {
+    if (plan.schema_version !== 1 || data.schema_version !== 1 || combined.schema_version !== 1 || bands.schema_version !== 1) throw new Error('Unsupported floor data');
+    renderFloor(plan, data, combined, bands);
   }).catch(() => { document.getElementById('floor-error').textContent = 'The floor-plan data could not be loaded.'; });
 }
 
 if (typeof module !== 'undefined' && module.exports) module.exports = {
-  floorValue, floorColor, floorGuide, floorMappingConfirmed, floorLocation, floorPrediction, floorMapValue, floorBounds
+  floorValue, floorColor, floorGuide, floorMappingConfirmed, floorLocation, floorPrediction, floorMapValue, floorBounds, floorBandValue
 };
