@@ -1,7 +1,7 @@
 // Run with Node.js: node tests/Test-Comparison.js
 const assert = require('node:assert/strict');
 const data = require('../webapp/comparison-data.json');
-const { chartSeries, chartBounds, frequencyRanges, restrictFrequencyRange, frequencyTicks, sweepSummaryRows } = require('../webapp/comparison.js');
+const { chartSeries, chartScale, frequencyRanges, restrictFrequencyRange, frequencyTicks, sweepSummaryRows } = require('../webapp/comparison.js');
 
 for (const row of sweepSummaryRows(data)) {
   for (const stats of [row.old, row.fresh]) {
@@ -37,14 +37,23 @@ for (const speaker of ['L', 'R']) {
     assert.equal(old.x.length, old.series[0].values.length);
     assert.deepEqual(old.x, fresh.x);
     assert.equal(diff.x.length, diff.series[0].values.length);
-    const [low, high] = chartBounds(data, 'difference', metric);
-    assert.equal(low, -high);
+    const { low, high, ticks } = chartScale(diff.series, metric, 'difference');
+    assert.ok(low <= 0 && high >= 0 && ticks.includes(0));
     diff.series[0].values.forEach((value, i) => {
       const a = old.series[0].values[i], b = fresh.series[0].values[i];
       assert.equal(value, a == null || b == null ? null : b - a);
       if (value != null) assert.ok(Number.isFinite(value) && value >= low && value <= high);
     });
-    assert.deepEqual(chartBounds(data, 'old', metric), chartBounds(data, 'new', metric));
+    for (const view of ['compare', 'old', 'new', 'difference']) {
+      const series = chartSeries(data, speaker, view, metric).series;
+      for (const height of [180, 300]) {
+        const scale = chartScale(series, metric, view, height);
+        assert.ok(scale.high > scale.low && scale.ticks.length <= 10);
+        assert.ok(series.flatMap(item => item.values.filter(Number.isFinite))
+          .every(value => value >= scale.low && value <= scale.high));
+        if (metric === 'c50_db' || view === 'difference') assert.ok(scale.ticks.includes(0));
+      }
+    }
   }
   for (const session of ['old', 'new']) {
     for (const band of data.sessions[session][speaker].bands) {

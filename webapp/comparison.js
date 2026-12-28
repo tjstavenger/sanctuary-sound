@@ -2,18 +2,19 @@
 const metrics = {
   spl: { label: 'Relative response', unit: 'dB', explanation: 'Relative frequency response shows how the balance of sound changes from low to high frequencies.' },
   c50_db: { label: 'C50', unit: 'dB', explanation: 'C50 compares sound arriving in the first 50 milliseconds with later sound.' },
-  c80_db: { label: 'C80', unit: 'dB', explanation: 'C80 uses an 80 millisecond window to compare early and later sound.' },
   t20_s: { label: 'T20', unit: 's', explanation: 'T20 estimates the time for sound to decay using part of the measured decay.' }
 };
 const colors = { old: '#a45b25', new: '#176e65', difference: '#4659a0' };
   const chartGuides = {
     spl: 'See how bass, voice frequencies and treble balance out. Higher parts of the line have more level relative to the shared reference.',
-    c50_db: 'See how sound in the first 50 milliseconds compares with later sound. Higher C50 means more early sound relative to late sound, which can help speech clarity.',
-    c80_db: 'See how much sound arrives in the first 80 milliseconds compared with later sound. Higher C80 means more early sound relative to late sound.',
+    c50_db: 'See how sound in the first 50 milliseconds compares with later sound. At 0 dB, early and late sound energy are equal. Higher C50 means more early sound relative to late sound, which can help speech clarity.',
     t20_s: 'See how long sound takes to fade, as estimated from part of its decay. Higher values mean a longer fade and potentially more lingering sound.'
   };
 
   function chartGuide(metric, view) {
+    if (metric === 'c50_db' && view === 'difference') {
+      return 'Above zero means the new C50 is higher; below zero means it is lower. Zero means no change in C50.';
+    }
     return chartGuides[metric] + (view === 'difference'
       ? ' Above zero means the new value is higher; below zero means it is lower.' : '');
   }
@@ -61,16 +62,24 @@ function chartSeries(data, speaker, view, metric) {
   return { x, series };
 }
 
-function chartBounds(data, view, metric) {
-  const all = ['L', 'R'].flatMap(speaker => chartSeries(data, speaker, view === 'difference' ? 'difference' : 'compare', metric)
-    .series.flatMap(series => series.values.filter(value => value != null)));
-  const min = Math.min(...all, 0), max = Math.max(...all, 0);
-  const step = metric === 't20_s' ? 0.5 : 5;
-  if (view === 'difference') {
-    const limit = Math.max(step, Math.ceil(Math.max(Math.abs(min), Math.abs(max)) / step) * step);
-    return [-limit, limit];
-  }
-  return [Math.floor(min / step) * step, Math.max(step, Math.ceil(max / step) * step)];
+// Fit the displayed series with rounded ticks and a little breathing room.
+function chartScale(series, metric, view, height = 300) {
+  const values = series.flatMap(item => item.values.filter(Number.isFinite));
+  if (!values.length) return { low: 0, high: 1, ticks: [0, 0.25, 0.5, 0.75, 1] };
+  const includeZero = metric === 'c50_db' || view === 'difference';
+  let min = Math.min(...values), max = Math.max(...values);
+  if (includeZero) { min = Math.min(min, 0); max = Math.max(max, 0); }
+  const padding = (max - min) * 0.05 || Math.max(Math.abs(min) * 0.05, 0.1);
+  min -= padding; max += padding;
+  const target = Math.max(3, Math.min(7, Math.floor(height / 50)));
+  const rawStep = (max - min) / target;
+  const magnitude = 10 ** Math.floor(Math.log10(rawStep));
+  const step = [1, 2, 2.5, 5, 10].find(n => n * magnitude >= rawStep) * magnitude;
+  const first = Math.floor(min / step), last = Math.ceil(max / step);
+  const low = first * step, high = last * step;
+  const ticks = Array.from({ length: last - first + 1 }, (_, i) =>
+    Number(((first + i) * step).toPrecision(12)));
+  return { low, high, ticks };
 }
 
 function sweepSummaryRows(data) {
@@ -129,21 +138,21 @@ function renderComparison(data, combined) {
     document.querySelector('#combined-help').hidden = !predicted;
     const result = predicted ? combinedSeries(combined, view, locationControl.value) : chartSeries(data, speaker, view, metric);
     const { x, series } = restrictFrequencyRange(result, range);
-    const [low, high] = predicted ? combinedBounds(combined, view) : chartBounds(data, view, metric);
     const width = Math.max(260, Math.round(chart.clientWidth));
     const height = width < 520 ? 310 : 370;
     const left = 52, right = width - 15, top = 18, bottom = height - 52;
+    const { low, high, ticks: yTicks } = chartScale(series, metric, view, bottom - top);
     const xMin = Math.min(...x), xMax = Math.max(...x);
     const sx = value => left + Math.log(value / xMin) / Math.log(xMax / xMin) * (right - left);
     const sy = value => bottom - (value - low) / (high - low) * (bottom - top);
     const svg = element('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-labelledby': 'svg-title svg-desc' });
     svg.append(element('title', { id: 'svg-title' }, `${metrics[metric].label}, ${predicted ? 'L+R predicted' : speaker === 'L' ? 'left speaker' : 'right speaker'}`));
     svg.append(element('desc', { id: 'svg-desc' }, 'Session summaries by frequency. Values are also available in the table below. Gaps indicate unavailable values.'));
-    for (let i = 0; i <= 4; i++) {
-      const value = low + (high - low) * i / 4, y = sy(value);
+    yTicks.forEach(value => {
+      const y = sy(value);
       svg.append(element('line', { x1: left, x2: right, y1: y, y2: y, class: 'grid' }));
       svg.append(element('text', { x: left - 8, y: y + 4, 'text-anchor': 'end', class: 'axis-label' }, Number(value.toFixed(2))));
-    }
+    });
     const ticks = frequencyTicks(xMin, xMax, right - left);
     ticks.forEach(value => {
       const px = sx(value);
@@ -152,6 +161,11 @@ function renderComparison(data, combined) {
     });
     svg.append(element('text', { x: (left + right) / 2, y: height - 5, 'text-anchor': 'middle', class: 'axis-label' }, 'Frequency (Hz, log scale)'));
     svg.append(element('text', { x: left, y: 12, class: 'axis-label' }, metrics[metric].unit));
+    if (metric === 'c50_db' && low <= 0 && high >= 0) {
+      const line = element('line', { x1: left, x2: right, y1: sy(0), y2: sy(0), class: 'zero-line' });
+      line.append(element('title', {}, view === 'difference' ? '0 dB: no change in C50' : '0 dB: equal early and late sound energy'));
+      svg.append(line);
+    }
     series.forEach(item => {
       let path = '', connected = false;
       item.values.forEach((value, i) => {
@@ -218,5 +232,5 @@ if (typeof document !== 'undefined') {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { chartSeries, chartBounds, frequencyRanges, restrictFrequencyRange, frequencyTicks, sweepSummaryRows, chartGuide };
+    module.exports = { chartSeries, chartScale, frequencyRanges, restrictFrequencyRange, frequencyTicks, sweepSummaryRows, chartGuide };
 }

@@ -33,6 +33,7 @@ select { margin-top: 5px; min-height: 42px; max-width: 100%; }
 .chart { width: 100%; }
 .chart svg { width: 100%; display: block; height: auto; overflow: visible; }
 .grid { stroke: #dce5e1; stroke-width: 1; }
+.zero-line { stroke: #526563; stroke-width: 1.7; stroke-dasharray: 6 4; }
 .axis-label { fill: #42585e; font-size: 13px; }
 .series { fill: none; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
 .notes, footer { padding: 27px 0 10px; max-width: 800px; }

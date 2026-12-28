@@ -6,7 +6,6 @@ function floorGuide(metric, speaker = 'L', session = 'old') {
   const descriptions = {
     spl: 'Compare relative level at the selected frequency across measured locations.',
     c50_db: 'Compare sound in the first 50 milliseconds with later sound at each measured location. Higher C50 means more early sound relative to late sound.',
-    c80_db: 'Compare sound in the first 80 milliseconds with later sound at each measured location. Higher C80 means more early sound relative to late sound.',
     t20_s: 'Compare how quickly sound fades at each measured location. Higher T20 means sound lingers longer.'
   };
   return (descriptions[metric] ?? '') + (session === 'difference' ? ' Differences use confirmed matching locations.' : '') +
