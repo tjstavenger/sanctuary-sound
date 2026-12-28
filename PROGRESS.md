@@ -1,5 +1,24 @@
 # Project Progress
 
+## Seating-only heatmap calculations
+
+Restricted heatmap scales and spatial estimates to measurements inside the
+four outlined seating areas. Location 10 remains visible as a marker and in
+the values table. In-seat extremes still contribute to the scale and surface.
+Mirrored estimates must originate and land within seating areas.
+
+Files changed: webapp/floor.js, tests/Test-SeatingScale.js,
+docs/COMPARISON_WEBSITE.md and PROGRESS.md.
+
+Validation: all ten JavaScript checks, local site checks, Pages build and link
+checks passed. Git whitespace checks passed.
+
+Limitations: seating outlines are approximate plan annotations. Browser
+interaction was not verified. Estimated values remain uncertain outside the
+boundary of the included seating measurements.
+
+Next recommended task: visually review the seating-only map in the local preview.
+
 ## Chart and floor-plan value hovers
 
 Added a floating readout for the nearest displayed chart bin. Compare shows
