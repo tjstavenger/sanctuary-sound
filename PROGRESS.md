@@ -17,6 +17,10 @@ Known limit: location matching relies on operator confirmation. Browser
 interaction was not checked. Next recommended task: review New − Old in the
 local preview.
 
+The Pages validation initially failed because Test-FloorData.ps1 still
+required unconfirmed placement. Updated it to check confirmed mapping status,
+evidence and complete unique mapping columns. The floor data check passed.
+
 ## Clarify measurement locations
 
 Updated the map labels and guides to identify the numbered points as actual
