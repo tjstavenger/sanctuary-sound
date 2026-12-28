@@ -1,5 +1,13 @@
 # Project Progress
 
+## Combined speaker stage prompts
+
+Added copy-and-paste AI Coding Agent prompts for all five combined speaker
+stages, including branch, PR, validation and review stopping points.
+Files changed: `docs/COMBINED_SPEAKER_PLAN.md` and `PROGRESS.md`.
+Validation: reviewed prompts against stage scope and ran `git diff --check`.
+No runtime changes. Next task remains Stage 1 pairing and timing validation.
+
 ## Heatmap frequency-range planning
 
 Added Stage 5 to the combined speaker plan for bass, midrange, treble and

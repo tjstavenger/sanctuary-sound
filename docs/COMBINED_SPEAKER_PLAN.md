@@ -129,3 +129,81 @@ still applies. The proposed vector sum is a separately labeled prediction,
 conditional on validation. Update project rules and methodology explicitly when
 the feature is approved for implementation. This plan does not authorize a
 deployment or claim that the exported phase has already passed validation.
+
+## AI Coding Agent prompts
+
+Use one prompt at a time after the preceding stage has been reviewed and
+merged. Each stage has its own branch and PR. The plan PR itself must be
+merged before starting Stage 1.
+
+### Stage 1 prompt — Verify pairing and timing
+
+```text
+Read AGENTS.md, README.md, PROGRESS.md, and docs/COMBINED_SPEAKER_PLAN.md.
+Implement Stage 1 only, Verify pairing and timing. Start from the latest
+merged main on a new feature branch and open a PR targeting main.
+Verify the 20 within-session L/R pairs, audit timing and level metadata,
+and compare one old and one new pair against REW A+B when possible.
+Document settings, tolerances, discrepancies and any example exports you
+need me to provide. Do not claim validation if evidence is missing.
+Run relevant checks, update PROGRESS.md, and report results and limitations
+in the PR. Wait for my review before merging or starting Stage 2.
+```
+
+### Stage 2 prompt — Generate and test derived data
+
+```text
+Read AGENTS.md, README.md, PROGRESS.md, and docs/COMBINED_SPEAKER_PLAN.md.
+Implement Stage 2 only, Generate and test derived data. Start from the latest
+merged main on a new feature branch and open a PR targeting main.
+Use the Stage 1 validation results. Generate deterministic derived data for
+the vector sum, RMS average and vector average as supported by the evidence.
+Test formulas, edge cases, source pairing, normalization and REW agreement.
+Preserve raw data and document any unvalidated outputs. Do not add UI yet.
+Run relevant checks, update PROGRESS.md, and report results and limitations
+in the PR. Wait for my review before merging or starting Stage 3.
+```
+
+### Stage 3 prompt — Add L+R to the frequency explorer
+
+```text
+Read AGENTS.md, README.md, PROGRESS.md, and docs/COMBINED_SPEAKER_PLAN.md.
+Implement Stage 3 only, Add L+R to the frequency explorer. Start from the
+latest merged main on a new feature branch and open a PR targeting main.
+Preserve measured L/R views and add the validated predicted L+R view.
+Label optional averaging diagnostics distinctly if enabled. Support valid
+Old, New and Difference views with consistent normalization and explain
+the assumptions and limitations in plain language. Test accessibility,
+responsive layout and chart calculations. Do not extend heatmaps yet.
+Run relevant checks, update PROGRESS.md, and report results and limitations
+in the PR. Wait for my review before merging or starting Stage 4.
+```
+
+### Stage 4 prompt — Extend spatial views
+
+```text
+Read AGENTS.md, README.md, PROGRESS.md, and docs/COMBINED_SPEAKER_PLAN.md.
+Implement Stage 4 only, Extend spatial views and document limits. Start from
+the latest merged main on a new feature branch and open a PR targeting main.
+Add validated predicted L+R to location maps. Distinguish measured points,
+calculated predictions and interpolated estimates. Keep combined C50, C80
+and T20 unavailable without separate validation. Test map values and labels.
+Run relevant checks including the Pages build, update PROGRESS.md, and
+report results and limitations in the PR. Wait for my review before merging
+or starting Stage 5.
+```
+
+### Stage 5 prompt — Add frequency-range heatmaps
+
+```text
+Read AGENTS.md, README.md, PROGRESS.md, and docs/COMBINED_SPEAKER_PLAN.md.
+Implement Stage 5 only, Add frequency-range heatmaps. Start from the latest
+merged main on a new feature branch and open a PR targeting main.
+Keep individual-frequency choices and add bass, midrange, treble and full
+measured range. Use the documented log-frequency weighted power calculation
+at each location, including validated L+R where available. Explain the
+relative-level legend and limits for real program material. Test band edges,
+missing data, normalization and map controls. Review the local heatmap.
+Run relevant checks including the Pages build, update PROGRESS.md, and
+report results and limitations in the PR. Wait for my review before merging.
+```
