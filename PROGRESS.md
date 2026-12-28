@@ -1,5 +1,96 @@
 # Project Progress
 
+## Combined validation tolerance decision
+
+At the user's request, changed the 0.03 normalized magnitude-error limit to a
+diagnostic flag. The 95% within 0.5 dB target remains, with outlier review and
+shared timing and level evidence required for a pass. Both example pairs meet
+the percentage target and have localized flagged bins. Physical timing and
+the cause of the discrepancies remain unverified.
+
+Files changed: `docs/COMBINED_SPEAKER_PLAN.md` and `PROGRESS.md`.
+Validation: reviewed the criteria and Stage 1 prompt for consistency and
+checked Git whitespace. No runtime or source data changes.
+
+Next recommended task: review timing and IR window evidence for Stage 1.
+
+## Combined discrepancy investigation
+
+Checked the magnitude and phase differences against the two REW sum exports.
+The largest non-null dB discrepancies were 1.821 dB (old, 1,076 Hz) and
+1.806 dB (new, 394 Hz). The largest normalized magnitude errors were 0.0759
+and 0.0823 respectively. These are localized discrepancies and their cause is
+not yet established. REW documents that arithmetic uses IR windows and that
+the result has its own window settings.
+
+Files changed: `PROGRESS.md`. Validation: recomputed both full-grid sums and
+inspected the discrepant bins. No source data changed. Next task: inspect
+original and sum IR window and timing settings with the user.
+
+## Old combined export recheck
+
+The re-exported old sum is unsmoothed at 0.36621094 Hz spacing and matches all
+54,477 source frequencies. Of 54,308 non-null bins, 54,216 (99.83%) agree
+within 0.5 dB. The separate 0.03 normalized magnitude-error limit is exceeded
+in 54 bins between 99 and 2,726 Hz, with a maximum of 0.0759 near 1,076 Hz.
+The old pair meets the percentage target but does not meet the all-bin error
+limit. Investigate discrepancies and timing evidence before passing either
+pair.
+
+Files changed: `PROGRESS.md`. Source exports remain untouched.
+Validation: compared the old sum with complex addition of the original L/R
+exports over the full shared grid. Next task: investigate the discrepant
+bins and REW window settings.
+
+## Initial combined export check
+
+Inspected the two supplied REW sums. The old export used 1/6-octave smoothing
+and 96 PPO spacing, so it needs re-exporting unsmoothed at linear resolution.
+The new export matches the source grid at all 54,477 rows. Of 53,823 non-null
+bins, 53,782 agreed within 0.5 dB. Six bins exceeded the proposed 0.03
+normalized magnitude-error threshold, with a maximum of 0.0823. Investigate
+these discrepancies before passing the new pair. Physical timing remains
+unverified.
+
+Files changed: `PROGRESS.md` only. Supplied exports were left unchanged.
+Validation: compared the new sum against the original L/R SPL and phase
+exports using complex addition. The old sum is not suitable for this check.
+
+Next recommended task: re-export the old sum with no smoothing and linear
+measurement resolution.
+
+## Combined speaker plan revisions
+
+Updated the plan with proposed REW agreement tolerances, per-pair validation
+decisions, shared session normalization, separate spatial confirmation, and
+explicit band weighting and missing-data rules. Kept averaging diagnostics
+optional and allowed a separately reviewed measured-only band-map scope.
+Updated the stage prompts to reflect these decisions.
+
+Files changed: `docs/COMBINED_SPEAKER_PLAN.md` and `PROGRESS.md`.
+
+Validation: reviewed the documentation diff and checked Git whitespace.
+No runtime changes or REW validation were performed. The proposed tolerances
+and timing evidence remain subject to review.
+
+Next recommended task: review the revised Stage 1 criteria before collecting
+REW comparison exports.
+
+## Combined speaker plan review
+
+Reviewed `docs/COMBINED_SPEAKER_PLAN.md` against the data audit, existing
+normalization and floor mapping. Recommended explicit validation gates,
+normalization and missing-data rules, and separating optional diagnostics and
+band maps from the core prediction. No implementation or plan changes made.
+
+Files changed: `PROGRESS.md`.
+
+Validation: inspected the plan, source export headers and relevant methodology;
+`git diff --check` passed before this entry. Timing remains unverified.
+
+Next recommended task: review the proposed Stage 1 validation criteria before
+collecting REW comparison exports.
+
 ## Combined speaker stage prompts
 
 Added copy-and-paste AI Coding Agent prompts for all five combined speaker
