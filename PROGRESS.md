@@ -1,5 +1,22 @@
 # Project Progress
 
+## Enable floor-map session differences
+
+Recorded the operator's confirmation that the same numbered measurement
+locations match across Old and New to the accuracy needed for this application.
+The complete mapping enables New − Old in the floor-map session selector.
+Differences remain relative for frequency response and require values in both
+sessions. Interpolated surfaces remain estimates.
+
+Files changed: webapp/floor-locations.json, tests/Test-CombinedFloor.js,
+docs/COMPARISON_WEBSITE.md and PROGRESS.md.
+
+Validation: combined floor JavaScript checks passed, including real location
+and band differences. Local site and Pages build checks passed.
+Known limit: location matching relies on operator confirmation. Browser
+interaction was not checked. Next recommended task: review New − Old in the
+local preview.
+
 ## Clarify measurement locations
 
 Updated the map labels and guides to identify the numbered points as actual

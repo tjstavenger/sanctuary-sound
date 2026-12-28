@@ -47,7 +47,25 @@ const readJson = path => JSON.parse(fs.readFileSync(path, 'utf8').replace(/^\uFE
 const actualPlan = readJson('webapp/floor-locations.json');
 const actualCombined = readJson('webapp/combined-data.json');
 const actualData = readJson('webapp/floor-data.json');
-if (!floorMappingConfirmed(actualPlan)) {
-  assert.equal(floorMapValue(actualPlan, actualData, actualCombined, 1, 'difference', 'L', 'spl', 1000), null);
+const actualBands = readJson('webapp/floor-bands.json');
+assert.ok(floorMappingConfirmed(actualPlan));
+let availableDifferences = 0;
+for (const { number } of actualPlan.points) {
+  for (const speaker of ['L', 'R', 'LR']) {
+    for (const metric of ['spl', 'c50_db', 'c80_db', 't20_s']) {
+      const at = session => floorMapValue(actualPlan, actualData, actualCombined, number, session, speaker, metric, 1000);
+      const old = at('old'), fresh = at('new');
+      assert.equal(at('difference'), Number.isFinite(old) && Number.isFinite(fresh) ? fresh - old : null);
+    }
+    for (const { id } of actualBands.bands) {
+      const at = session => floorMapValue(actualPlan, actualData, actualCombined, number, session, speaker, 'spl', id, actualBands);
+      const old = at('old'), fresh = at('new');
+      if (Number.isFinite(old) && Number.isFinite(fresh)) {
+        assert.equal(at('difference'), fresh - old);
+        availableDifferences++;
+      } else assert.equal(at('difference'), null);
+    }
+  }
 }
+assert.ok(availableDifferences > 0);
 console.log('Combined floor checks passed.');

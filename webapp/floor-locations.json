@@ -1,7 +1,22 @@
 ﻿{
   "schema_version": 1,
-  "placement_status": "unconfirmed",
-  "physical_mapping": {"status":"unconfirmed","evidence":"","matches":[]},
+  "placement_status": "confirmed",
+  "physical_mapping": {
+    "status": "confirmed",
+    "evidence": "Project operator confirmed the same numbered measurement locations were used in Old and New, to the accuracy needed for this application.",
+    "matches": [
+      {"point":1,"old_number":1,"new_number":1},
+      {"point":2,"old_number":2,"new_number":2},
+      {"point":3,"old_number":3,"new_number":3},
+      {"point":4,"old_number":4,"new_number":4},
+      {"point":5,"old_number":5,"new_number":5},
+      {"point":6,"old_number":6,"new_number":6},
+      {"point":7,"old_number":7,"new_number":7},
+      {"point":8,"old_number":8,"new_number":8},
+      {"point":9,"old_number":9,"new_number":9},
+      {"point":10,"old_number":10,"new_number":10}
+    ]
+  },
   "coordinate_system": "Annotated plan pixels, origin top left; width 1452, height 1664",
   "width": 1452,
   "height": 1664,

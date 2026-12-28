@@ -127,9 +127,9 @@ outdated seating. Coordinates in webapp/floor-locations.json use the annotated
 image's pixel coordinates, measured from its top left. The numbered locations
 follow source-data/floorplan/locations.txt and the annotated image. Left and
 right labels show the annotated speaker positions. The numbered points mark
-actual measurement locations. The display currently uses the same numbered
-location for each session and speaker. The difference option remains disabled
-until physical mapping is confirmed.
+actual measurement locations. The project operator confirmed that the same
+numbered locations match across sessions to the accuracy needed for this
+application. The difference option is enabled when the complete mapping loads.
 
 For a reviewed mapping, set `placement_status` and
 `physical_mapping.status` to `confirmed` in floor-locations.json, record
@@ -138,7 +138,8 @@ point with `point`, `old_number` and `new_number`. Each number must occur
 once in its respective column. The mapping applies to both speakers within
 each session. A matching number alone is insufficient evidence. Differences
 are New minus Old at the confirmed location, with symmetric color bounds.
-The current mapping has no confirmation.
+The current mapping records the operator's confirmation. Location accuracy
+is sufficient for this application and does not imply survey precision.
 
 Four dashed seating-area outlines are traced from the annotated plan in the
 same pixel coordinate system. They identify the left, left-center, right-center
@@ -180,7 +181,7 @@ selected metric and frequency. Markers remain visible above the surface.
 
 The surface is a visual estimate, especially uncertain in gaps and beyond
 the outermost measurements. It cannot capture local reflections or rapid frequency-dependent
-changes. Cross-session measurement matching remains unconfirmed. No symmetry
+changes. Cross-session measurement matching is operator-confirmed. No symmetry
 assumptions are used. Predicted L+R interference can
 change rapidly between seats, making its interpolated surface particularly
 uncertain. Spatial differences require confirmed mapping and values in both
