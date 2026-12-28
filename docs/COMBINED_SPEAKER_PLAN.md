@@ -1,5 +1,16 @@
 # Combined speaker views — staged implementation plan
 
+## Reviewed change to validation scope
+
+The operator confirmed the measurement conditions and authorized using the
+location-1 REW sums from each session to check the calculation for all
+within-session pairs. The observed 1.821 dB and 1.806 dB peaks were accepted
+for this audience. Other pairs receive modeled predictions after source
+identity and grid checks, with their lack of individual REW comparison
+recorded explicitly. This decision supersedes the per-pair REW comparison
+requirement below for this dataset. Physical old/new floor matching remains
+unconfirmed.
+
 ## Goal and scope
 
 Add L, R and L+R selection for frequency response in the static explorer. L and

@@ -1,5 +1,11 @@
 # Combined speaker Stage 2 derived data
 
+The subsequent operator review authorized the checked calculation for all
+20 pairs. Location 1 in each session was compared directly with REW.
+Other pairs are modeled using the same method and checked source grids.
+The original Stage 2 record below describes the earlier diagnostic-only state.
+See [Stage 1 validation](COMBINED_STAGE_1_VALIDATION.md) for the current decision.
+
 Run from the repository root in PowerShell
 
     powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\processing\Build-CombinedDerived.ps1

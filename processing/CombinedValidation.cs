@@ -31,6 +31,22 @@ public static class CombinedValidation {
             yield return v;
         }
     }
+    public static void CheckGrid(string reference, string left, string right) {
+        int rows = 0;
+        using (var a = Read(reference).GetEnumerator())
+        using (var b = Read(left).GetEnumerator())
+        using (var c = Read(right).GetEnumerator()) {
+            while (true) {
+                bool ha = a.MoveNext(), hb = b.MoveNext(), hc = c.MoveNext();
+                if (ha != hb || ha != hc) throw new InvalidDataException("Unequal grid lengths");
+                if (!ha) break;
+                if (a.Current[0] != b.Current[0] || a.Current[0] != c.Current[0])
+                    throw new InvalidDataException("Grid mismatch");
+                rows++;
+            }
+        }
+        if (rows == 0) throw new InvalidDataException("Empty grid");
+    }
     public static CombinedBinResult Compare(string left, string right, string sum) {
         var result = new CombinedBinResult();
         double prev = 0;

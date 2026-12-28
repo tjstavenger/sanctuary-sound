@@ -116,7 +116,7 @@ public static class CombinedDerived
         }
         edges[count] = axis.Length;
         var bld = new StringBuilder();
-        bld.Append("{\"schema_version\":1,\"method_version\":1,\"purpose\":\"Unvalidated diagnostic data; public prediction withheld\",\"units\":\"relative dB\",\"timing_validation\":\"See per-pair status; physical reference unconfirmed\",\"assumptions\":\"Coherent mono, unchanged gain, polarity and shared timing, linear system\",\"normalization\":\"Subtract shared session reference after combining raw pressure\",\"aggregation\":\"Arithmetic mean of relative dB on 180 log display intervals; null if any cancellation\",\"frequency_hz\":[");
+        bld.Append("{\"schema_version\":1,\"method_version\":1,\"purpose\":\"Modeled data; public eligibility follows the review report\",\"units\":\"relative dB\",\"timing_validation\":\"See per-pair review basis and physical reference status\",\"assumptions\":\"Coherent mono, unchanged gain, polarity and shared timing, linear system\",\"normalization\":\"Subtract shared session reference after combining raw pressure\",\"aggregation\":\"Arithmetic mean of relative dB on 180 log display intervals; null if any cancellation\",\"frequency_hz\":[");
         for (int i=0; i<count; i++) { if (i>0) bld.Append(','); bld.Append(N(centers[i])); }
         bld.Append("],\"session_reference_db\":{\"old\":"+N(reference[0])+",\"new\":"+N(reference[1])+"},\"session_coverage\":{");
         for (int session=0; session<2; session++)
