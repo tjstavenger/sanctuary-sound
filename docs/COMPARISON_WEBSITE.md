@@ -233,12 +233,16 @@ L+R sums complex pressures on the original grid first and requires approval
 over the entire effective band. The same modeled-pair approval applies.
 
 For SPL maps (individual frequencies and bands), the color scale is centered
-on the median of the available Old and New location values for the selected
+on the median of the available Old and New seating-area location values for the selected
 speaker and frequency selection. Each location in each session has equal
 weight. Yellow is 0 dB from this shared median. The endpoints are symmetric
-and extend to the most distant location value. Switching speaker or frequency
+and extend to the most distant seating-area location value. Switching speaker or frequency
 recalculates the center and bounds. Interpolated and mirrored values do not
 contribute to the median or bounds. L+R uses only available approved predictions.
+Locations outside the four outlined seating areas remain available as markers
+and in the values table. They do not contribute to scale calculations or
+interpolation. Mirrored estimates must originate from a seating-area point and
+land within a seating area. The outlines are approximate plan annotations.
 Difference maps retain New minus Old in dB, centered at zero change. Other
 metrics retain their existing scales. Point labels and the table show values
 relative to the shared median on centered SPL maps.

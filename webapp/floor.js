@@ -76,7 +76,7 @@ function floorBounds(values, difference = false) {
   return difference ? [-limit, limit] : [Math.min(...valid), Math.max(...valid)];
 }
 
-// Center coverage on the typical measured location for this selection.
+// Center coverage on the typical seating-area location for this selection.
 // Both sessions share the center and bounds. Estimates never enter this list.
 function floorMedianScale(values) {
   const sorted = values.filter(Number.isFinite).sort((a, b) => a - b);
@@ -104,6 +104,14 @@ function floorSamples(plan, speaker, valueAt, useSymmetry = false) {
     samples.push({ number: point.number, x, y, value, source: 'mirrored', speaker: opposite });
   }
   return samples;
+}
+
+// Only seating-area measurements may influence the estimated seating surface.
+// Mirrored samples must also land inside a seating area.
+function floorSeatingSamples(plan, speaker, valueAt, useSymmetry, isSeating) {
+  const seatingPlan = { ...plan, points: plan.points.filter(p => isSeating(p.x, p.y)) };
+  return floorSamples(seatingPlan, speaker, valueAt, useSymmetry)
+    .filter(p => isSeating(p.x, p.y));
 }
 
 function floorColor(value, low, high) {
@@ -186,15 +194,24 @@ function renderFloor(plan, data, combined, bands) {
     symmetryControl.disabled = get('floor-mode').value !== 'estimated' || !Number.isFinite(plan.symmetry?.axis_x);
     const symmetry = symmetryControl.checked && !symmetryControl.disabled;
     get('floor-symmetry-note').hidden = !symmetry;
+    const seating = ['seat-left', 'seat-left-center', 'seat-right-center', 'seat-right'].map(get);
+    const isSeating = (x, y) => {
+      const point = map.createSVGPoint();
+      point.x = x;
+      point.y = y;
+      return seating.some(shape => shape.isPointInFill(point));
+    };
+    const seatingPoints = plan.points.filter(p => isSeating(p.x, p.y));
     // Keep the same scale across sessions. Differences use symmetric bounds.
     const center = metric === 'spl' && session !== 'difference'
-      ? floorMedianScale(plan.points.flatMap(p => ['old', 'new'].map(s => rawValueAt(p.number, s)))) : null;
-    const all = metric === 'spl' && session !== 'difference' ? [] : band ? plan.points.flatMap(p => (session === 'difference' ? ['difference'] : ['old', 'new'])
+      ? floorMedianScale(seatingPoints.flatMap(p => ['old', 'new'].map(s => rawValueAt(p.number, s)))) : null;
+    const all = metric === 'spl' && session !== 'difference' ? [] : band ? seatingPoints.flatMap(p => (session === 'difference' ? ['difference'] : ['old', 'new'])
       .flatMap(s => (symmetry && speaker !== 'LR' ? ['L', 'R'] : [speaker]).map(side => rawValueAt(p.number, s, side)))).filter(Number.isFinite) : session === 'difference'
-      ? plan.points.flatMap(p => ['L', 'R', 'LR'].map(s => floorMapValue(plan, data, combined, p.number, session, s, metric, hz))).filter(Number.isFinite)
+      ? seatingPoints.flatMap(p => ['L', 'R', 'LR'].map(s => floorMapValue(plan, data, combined, p.number, session, s, metric, hz))).filter(Number.isFinite)
       : speaker === 'LR'
-        ? plan.points.flatMap(p => ['old', 'new'].map(s => rawValueAt(p.number, s))).filter(Number.isFinite)
-        : data.records.map(r => floorValue(r, metric, hz)).filter(Number.isFinite);
+        ? seatingPoints.flatMap(p => ['old', 'new'].map(s => rawValueAt(p.number, s))).filter(Number.isFinite)
+        : seatingPoints.flatMap(p => ['old', 'new'].flatMap(s =>
+          ['L', 'R'].map(side => rawValueAt(p.number, s, side)))).filter(Number.isFinite);
     const valueAt = (point, view, side = speaker) => {
       const value = rawValueAt(point, view, side);
       return center && Number.isFinite(value) ? value - center.median : value;
@@ -209,24 +226,23 @@ function renderFloor(plan, data, combined, bands) {
       get('floor-key-high').textContent = high === low ? '' : label(high);
     }
     get('floor-scale').textContent = hasScale
-      ? (center ? 'Level from shared median: ' : band ? 'Band-average relative level difference: ' : 'Color scale: ') +
+      ? (center ? 'Level from shared seating median: ' : band ? 'Band-average relative level difference: ' : 'Color scale: ') +
         low.toFixed(1) + ' to ' + high.toFixed(1) + ' ' + unit + ' (blue to red).'
       : speaker === 'LR' ? 'No approved L+R predictions are available for this selection.' : 'No values available.';
-    if (center) get('floor-guide-text').textContent += ' Yellow marks the shared Old/New median.';
+    if (center) get('floor-guide-text').textContent += ' Yellow marks the shared Old/New seating median.';
     const points = get('floor-points'), body = get('floor-table').tBodies[0];
     points.replaceChildren();
     body.replaceChildren();
     const heat = get('floor-heat');
     const estimated = get('floor-mode').value === 'estimated';
-    const samples = floorSamples(plan, speaker, (number, side) => valueAt(number, session, side), estimated && symmetry);
+    const samples = floorSeatingSamples(plan, speaker, (number, side) => valueAt(number, session, side), estimated && symmetry, isSeating);
     const hull = floorHull(samples);
     const markers = [
       ...plan.points.map(p => ({ ...p, value: valueAt(p.number, session), source: 'point' })),
       ...samples.filter(p => p.source === 'mirrored')
     ];
-    const seating = ['seat-left', 'seat-left-center', 'seat-right-center', 'seat-right'].map(get);
     hoverAt = point => floorHoverResult(markers, samples, hull, point.x, point.y,
-      seating.some(shape => shape.isPointInFill(point)), estimated);
+      isSeating(point.x, point.y), estimated);
     hoverLines = result => {
       const label = result.source === 'point' ? `Point ${result.number} · ${session === 'difference' ? 'Calculated difference' : speaker === 'LR' ? 'Calculated prediction' : 'Measured'}`
         : result.source === 'mirrored' ? `Mirrored estimate · point ${result.number} (${result.speaker})`
@@ -270,7 +286,7 @@ function renderFloor(plan, data, combined, bands) {
       } else {
         get('floor-estimate-note').textContent = 'An estimated heatmap is unavailable with fewer than three non-collinear locations with values.';
       }
-      if (hull.length) get('floor-estimate-note').textContent = 'Colors between points are estimates. Values beyond measured locations are less reliable.' +
+      if (hull.length) get('floor-estimate-note').textContent = 'Seating colors are estimated from seating-area points only. Other points remain available for inspection. Values beyond measured locations are less reliable.' +
         (speaker === 'LR' ? ' L+R interference can vary rapidly between seats.' : '');
     }
     const kind = (session === 'difference' ? 'Calculated difference' : speaker === 'LR' ? 'Calculated prediction' : 'Measured value') +
@@ -322,5 +338,5 @@ if (typeof document !== 'undefined') {
 }
 
 if (typeof module !== 'undefined' && module.exports) module.exports = {
-  floorValue, floorColor, floorGuide, floorMappingConfirmed, floorLocation, floorPrediction, floorMapValue, floorBounds, floorMedianScale, floorBandValue, floorSamples
+  floorValue, floorColor, floorGuide, floorMappingConfirmed, floorLocation, floorPrediction, floorMapValue, floorBounds, floorMedianScale, floorBandValue, floorSamples, floorSeatingSamples
 };
