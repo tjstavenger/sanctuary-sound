@@ -8,8 +8,22 @@ function floorValue(record, metric, hz) {
 function floorColor(value, low, high) {
   if (value == null) return '#c7cfcc';
   const fraction = Math.max(0, Math.min(1, (value - low) / (high - low || 1)));
-  const start = [230, 241, 226], end = [130, 183, 165];
-  return 'rgb(' + start.map((v, i) => Math.round(v + (end[i] - v) * fraction)).join(',') + ')';
+  const stops = [[36, 89, 166], [49, 184, 198], [255, 224, 115], [242, 138, 56], [181, 31, 54]];
+  const position = fraction * (stops.length - 1);
+  const index = Math.min(Math.floor(position), stops.length - 2);
+  const mix = position - index;
+  return 'rgb(' + stops[index].map((v, i) => Math.round(v + (stops[index + 1][i] - v) * mix)).join(',') + ')';
+}
+
+function floorPointInk(value, low, high) {
+  if (value == null) return '#132d29';
+  const rgb = floorColor(value, low, high).match(/\d+/g).map(Number);
+  const luminance = channels => channels.map(c => {
+    const s = c / 255;
+    return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  }).reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+  const light = luminance(rgb), dark = luminance([19, 45, 41]);
+  return (light + 0.05) / (dark + 0.05) >= 1.05 / (light + 0.05) ? '#132d29' : '#fff';
 }
 
 function renderFloor(plan, data) {
@@ -35,8 +49,15 @@ function renderFloor(plan, data) {
     // Use the same scale for both sessions and speakers for this selection.
     const all = data.records.map(r => floorValue(r, metric, hz)).filter(v => v != null);
     const low = Math.min(...all), high = Math.max(...all);
+    get('floor-color-key').hidden = !all.length;
+    if (all.length) {
+      const label = value => value.toFixed(1) + ' ' + unit;
+      get('floor-key-low').textContent = label(low);
+      get('floor-key-mid').textContent = high === low ? '' : label((low + high) / 2);
+      get('floor-key-high').textContent = high === low ? '' : label(high);
+    }
     get('floor-scale').textContent = all.length
-      ? 'Color scale: ' + low.toFixed(1) + ' to ' + high.toFixed(1) + ' ' + unit + ' (light to dark).'
+      ? 'Color scale: ' + low.toFixed(1) + ' to ' + high.toFixed(1) + ' ' + unit + ' (blue to red).'
       : 'No values available.';
     const points = get('floor-points'), body = get('floor-table').tBodies[0];
     points.replaceChildren();
@@ -51,12 +72,13 @@ function renderFloor(plan, data) {
         value: floorValue(records.find(r => r.number === point.number), metric, hz)
       })).filter(point => Number.isFinite(point.value));
       const hull = floorHull(samples);
-      get('floor-hull').setAttribute('points', hull.map(p => p.x + ',' + p.y).join(' '));
       if (hull.length) {
-        const step = 18;
-        const left = Math.floor(Math.min(...hull.map(p => p.x)) / step) * step;
-        const top = Math.floor(Math.min(...hull.map(p => p.y)) / step) * step;
-        const right = Math.max(...hull.map(p => p.x)), bottom = Math.max(...hull.map(p => p.y));
+        // Cover the entire marked seating area, including beyond the measured hull.
+        const bounds = get('floor-seating-outlines').getBBox();
+        const step = 10;
+        const left = Math.floor(bounds.x / step) * step;
+        const top = Math.floor(bounds.y / step) * step;
+        const right = bounds.x + bounds.width, bottom = bounds.y + bounds.height;
         const cells = document.createDocumentFragment();
         for (let y = top; y < bottom; y += step) {
           for (let x = left; x < right; x += step) {
@@ -68,7 +90,7 @@ function renderFloor(plan, data) {
       } else {
         get('floor-estimate-note').textContent = 'An estimated heatmap is unavailable with fewer than three non-collinear locations with values.';
       }
-      if (hull.length) get('floor-estimate-note').textContent = 'Estimated heatmap. Colors between markers are calculated from nearby points. Areas outside the boundary of available measurements are left blank. Placement is still a preview.';
+      if (hull.length) get('floor-estimate-note').textContent = 'Estimated heatmap across the marked seating areas. Colors use nearby measurements. Beyond the outermost measurements, these are less reliable extrapolated estimates. Placement is still a preview.';
     }
     const describe = (number, record, value) => 'Point ' + number + ' · ' + (record?.name ?? 'No matching measurement') + ' · ' + (value == null ? 'Unavailable' : value.toFixed(1) + ' ' + unit);
     const updateSelection = () => {
@@ -81,7 +103,7 @@ function renderFloor(plan, data) {
       const value = floorValue(record, metric, hz);
       const group = make('g', { class: 'floor-point', tabindex: 0, role: 'button', 'aria-label': describe(point.number, record, value), 'data-number': point.number });
       group.append(make('circle', { cx: point.x, cy: point.y, r: 28, fill: floorColor(value, low, high) }));
-      group.append(make('text', { x: point.x, y: point.y, fill: '#132d29' }, point.number));
+      group.append(make('text', { x: point.x, y: point.y, fill: floorPointInk(value, low, high) }, point.number));
       const choose = () => { selected = point.number; updateSelection(); };
       group.addEventListener('click', choose);
       group.addEventListener('keydown', event => {

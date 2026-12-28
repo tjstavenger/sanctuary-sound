@@ -70,11 +70,14 @@
     <svg id="floor-map" viewBox="120 120 1250 1450" role="group" aria-label="Sanctuary floor plan, front at top">
       <defs>
         <clipPath id="floor-room-clip"><use href="#floor-room"/></clipPath>
-        <clipPath id="floor-hull-clip"><polygon id="floor-hull"/></clipPath>
+        <clipPath id="floor-seating-clip">
+          <use href="#seat-left"/><use href="#seat-left-center"/>
+          <use href="#seat-right-center"/><use href="#seat-right"/>
+        </clipPath>
       </defs>
       <g class="floor-geometry" aria-hidden="true">
         <path id="floor-room" class="room" d="M 630,150 L 875,150 L 875,390 L 1245,760 L 1360,760 L 1360,1005 L 1245,1005 L 900,1340 L 900,1510 L 600,1510 L 600,1340 L 255,1005 L 145,1005 L 145,760 L 255,760 L 630,390 Z"/>
-        <g clip-path="url(#floor-room-clip)"><g id="floor-heat" clip-path="url(#floor-hull-clip)"></g></g>
+        <g clip-path="url(#floor-room-clip)"><g id="floor-heat" clip-path="url(#floor-seating-clip)"></g></g>
         <path class="landmark" d="M 650,438 L 855,438 L 900,480 L 900,570 L 855,612 L 650,612 L 610,570 L 610,480 Z"/>
         <text x="755" y="530">Altar</text>
         <text x="750" y="275">Sacristy</text>
@@ -86,11 +89,11 @@
         <text x="750" y="1401">Font</text>
       </g>
       <g class="seating-areas" aria-hidden="true">
-        <g class="seating-outlines">
-          <path d="M 415,675 L 545,795 L 455,1156 L 300,990 L 300,795 Z"/>
-          <path d="M 623,787 L 715,785 L 708,1228 L 531,1221 Z"/>
-          <path d="M 779,784 L 881,782 L 958,1220 L 783,1217 Z"/>
-          <path d="M 1085,670 L 1197,791 L 1205,974 L 1034,1164 L 941,785 Z"/>
+          <g class="seating-outlines" id="floor-seating-outlines">
+            <path id="seat-left" d="M 415,675 L 545,795 L 455,1156 L 300,990 L 300,795 Z"/>
+            <path id="seat-left-center" d="M 623,787 L 715,785 L 708,1228 L 531,1221 Z"/>
+            <path id="seat-right-center" d="M 779,784 L 881,782 L 958,1220 L 783,1217 Z"/>
+            <path id="seat-right" d="M 1085,670 L 1197,791 L 1205,974 L 1034,1164 L 941,785 Z"/>
         </g>
         <g class="seating-labels">
           <text x="397" y="1050">Left</text>
@@ -105,9 +108,13 @@
     <div class="floor-info">
       <p><strong>Front of sanctuary is at the top.</strong></p>
       <p>Dashed outlines mark the four seating areas shown on the annotated plan. The soundboard alcove is outside these areas.</p>
-      <p>Numbers represent proposed locations. Select a number to inspect its measurement. Colors show the selected value at each point only.</p>
+        <p>Numbers represent proposed locations. Select a number to inspect its measurement. In measured-points mode, colors show values at each point only.</p>
       <p id="floor-scale"></p>
-      <p id="floor-estimate-note" class="range-explanation" hidden>Estimated heatmap. Colors between markers are calculated from nearby points. Areas outside the measured boundary are left blank. Placement is still a preview.</p>
+        <div id="floor-color-key" class="floor-color-legend" aria-label="Heatmap color legend">
+          <div class="floor-color-key" aria-hidden="true"></div>
+          <div class="floor-color-labels"><span id="floor-key-low"></span><span id="floor-key-mid"></span><span id="floor-key-high"></span></div>
+        </div>
+        <p id="floor-estimate-note" class="range-explanation" hidden>Estimated heatmap across the marked seating areas. Beyond the outermost measurements, estimates are less reliable. Placement is still a preview.</p>
       <p id="floor-selection" aria-live="polite">Select a numbered point.</p>
       <details><summary>Values as a table</summary><div class="table-wrap"><table id="floor-table"><caption>Location preview values</caption><thead><tr><th>Point</th><th>Value</th></tr></thead><tbody></tbody></table></div></details>
       <p class="floor-caption">The plan is a simplified outline based on the blueprint. Relative response uses the shared session reference and the nearest exported frequency sample. Clarity and decay use REW one-third-octave bands. Missing values are gray. The optional heatmap estimates values between points.</p>

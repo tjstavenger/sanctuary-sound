@@ -115,15 +115,17 @@ returned directly. The method is simple and gives nearby locations more
 influence with this sparse, irregular layout. It estimates the displayed
 numeric metric, including dB values, rather than modeling sound propagation.
 
-The surface is drawn on an 18-pixel grid and clipped to both the convex hull
-of available points and the room outline. No surface is shown when fewer than
-three non-collinear points have values. Missing points are excluded from the
-calculation and remain gray markers. The same color scale is used in both
-display modes and across sessions and speakers for the selected metric and
-frequency. Markers remain visible above the surface.
+The surface is drawn on a 10-pixel grid and clipped to the four marked seating
+sections and the room outline. It extends beyond the convex hull of available
+points to cover the sections. Values outside that hull are extrapolated and
+are especially uncertain. A surface is unavailable when fewer than three
+non-collinear points have values. Missing points are excluded from the
+calculation and remain gray markers. The same blue–cyan–yellow–orange–red color
+scale is used in both display modes and across sessions and speakers for the
+selected metric and frequency. Markers remain visible above the surface.
 
-The surface is a visual estimate, especially uncertain in gaps and near the
-boundary. It cannot capture local reflections or rapid frequency-dependent
+The surface is a visual estimate, especially uncertain in gaps and beyond
+the outermost measurements. It cannot capture local reflections or rapid frequency-dependent
 changes. The plan coordinates and measurement-to-location mapping remain
 provisional. No symmetry assumptions or spatial difference map are used.
 
