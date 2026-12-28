@@ -1,6 +1,10 @@
 # Staged Implementation Plan
 ## Lord of Life Sanctuary Sound Explorer
 
+The proposed L/R and predicted L+R feature has its own
+[staged implementation plan](COMBINED_SPEAKER_PLAN.md). Its stages require
+review before implementation.
+
 This plan is deliberately incremental. Every milestone should leave the repository in a known, documented state so work can pause and resume after AI Coding Agent usage limits.
 
 ## Session rules

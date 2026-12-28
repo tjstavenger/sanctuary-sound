@@ -1,5 +1,22 @@
 # Project Progress
 
+## Combined speaker planning
+
+Created a staged plan for measured L/R selections and a validated predicted
+L+R view, with optional RMS and vector average diagnostics. The plan covers
+timing verification, calculation tests, normalization, UI and spatial limits.
+
+Files changed: `docs/COMBINED_SPEAKER_PLAN.md`, `docs/IMPLEMENTATION_PLAN.md`,
+and `PROGRESS.md`.
+
+Validation: reviewed the existing exported SPL/phase fields and timing headers
+and checked REW's averaging documentation. Documentation whitespace was checked
+with `git diff --check`. No runtime behavior changed.
+
+Open issue: relative phase and timing must be verified against REW before
+publishing a vector prediction. No combined response has been validated yet.
+Next recommended task: validate one old and one new pair against REW A+B.
+
 ## Chart reading guides (feature branch)
 
 Added short, selection-aware explanations for frequency response, C50, C80,
