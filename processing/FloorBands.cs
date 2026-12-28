@@ -9,7 +9,17 @@ public static class FloorBands
 {
     static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
     static readonly string[] Names = { "bass", "mid", "treble", "full" };
-    static readonly double[,] Limits = { {50,250}, {250,2000}, {2000,8000}, {50,20000} };
+    // Microphone channels use a 150 Hz high-pass filter.
+    const double MicrophoneHighPassHz = 150;
+    static readonly double[,] Limits = { {MicrophoneHighPassHz,250}, {250,2000}, {2000,8000}, {MicrophoneHighPassHz,20000} };
+
+    // Keep samples below the high-pass cutoff out of coverage summaries.
+    static double Boundary(double[] axis, int index, bool applyHighPass)
+    {
+        if (applyHighPass && axis[index] < MicrophoneHighPassHz && axis[index+1] >= MicrophoneHighPassHz)
+            return MicrophoneHighPassHz;
+        return Math.Sqrt(axis[index]*axis[index+1]);
+    }
     static bool Finite(double x) { return !double.IsNaN(x) && !double.IsInfinity(x); }
     static string N(double x) { return x.ToString("R", Inv); }
     static double[] ArrayField(string json, string key)
@@ -32,8 +42,8 @@ public static class FloorBands
         {
             if (!Finite(axis[i]) || axis[i] <= 0 || (i > 0 && axis[i] <= axis[i-1]))
                 throw new ArgumentException("Invalid frequency grid");
-            double left = i == 0 ? axis[0] : Math.Sqrt(axis[i-1]*axis[i]);
-            double right = i == axis.Length-1 ? axis[i] : Math.Sqrt(axis[i]*axis[i+1]);
+            double left = i == 0 ? axis[0] : Boundary(axis, i-1, low >= MicrophoneHighPassHz);
+            double right = i == axis.Length-1 ? axis[i] : Boundary(axis, i, low >= MicrophoneHighPassHz);
             double w = Math.Log(Math.Min(right, hi) / Math.Max(left, lo));
             if (w <= 0) continue;
             // Negative infinity denotes a true cancellation; NaN denotes missing data.
@@ -78,8 +88,8 @@ public static class FloorBands
             int samples = 0;
             for (int i=0; i<axis.Length; i++)
             {
-                double left = i == 0 ? axis[0] : Math.Sqrt(axis[i-1]*axis[i]);
-                double right = i == axis.Length-1 ? axis[i] : Math.Sqrt(axis[i]*axis[i+1]);
+                double left = i == 0 ? axis[0] : Boundary(axis, i-1, lo >= MicrophoneHighPassHz);
+                double right = i == axis.Length-1 ? axis[i] : Boundary(axis, i, lo >= MicrophoneHighPassHz);
                 if (Math.Min(right,hi) > Math.Max(left,lo)) samples++;
             }
             b.Append("{\"id\":\""+Names[band]+"\",\"effective_hz\":["+N(lo)+","+N(hi)+"],\"sample_count\":"+samples+"}");

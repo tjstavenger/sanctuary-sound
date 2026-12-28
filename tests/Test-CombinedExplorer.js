@@ -11,7 +11,7 @@ assert.match(speakerRadios.find(radio => /\bchecked\b/.test(radio)), /value="LR"
 const select = id => html.match(new RegExp('<select id="' + id + '">([\\s\\S]*?)</select>'))[1];
 assert.match(select('range'), /<option value="all" selected>Full Spectrum<\/option>/);
 assert.match(select('floor-speaker'), /<option value="LR" selected>/);
-assert.match(select('floor-frequency'), /<option value="full" selected>Full Spectrum<\/option>/);
+assert.ok(select('floor-frequency').includes('<option value="full" selected>Full range (150–20,000 Hz)</option>'));
 assert.match(select('floor-mode'), /<option value="estimated" selected>Estimated heatmap<\/option>/);
 assert.doesNotMatch(select('floor-mode'), /<option value="measured" selected>/);
 assert.deepEqual(data.frequency_hz, comparison.frequency_hz);
