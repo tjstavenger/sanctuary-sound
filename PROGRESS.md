@@ -1,5 +1,25 @@
 # Project Progress
 
+## Simplify the explorer interface
+
+Moved detailed reading guidance and source navigation to a GitHub-rendered
+Markdown guide. The explorer now keeps its controls, visuals, legends,
+short descriptions and links to further reading. Removed repeated explanations
+and retained brief warnings about predictions and spatial estimates.
+
+Files changed: webapp/index.html, webapp/comparison.js, webapp/floor.js,
+webapp/styles.css, docs/EXPLORER_GUIDE.md, tests/Test-ChartGuides.js and
+PROGRESS.md.
+
+Validation: local site and Pages build checks passed. JavaScript chart and
+spatial checks passed after retaining the calculated-prediction label.
+Git whitespace checks passed.
+
+Limitations: guide links point to the repository's main branch and become
+available after merge. Browser layout was not visually verified.
+
+Next recommended task: review the published explorer on a small screen.
+
 ## C50 and comparison chart scales
 
 Removed C80 from the chart and floor-map controls and their explanations.

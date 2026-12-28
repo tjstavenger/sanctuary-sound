@@ -13,11 +13,7 @@
 <body>
   <header class="masthead"><div class="wrap brand"><span class="mark" aria-hidden="true">∿</span> Lord of Life <span class="divider">/</span> Sound Explorer</div></header>
   <main class="wrap">
-    <section class="intro">
-      <p class="eyebrow">Sanctuary sound project</p>
-      <h1>Exploring our sanctuary sound</h1>
-      <p>Our sanctuary received a new sound system to help make speech clearer and sound more consistent across the seating area. Explore measurements taken before and after the replacement.</p>
-    </section>
+    <section class="intro"><h1>Sanctuary Sound Explorer</h1><p>Compare the old and new sound systems across the sanctuary.</p></section>
     <section class="panel" aria-labelledby="chart-heading">
       <h2 id="chart-heading">Compare the measurements</h2>
       <div class="controls">
@@ -53,28 +49,20 @@
       <div id="chart-content" aria-live="polite">
         <div id="chart" class="chart"></div>
         <div id="legend" class="legend"></div>
-        <p id="explanation">Loading measurements…</p>
+
       </div>
-      <details id="combined-help" hidden><summary>About the L+R prediction</summary>
-        <p>This predicts both speakers playing the same mono signal at the measured drive levels. Stereo material can behave differently. Timing errors, changed routing, gain, polarity, room conditions or nonlinear behavior can change the result.</p>
-        <p>At each frequency, the complex pressures are added using their measured phases. The predicted level is 20 log10 |pL + pR|, where p = 10^(SPL/20) exp(i phase). The shared session reference is subtracted after summation. Display bins average the resulting dB samples.</p>
-        <p>The calculation was checked against REW at one location per session and applied to all pairs using the operator's confirmation of measurement conditions. Other locations were not individually checked against REW. Session differences require all ten locations in each session at that bin. Location numbers do not establish physical matches across sessions.</p>
-      </details>
-      <p id="range-explanation" class="range-explanation" hidden></p>
-      <div class="chart-guide">
-        <strong>What does this chart tell me?</strong>
-        <p id="chart-guide-text" aria-live="polite">See how the balance of bass, voices and treble changes across frequencies.</p>
-      </div>
+
+      <p id="chart-guide-text" class="chart-description" aria-live="polite"></p><p class="learn-link"><a href="https://github.com/tjstavenger/sanctuary-sound/blob/main/docs/EXPLORER_GUIDE.md#reading-the-chart">Learn about the chart</a></p>
       <details id="table-details"><summary>View chart values as a table</summary><div class="table-wrap"><table id="values"><caption>Values shown in the chart</caption><thead></thead><tbody></tbody></table></div></details>
       <details id="sweep-details"><summary>How much does each sweep vary across frequency?</summary>
-        <p>What does this table tell me? A larger spread means some frequencies stand out more than others within a measurement. It does not tell you how seats differ from one another.</p>
+        <p>Spread describes variation across frequencies within each sweep.</p>
         <div class="table-wrap"><table id="sweep-table"><caption>Within-sweep spread in dB</caption><thead><tr><th scope="col">Speaker</th><th scope="col">Old mean (range)</th><th scope="col">New mean (range)</th><th scope="col">New − old mean</th></tr></thead><tbody></tbody></table></div>
-        <details><summary>How the spread is calculated</summary><p>For each sweep, we calculate the population standard deviation of the 180 log-frequency bin levels. Each bin has equal weight. The table gives the mean and the minimum-to-maximum range of those ten individual deviations for each speaker and session. A constant level offset does not change the deviation. The result includes broad tonal tilt and fine variation retained by the bins.</p></details>
+        <p class="learn-link"><a href="https://github.com/tjstavenger/sanctuary-sound/blob/main/docs/COMPARISON_WEBSITE.md#within-sweep-spread">How spread is calculated</a></p>
       </details>
     </section>
 <section class="panel floor-panel" aria-labelledby="floor-heading">
   <h2 id="floor-heading">Explore locations on the floor plan</h2>
-  <p id="placement-note">Numbered points show where measurements were taken on the annotated plan. Matching locations across sessions requires separate confirmation.</p>
+
   <div class="controls" id="floor-controls">
     <label class="metric">Session <select id="floor-session"><option value="old">Old</option><option value="new">New</option><option value="difference" disabled>New − old</option></select></label>
     <label class="metric">Speaker <select id="floor-speaker"><option value="L">Left</option><option value="R">Right</option><option value="LR" selected>L+R predicted</option></select></label>
@@ -83,7 +71,7 @@
     <label class="metric">Map display <select id="floor-mode"><option value="measured">Measured points</option><option value="estimated" selected>Estimated heatmap</option></select></label>
       <label class="metric"><span><input type="checkbox" id="floor-symmetry"> Use room symmetry</span></label>
   </div>
-    <p class="range-explanation" id="floor-symmetry-note" hidden>Mirrored estimates assume matching acoustics and speaker placement on both sides. Diamonds show inferred points. Actual measurements take priority.</p>
+    <p class="range-explanation" id="floor-symmetry-note" hidden>Dashed diamonds are mirrored estimates.</p>
   <div class="floor-layout">
     <svg id="floor-map" viewBox="120 120 1250 1450" role="group" aria-label="Sanctuary floor plan, front at top">
       <defs>
@@ -125,10 +113,7 @@
       <g id="floor-points"></g>
     </svg>
     <div class="floor-info">
-      <p><strong>Front of sanctuary is at the top.</strong></p>
-      <p>Dashed outlines mark the four seating areas shown on the annotated plan. The soundboard alcove is outside these areas.</p>
-        <p>Numbers mark the measurement locations. Select a number to inspect its measurement. In measured-points mode, colors show values at each point only.</p>
-      <p id="floor-scale"></p>
+      <p>Front of sanctuary is at the top. Select a numbered point for its value.</p><p id="floor-scale"></p>
         <div id="floor-color-key" class="floor-color-legend" aria-label="Heatmap color legend">
           <div class="floor-color-key" aria-hidden="true"></div>
           <div class="floor-color-labels"><span id="floor-key-low"></span><span id="floor-key-mid"></span><span id="floor-key-high"></span></div>
@@ -136,42 +121,15 @@
         <p id="floor-estimate-note" class="range-explanation" hidden>Estimated heatmap across the marked seating areas. Beyond the outermost measurements, estimates are less reliable.</p>
       <p id="floor-selection" aria-live="polite">Select a numbered point.</p>
         <details><summary>Values as a table</summary><div class="table-wrap"><table id="floor-table"><caption>Location values and optional mirrored estimates</caption><thead><tr><th>Point</th><th>Value</th></tr></thead><tbody></tbody></table></div></details>
-      <p class="floor-caption">The plan is a simplified outline based on the blueprint. Individual response frequencies use the nearest exported sample or approved L+R display bin. Range summaries use the unsmoothed curves and the shared session reference. Clarity and decay use REW one-third-octave bands and are unavailable for L+R. Missing values are gray. The heatmap estimates values between and beyond points.</p>
+
     </div>
   </div>
-  <div class="chart-guide">
-    <strong>What does this map tell me?</strong>
-    <p id="floor-guide-text">Compare the relative level at the selected frequency across measured locations. Blue is lower and red is higher on the scale.</p>
-    <details><summary>About frequency ranges</summary>
-      <p>Bass adds weight, midrange carries much of the body of voices, and treble adds brightness. These teaching bands end at 8,000 Hz; higher frequencies also contribute detail and are included in the full range where measured.</p>
-      <p>Band colors show relative level averaged across frequency, with equal weight per octave. They describe coverage across a range, not actual speech or music loudness. Predicting program levels requires a source spectrum and calibrated playback levels.</p>
-    </details>
-    <p id="floor-band-limits" hidden></p>
-      <p>Circles show measured values. Squares show calculated predictions or differences. The heatmap estimates values between and beyond them.</p>
-      <p>L+R points are calculated predictions for identical mono input. Interference can change rapidly between seats, making L+R heatmaps especially uncertain.</p>
-  </div>
+  <p id="floor-guide-text" class="chart-description"></p><p id="floor-band-limits" class="learn-link" hidden></p><p class="learn-link"><a href="https://github.com/tjstavenger/sanctuary-sound/blob/main/docs/EXPLORER_GUIDE.md#floor-plan">Learn about the floor plan</a></p>
   <p id="floor-error" role="status"></p>
 </section>
 
-    <section class="notes" aria-labelledby="reading-heading">
-      <h2 id="reading-heading">How to read this</h2>
-      <p>Each line summarizes ten measurements for the selected speaker and session. The locations are not assumed to be paired. A session average can hide differences between seats.</p>
-      <p>Playback levels may have differed between sessions. Frequency response is adjusted by one shared reference per session to compare tonal shape. Differences cannot establish which system was louder.</p>
-      <details><summary>About frequency ranges and speech</summary>
-        <p>Bass (below 250 Hz) contributes warmth and weight. Too much can sound boomy, while too little can sound thin.</p>
-        <p>Midrange (250–2,000 Hz) carries much of the body of voices and instruments. Too much can sound boxy or nasal, while too little can sound distant.</p>
-        <p>Treble (2,000 Hz and above) contributes brightness and detail. Too much can sound harsh, while too little can sound dull.</p>
-        <p>These are broad listening descriptions. Speech sounds spread across frequencies and change over time. Vowels and consonants both use multiple frequency regions, and letters do not correspond to single bands.</p>
-        <p>Read more in <a href="https://pubs.asha.org/doi/10.1044/2020_PERSP-20-00075">ASHA’s review of high-frequency speech energy</a>.</p>
-      </details>
-      <details><summary>About sound level, clarity and decay</summary>
-        <p>SPL means sound pressure level. Here, frequency response shows relative level at different frequencies after a shared session adjustment. It does not establish absolute loudness across sessions.</p>
-        <p>C50 compares sound energy in the first 50 milliseconds with later energy. At 0 dB, these are equal. Early sound includes direct sound and early reflections. C50 cannot tell us how well a listener understands speech. Noise, hearing and the speaker’s voice also matter.</p>
-        <p>T20 estimates reverberation time from a portion of the sound decay. Fit quality varies. Bands are shown only when all ten measurements have positive T20 and an absolute fit correlation of at least 0.95. This screening rule does not guarantee accuracy.</p>
-        <p>See REW’s <a href="https://www.roomeqwizard.com/betahelp/help/html/graph_splphase.html">SPL and phase guide</a> and <a href="https://www.roomeqwizard.com/betahelp/help/html/graph_filteredir.html">filtered impulse response guide</a> for technical details.</p>
-      </details>
-    </section>
-    <footer><h2>Explore the data</h2><p><a href="../docs/COMPARISON_WEBSITE.md">Chart methodology</a> · <a href="../docs/DATA_FORMAT.md">Data format</a> · <a href="../data/processed/measurements.json" download>Processed JSON</a> · <a href="../data/processed/measurements.csv" download>Measurement CSV</a> · <a href="../data/processed/decay-bands.csv" download>Decay CSV</a></p><p>Original REW files <a href="../source-data/rew/old-speakers-2026-01-03.mdat" download>Old speakers</a> and <a href="../source-data/rew/new-speakers-2026-12-26.mdat" download>New speakers</a></p><p>Floor plans <a href="../source-data/floorplan/sanctuary-original.png" download>Original</a> and <a href="../source-data/floorplan/sanctuary-annotated.png" download>Annotated</a> · <a href="../source-data/floorplan/locations.txt" download>Location notes</a></p></footer>
+
+    <footer><a href="https://github.com/tjstavenger/sanctuary-sound/blob/main/docs/EXPLORER_GUIDE.md">Explorer guide</a> · <a href="https://github.com/tjstavenger/sanctuary-sound/tree/main/data/processed">Explore the data</a> · <a href="https://github.com/tjstavenger/sanctuary-sound/tree/main/source-data">Source files</a></footer>
   </main>
 </body>
 </html>

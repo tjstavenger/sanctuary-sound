@@ -1,28 +1,28 @@
 /* Static chart rendering and comparison calculations. No external libraries. */
 const metrics = {
-  spl: { label: 'Relative response', unit: 'dB', explanation: 'Relative frequency response shows how the balance of sound changes from low to high frequencies.' },
-  c50_db: { label: 'C50', unit: 'dB', explanation: 'C50 compares sound arriving in the first 50 milliseconds with later sound.' },
-  t20_s: { label: 'T20', unit: 's', explanation: 'T20 estimates the time for sound to decay using part of the measured decay.' }
+  spl: { label: 'Relative response', unit: 'dB' },
+  c50_db: { label: 'C50', unit: 'dB' },
+  t20_s: { label: 'T20', unit: 's' }
 };
 const colors = { old: '#a45b25', new: '#176e65', difference: '#4659a0' };
-  const chartGuides = {
-    spl: 'See how bass, voice frequencies and treble balance out. Higher parts of the line have more level relative to the shared reference.',
-    c50_db: 'See how sound in the first 50 milliseconds compares with later sound. At 0 dB, early and late sound energy are equal. Higher C50 means more early sound relative to late sound, which can help speech clarity.',
-    t20_s: 'See how long sound takes to fade, as estimated from part of its decay. Higher values mean a longer fade and potentially more lingering sound.'
-  };
+const chartGuides = {
+  spl: 'The lines show relative tonal balance across frequencies. Playback levels may differ between sessions.',
+  c50_db: 'C50 compares sound in the first 50 milliseconds with later sound. At 0 dB their energy is equal.',
+  t20_s: 'T20 estimates how long sound takes to fade. Higher values indicate a longer fade.'
+};
 
-  function chartGuide(metric, view) {
-    if (metric === 'c50_db' && view === 'difference') {
-      return 'Above zero means the new C50 is higher; below zero means it is lower. Zero means no change in C50.';
-    }
-    return chartGuides[metric] + (view === 'difference'
-      ? ' Above zero means the new value is higher; below zero means it is lower.' : '');
+function chartGuide(metric, view) {
+  if (metric === 'c50_db' && view === 'difference') {
+    return 'Above zero means the new C50 is higher; below zero means it is lower. Zero means no change in C50.';
   }
+  return chartGuides[metric] + (view === 'difference'
+    ? ' Above zero means the new value is higher; below zero means it is lower.' : '');
+}
 const frequencyRanges = {
-  all: { min: 0, max: Infinity, description: '' },
-  bass: { min: 0, max: 250, description: 'Bass, below 250 Hz, adds weight and warmth. Too much may sound boomy, and too little may sound thin.' },
-  mid: { min: 250, max: 2000, description: 'Midrange, 250 to below 2,000 Hz, carries much of the body of voices and instruments. Too much may sound boxy, and too little may sound distant.' },
-  treble: { min: 2000, max: Infinity, description: 'Treble, 2,000 Hz and above, adds brightness and detail. Too much may sound harsh, and too little may sound dull.' }
+  all: { min: 0, max: Infinity },
+  bass: { min: 0, max: 250 },
+  mid: { min: 250, max: 2000 },
+  treble: { min: 2000, max: Infinity }
 };
 
 // Select existing display bins by their center frequency. No values are interpolated.
@@ -123,9 +123,6 @@ function renderComparison(data, combined) {
     const metric = metricControl.value;
     const range = metric === 'spl' ? rangeControl.value : 'all';
     document.querySelector('#range-control').hidden = metric !== 'spl';
-    const rangeExplanation = document.querySelector('#range-explanation');
-    rangeExplanation.textContent = frequencyRanges[range].description;
-    rangeExplanation.hidden = !frequencyRanges[range].description;
     const predicted = speaker === 'LR';
     const individual = predicted && (view === 'old' || view === 'new');
     document.querySelector('#location-control').hidden = !individual;
@@ -135,7 +132,6 @@ function renderComparison(data, combined) {
         pair.session === view && String(pair.location_id) === option.value);
     }
     if (individual && locationControl.selectedOptions[0]?.disabled) locationControl.value = 'all';
-    document.querySelector('#combined-help').hidden = !predicted;
     const result = predicted ? combinedSeries(combined, view, locationControl.value) : chartSeries(data, speaker, view, metric);
     const { x, series } = restrictFrequencyRange(result, range);
     const width = Math.max(260, Math.round(chart.clientWidth));
@@ -177,13 +173,7 @@ function renderComparison(data, combined) {
       svg.append(element('path', { d: path, stroke: colors[item.key], class: 'series' }));
     });
     chart.replaceChildren(svg);
-    document.querySelector('#chart-guide-text').textContent = chartGuide(metric, view);
-    document.querySelector('#explanation').textContent = predicted
-      ? 'Predicted response for identical mono input. ' + (individual && locationControl.value !== 'all'
-        ? 'Showing one location in this session.' : view === 'difference'
-          ? 'Difference is the new session summary minus the old session summary.'
-          : 'Lines summarize approved locations with equal weight.')
-      : metrics[metric].explanation + (view === 'difference' ? ' Difference is the new session summary minus the old session summary.' : ' Lines show the mean across the ten measurements for each session.');
+    document.querySelector('#chart-guide-text').textContent = predicted ? 'Predicted response for both speakers receiving identical mono input.' + (view === 'difference' ? ' Difference is New minus Old.' : '') : chartGuide(metric, view);
     const legend = document.querySelector('#legend');
     legend.replaceChildren(...series.map(item => {
       const label = document.createElement('span');
@@ -227,7 +217,7 @@ if (typeof document !== 'undefined') {
     renderComparison(data, combined);
     renderSweepSummary(data);
   }).catch(() => {
-    document.querySelector('#explanation').textContent = 'The chart data could not be loaded. Open this page through the local web server and try again.';
+    document.querySelector('#chart-guide-text').textContent = 'The chart data could not be loaded. Open this page through the local web server and try again.';
   });
 }
 
