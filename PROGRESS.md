@@ -1,4 +1,23 @@
-# Project Progress
+﻿# Project Progress
+
+## Combined speaker Stage 1
+
+Mapped 20 within-session pairs and audited their available export metadata.
+Added a reproducible REW sum comparison and recorded results in
+data/validation/combined-stage-1.json. Both example pairs meet the 95% target,
+with localized diagnostic flags. They remain partial pending physical timing,
+level and window evidence. Other pairs lack comparison evidence. Floor
+placement remains unconfirmed.
+
+Files changed: processing/CombinedValidation.cs,
+processing/Validate-CombinedPairs.ps1, tests/Test-CombinedValidation.ps1,
+data/validation/combined-stage-1.json, docs/COMBINED_STAGE_1_VALIDATION.md,
+and PROGRESS.md.
+
+Validation: audit and combined validation checks passed. No source data or UI
+changed. Next recommended task: confirm reference geometry and REW settings,
+then collect further pair comparisons before Stage 2.
+
 
 ## Combined validation tolerance decision
 
@@ -146,7 +165,7 @@ Next recommended task: review the explanations in the local site.
 
 ## Current status
 
-Milestones 0–7 are merged. PR #8 was approved and merged into main.
+Milestones 0â€“7 are merged. PR #8 was approved and merged into main.
 GitHub Pages was published at https://tjstavenger.github.io/sanctuary-sound/.
 The seating heatmap update is prepared on `fix/seating-heatmap-coverage` for the Pages workflow.
 

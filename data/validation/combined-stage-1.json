@@ -1,0 +1,605 @@
+﻿{
+    "schema_version":  1,
+    "assumptions":  [
+                        "User confirmed consecutive sweeps at the same microphone placement, equal amplifier settings and evenly distributed mono signal.",
+                        "Reference geometry, actual IR shifts, gain, polarity and window settings require REW or session evidence.",
+                        "Floor placement is unconfirmed; old/new physical matching is not established."
+                    ],
+    "rules":  {
+                  "diagnostic_error":  0.03,
+                  "near_null":  "predicted magnitude below 0.1 times sum of input magnitudes",
+                  "required_fraction":  0.95,
+                  "diagnostic_denominator":  "sum of input magnitudes",
+                  "db_tolerance":  0.5
+              },
+    "pairs":  [
+                  {
+                      "session":  "old",
+                      "location_id":  1,
+                      "L":  {
+                                "id":  "old-L-1",
+                                "name":  "1 L Jan 3",
+                                "export":  "source-data/rew/exports/spl/old-speakers-2026-01-03/1 L Jan 3.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -25.1 dBFS, measurement signal peak level -23.6 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  7.6098,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "R":  {
+                                "id":  "old-R-1",
+                                "name":  "1 R Jan 3",
+                                "export":  "source-data/rew/exports/spl/old-speakers-2026-01-03/1 R Jan 3.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -25.0 dBFS, measurement signal peak level -24.6 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  -0.0177,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "numerical_status":  "percentage target met; flags require review",
+                      "physical_reference":  "unconfirmed",
+                      "status":  "partial",
+                      "usable_range_hz":  null,
+                      "rew_sum":  "source-data/rew/exports/combined-validation/old-pair-1-sum.txt",
+                      "comparison":  {
+                                         "rows":  54477,
+                                         "near_null":  169,
+                                         "non_null":  54308,
+                                         "within_0_5_db":  54216,
+                                         "diagnostic_flags":  54,
+                                         "max_db_error":  1.8211242833409689,
+                                         "max_normalized_error":  0.075923456654764854,
+                                         "max_db_error_hz":  1075.927734,
+                                         "max_normalized_error_hz":  1075.927734,
+                                         "flag_first_hz":  99.243164,
+                                         "flag_last_hz":  2726.074219
+                                     }
+                  },
+                  {
+                      "session":  "old",
+                      "location_id":  2,
+                      "L":  {
+                                "id":  "old-L-2",
+                                "name":  "2 L Jan 3",
+                                "export":  "source-data/rew/exports/spl/old-speakers-2026-01-03/2 L Jan 3.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -26.0 dBFS, measurement signal peak level -23.7 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  16.3413,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "R":  {
+                                "id":  "old-R-2",
+                                "name":  "2 R Jan 3",
+                                "export":  "source-data/rew/exports/spl/old-speakers-2026-01-03/2 R Jan 3.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -25.4 dBFS, measurement signal peak level -24.7 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  -0.018,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "numerical_status":  "not compared",
+                      "physical_reference":  "unconfirmed",
+                      "status":  "fail",
+                      "usable_range_hz":  null
+                  },
+                  {
+                      "session":  "old",
+                      "location_id":  3,
+                      "L":  {
+                                "id":  "old-L-3",
+                                "name":  "3 L Jan 3",
+                                "export":  "source-data/rew/exports/spl/old-speakers-2026-01-03/3 L Jan 3.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -24.9 dBFS, measurement signal peak level -23.6 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  -9.871,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "R":  {
+                                "id":  "old-R-3",
+                                "name":  "3 R Jan 3",
+                                "export":  "source-data/rew/exports/spl/old-speakers-2026-01-03/3 R Jan 3.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -25.0 dBFS, measurement signal peak level -24.3 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  -25.1494,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "numerical_status":  "not compared",
+                      "physical_reference":  "unconfirmed",
+                      "status":  "fail",
+                      "usable_range_hz":  null
+                  },
+                  {
+                      "session":  "old",
+                      "location_id":  4,
+                      "L":  {
+                                "id":  "old-L-4",
+                                "name":  "4 L Jan 3",
+                                "export":  "source-data/rew/exports/spl/old-speakers-2026-01-03/4 L Jan 3.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -24.4 dBFS, measurement signal peak level -23.6 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  -7.7024,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "R":  {
+                                "id":  "old-R-4",
+                                "name":  "4 R Jan 3",
+                                "export":  "source-data/rew/exports/spl/old-speakers-2026-01-03/4 R Jan 3.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -24.8 dBFS, measurement signal peak level -24.2 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  -29.4071,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "numerical_status":  "not compared",
+                      "physical_reference":  "unconfirmed",
+                      "status":  "fail",
+                      "usable_range_hz":  null
+                  },
+                  {
+                      "session":  "old",
+                      "location_id":  5,
+                      "L":  {
+                                "id":  "old-L-5",
+                                "name":  "5 L Jan 3",
+                                "export":  "source-data/rew/exports/spl/old-speakers-2026-01-03/5 L Jan 3.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -23.6 dBFS, measurement signal peak level -23.4 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  -4.6037,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "R":  {
+                                "id":  "old-R-5",
+                                "name":  "5 R Jan 3",
+                                "export":  "source-data/rew/exports/spl/old-speakers-2026-01-03/5 R Jan 3.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -23.6 dBFS, measurement signal peak level -23.7 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  -36.8894,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "numerical_status":  "not compared",
+                      "physical_reference":  "unconfirmed",
+                      "status":  "fail",
+                      "usable_range_hz":  null
+                  },
+                  {
+                      "session":  "old",
+                      "location_id":  6,
+                      "L":  {
+                                "id":  "old-L-6",
+                                "name":  "6 L Jan 3",
+                                "export":  "source-data/rew/exports/spl/old-speakers-2026-01-03/6 L Jan 3.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -24.8 dBFS, measurement signal peak level -24.1 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  3.9659,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "R":  {
+                                "id":  "old-R-6",
+                                "name":  "6 R Jan 3",
+                                "export":  "source-data/rew/exports/spl/old-speakers-2026-01-03/6 R Jan 3.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -24.8 dBFS, measurement signal peak level -24.3 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  -18.0632,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "numerical_status":  "not compared",
+                      "physical_reference":  "unconfirmed",
+                      "status":  "fail",
+                      "usable_range_hz":  null
+                  },
+                  {
+                      "session":  "old",
+                      "location_id":  7,
+                      "L":  {
+                                "id":  "old-L-7",
+                                "name":  "7 L Jan 3",
+                                "export":  "source-data/rew/exports/spl/old-speakers-2026-01-03/7 L Jan 3.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -24.5 dBFS, measurement signal peak level -23.8 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  3.1528,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "R":  {
+                                "id":  "old-R-7",
+                                "name":  "7 R Jan 3",
+                                "export":  "source-data/rew/exports/spl/old-speakers-2026-01-03/7 R Jan 3.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -24.7 dBFS, measurement signal peak level -24.0 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  -23.7688,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "numerical_status":  "not compared",
+                      "physical_reference":  "unconfirmed",
+                      "status":  "fail",
+                      "usable_range_hz":  null
+                  },
+                  {
+                      "session":  "old",
+                      "location_id":  8,
+                      "L":  {
+                                "id":  "old-L-8",
+                                "name":  "8 L Jan 3",
+                                "export":  "source-data/rew/exports/spl/old-speakers-2026-01-03/8 L Jan 3.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -23.5 dBFS, measurement signal peak level -23.5 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  1.9486,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "R":  {
+                                "id":  "old-R-8",
+                                "name":  "8 R Jan 3",
+                                "export":  "source-data/rew/exports/spl/old-speakers-2026-01-03/8 R Jan 3.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -23.9 dBFS, measurement signal peak level -23.3 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  -33.7731,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "numerical_status":  "not compared",
+                      "physical_reference":  "unconfirmed",
+                      "status":  "fail",
+                      "usable_range_hz":  null
+                  },
+                  {
+                      "session":  "old",
+                      "location_id":  9,
+                      "L":  {
+                                "id":  "old-L-9",
+                                "name":  "9 L Jan 3",
+                                "export":  "source-data/rew/exports/spl/old-speakers-2026-01-03/9 L Jan 3.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -23.4 dBFS, measurement signal peak level -24.2 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  21.5163,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "R":  {
+                                "id":  "old-R-9",
+                                "name":  "9 R Jan 3",
+                                "export":  "source-data/rew/exports/spl/old-speakers-2026-01-03/9 R Jan 3.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -23.3 dBFS, measurement signal peak level -23.2 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  -12.9388,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "numerical_status":  "not compared",
+                      "physical_reference":  "unconfirmed",
+                      "status":  "fail",
+                      "usable_range_hz":  null
+                  },
+                  {
+                      "session":  "old",
+                      "location_id":  10,
+                      "L":  {
+                                "id":  "old-L-10",
+                                "name":  "10 L Jan 3",
+                                "export":  "source-data/rew/exports/spl/old-speakers-2026-01-03/10 L Jan 3.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -24.9 dBFS, measurement signal peak level -24.9 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  17.9888,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "R":  {
+                                "id":  "old-R-10",
+                                "name":  "10 R Jan 3",
+                                "export":  "source-data/rew/exports/spl/old-speakers-2026-01-03/10 R Jan 3.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -24.7 dBFS, measurement signal peak level -24.2 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  -28.6307,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "numerical_status":  "not compared",
+                      "physical_reference":  "unconfirmed",
+                      "status":  "fail",
+                      "usable_range_hz":  null
+                  },
+                  {
+                      "session":  "new",
+                      "location_id":  1,
+                      "L":  {
+                                "id":  "new-L-1",
+                                "name":  "L 1 Dec 26",
+                                "export":  "source-data/rew/exports/spl/new-speakers-2026-12-26/L 1 Dec 26.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -27.5 dBFS, measurement signal peak level -29.0 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  6.8018,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "R":  {
+                                "id":  "new-R-1",
+                                "name":  "R 1 Dec 26",
+                                "export":  "source-data/rew/exports/spl/new-speakers-2026-12-26/R 1 Dec 26.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -27.9 dBFS, measurement signal peak level -25.9 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  -0.0115,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "numerical_status":  "percentage target met; flags require review",
+                      "physical_reference":  "unconfirmed",
+                      "status":  "partial",
+                      "usable_range_hz":  null,
+                      "rew_sum":  "source-data/rew/exports/combined-validation/new-pair-1-sum.txt",
+                      "comparison":  {
+                                         "rows":  54477,
+                                         "near_null":  654,
+                                         "non_null":  53823,
+                                         "within_0_5_db":  53782,
+                                         "diagnostic_flags":  6,
+                                         "max_db_error":  1.806386137069633,
+                                         "max_normalized_error":  0.08226844523737542,
+                                         "max_db_error_hz":  394.40918,
+                                         "max_normalized_error_hz":  357.421875,
+                                         "flag_first_hz":  174.682617,
+                                         "flag_last_hz":  864.624023
+                                     }
+                  },
+                  {
+                      "session":  "new",
+                      "location_id":  2,
+                      "L":  {
+                                "id":  "new-L-2",
+                                "name":  "L 2 Dec 26",
+                                "export":  "source-data/rew/exports/spl/new-speakers-2026-12-26/L 2 Dec 26.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -28.0 dBFS, measurement signal peak level -29.5 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  15.371,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "R":  {
+                                "id":  "new-R-2",
+                                "name":  "R 2 Dec 26",
+                                "export":  "source-data/rew/exports/spl/new-speakers-2026-12-26/R 2 Dec 26.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -28.1 dBFS, measurement signal peak level -25.9 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  -0.0114,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "numerical_status":  "not compared",
+                      "physical_reference":  "unconfirmed",
+                      "status":  "fail",
+                      "usable_range_hz":  null
+                  },
+                  {
+                      "session":  "new",
+                      "location_id":  3,
+                      "L":  {
+                                "id":  "new-L-3",
+                                "name":  "L 3 Dec 26",
+                                "export":  "source-data/rew/exports/spl/new-speakers-2026-12-26/L 3 Dec 26.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -26.9 dBFS, measurement signal peak level -29.6 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  15.3041,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "R":  {
+                                "id":  "new-R-3",
+                                "name":  "R 3 Dec 26",
+                                "export":  "source-data/rew/exports/spl/new-speakers-2026-12-26/R 3 Dec 26.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -26.8 dBFS, measurement signal peak level -25.8 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  -0.0115,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "numerical_status":  "not compared",
+                      "physical_reference":  "unconfirmed",
+                      "status":  "fail",
+                      "usable_range_hz":  null
+                  },
+                  {
+                      "session":  "new",
+                      "location_id":  4,
+                      "L":  {
+                                "id":  "new-L-4",
+                                "name":  "L 4 Dec 26",
+                                "export":  "source-data/rew/exports/spl/new-speakers-2026-12-26/L 4 Dec 26.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -26.7 dBFS, measurement signal peak level -29.5 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  21.5935,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "R":  {
+                                "id":  "new-R-4",
+                                "name":  "R 4 Dec 26",
+                                "export":  "source-data/rew/exports/spl/new-speakers-2026-12-26/R 4 Dec 26.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -26.5 dBFS, measurement signal peak level -25.8 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  -0.0115,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "numerical_status":  "not compared",
+                      "physical_reference":  "unconfirmed",
+                      "status":  "fail",
+                      "usable_range_hz":  null
+                  },
+                  {
+                      "session":  "new",
+                      "location_id":  5,
+                      "L":  {
+                                "id":  "new-L-5",
+                                "name":  "L 5 Dec 26",
+                                "export":  "source-data/rew/exports/spl/new-speakers-2026-12-26/L 5 Dec 26.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -26.1 dBFS, measurement signal peak level -29.6 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  32.6504,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "R":  {
+                                "id":  "new-R-5",
+                                "name":  "R 5 Dec 26",
+                                "export":  "source-data/rew/exports/spl/new-speakers-2026-12-26/R 5 Dec 26.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -26.0 dBFS, measurement signal peak level -25.9 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  -0.0113,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "numerical_status":  "not compared",
+                      "physical_reference":  "unconfirmed",
+                      "status":  "fail",
+                      "usable_range_hz":  null
+                  },
+                  {
+                      "session":  "new",
+                      "location_id":  6,
+                      "L":  {
+                                "id":  "new-L-6",
+                                "name":  "L 6 Dec 26",
+                                "export":  "source-data/rew/exports/spl/new-speakers-2026-12-26/L 6 Dec 26.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -26.6 dBFS, measurement signal peak level -29.6 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  22.4959,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "R":  {
+                                "id":  "new-R-6",
+                                "name":  "R 6 Dec 26",
+                                "export":  "source-data/rew/exports/spl/new-speakers-2026-12-26/R 6 Dec 26.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -26.5 dBFS, measurement signal peak level -25.8 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  -0.0113,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "numerical_status":  "not compared",
+                      "physical_reference":  "unconfirmed",
+                      "status":  "fail",
+                      "usable_range_hz":  null
+                  },
+                  {
+                      "session":  "new",
+                      "location_id":  7,
+                      "L":  {
+                                "id":  "new-L-7",
+                                "name":  "L 7 Dec 26",
+                                "export":  "source-data/rew/exports/spl/new-speakers-2026-12-26/L 7 Dec 26.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -26.1 dBFS, measurement signal peak level -29.6 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  27.1575,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "R":  {
+                                "id":  "new-R-7",
+                                "name":  "R 7 Dec 26",
+                                "export":  "source-data/rew/exports/spl/new-speakers-2026-12-26/R 7 Dec 26.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -26.4 dBFS, measurement signal peak level -25.8 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  -0.0114,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "numerical_status":  "not compared",
+                      "physical_reference":  "unconfirmed",
+                      "status":  "fail",
+                      "usable_range_hz":  null
+                  },
+                  {
+                      "session":  "new",
+                      "location_id":  8,
+                      "L":  {
+                                "id":  "new-L-8",
+                                "name":  "L 8 Dec 26",
+                                "export":  "source-data/rew/exports/spl/new-speakers-2026-12-26/L 8 Dec 26.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -26.2 dBFS, measurement signal peak level -29.7 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  35.9772,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "R":  {
+                                "id":  "new-R-8",
+                                "name":  "R 8 Dec 26",
+                                "export":  "source-data/rew/exports/spl/new-speakers-2026-12-26/R 8 Dec 26.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -26.0 dBFS, measurement signal peak level -25.7 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  -0.0114,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "numerical_status":  "not compared",
+                      "physical_reference":  "unconfirmed",
+                      "status":  "fail",
+                      "usable_range_hz":  null
+                  },
+                  {
+                      "session":  "new",
+                      "location_id":  9,
+                      "L":  {
+                                "id":  "new-L-9",
+                                "name":  "L 9 Dec 26",
+                                "export":  "source-data/rew/exports/spl/new-speakers-2026-12-26/L 9 Dec 26.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -26.0 dBFS, measurement signal peak level -29.7 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  34.6454,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "R":  {
+                                "id":  "new-R-9",
+                                "name":  "R 9 Dec 26",
+                                "export":  "source-data/rew/exports/spl/new-speakers-2026-12-26/R 9 Dec 26.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -26.0 dBFS, measurement signal peak level -25.8 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  -0.0118,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "numerical_status":  "not compared",
+                      "physical_reference":  "unconfirmed",
+                      "status":  "fail",
+                      "usable_range_hz":  null
+                  },
+                  {
+                      "session":  "new",
+                      "location_id":  10,
+                      "L":  {
+                                "id":  "new-L-10",
+                                "name":  "L 10 Dec 26",
+                                "export":  "source-data/rew/exports/spl/new-speakers-2026-12-26/L 10 Dec 26.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -26.0 dBFS, measurement signal peak level -29.8 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  46.953,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "R":  {
+                                "id":  "new-R-10",
+                                "name":  "R 10 Dec 26",
+                                "export":  "source-data/rew/exports/spl/new-speakers-2026-12-26/R 10 Dec 26.txt",
+                                "source":  "* Source: Qu 1\u00262 (Qu), LINE_IN (Master Volume), R, volume: 0.250. Timing signal peak level -25.9 dBFS, measurement signal peak level -25.7 dBFS",
+                                "format":  "* Format: 1M Log Swept Sine, 1 sweep at -12.0 dBFS using an acoustic timing reference",
+                                "estimated_ir_delay_ms":  -0.0116,
+                                "reference":  "Acoustic reference played from LINE_OUT R with no timing offset",
+                                "gain_polarity_ir_shift_windows":  "not established by SPL export"
+                            },
+                      "numerical_status":  "not compared",
+                      "physical_reference":  "unconfirmed",
+                      "status":  "fail",
+                      "usable_range_hz":  null
+                  }
+              ]
+}
