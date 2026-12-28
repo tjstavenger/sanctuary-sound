@@ -1,5 +1,28 @@
 # Project Progress
 
+## Chart and floor-plan value hovers
+
+Added a floating readout for the nearest displayed chart bin. Compare shows
+Old and New together. Chart values can also be explored with arrow keys.
+Floor markers show their values on hover and focus. Seating areas show the
+spatial estimate, with extrapolation and mirrored estimates labeled separately.
+Centered response values are relative to the shared median.
+
+Files changed: webapp/hover.js, webapp/comparison.js, webapp/floor.js,
+webapp/interpolation.js, webapp/index.html, webapp/styles.css,
+processing/Build-Pages.ps1, tests/Test-LocalSite.ps1, tests/Test-ValueHovers.js,
+docs/COMPARISON_WEBSITE.md and PROGRESS.md.
+
+Validation: all nine JavaScript checks passed in the available Node runtime.
+Local site, Pages build and link checks passed. Git whitespace checks passed.
+Browser interaction and visual layout were not verified.
+
+Limitations: chart readouts use displayed bins. The map readout estimates at
+the pointer position, while heatmap colors use 10-pixel cells. Spatial estimates
+remain uncertain, especially outside the sample boundary.
+
+Next recommended task: review hover and touch behavior in the local preview.
+
 ## Simplify the explorer interface
 
 Moved detailed reading guidance and source navigation to a GitHub-rendered

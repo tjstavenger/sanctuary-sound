@@ -32,6 +32,10 @@ select { margin-top: 5px; min-height: 42px; max-width: 100%; }
 .swatch { width: 23px; height: 3px; display: inline-block; background: var(--series); }
 .chart { width: 100%; }
 .chart svg { width: 100%; display: block; height: auto; overflow: visible; }
+.value-tooltip { position: fixed; z-index: 10; pointer-events: none; padding: 8px 11px; border-radius: 6px; background: #203e43; color: #fff; font-size: .85rem; line-height: 1.45; box-shadow: 0 2px 8px #0003; max-width: min(250px, calc(100vw - 16px)); }
+.chart-cursor { stroke: #526563; stroke-width: 1; stroke-dasharray: 4 3; pointer-events: none; }
+.chart-hit { fill: transparent; cursor: crosshair; }
+.hover-hint { color: #42585e; font-size: .85rem; margin: 4px 0 8px; }
 .grid { stroke: #dce5e1; stroke-width: 1; }
 .zero-line { stroke: #526563; stroke-width: 1.7; stroke-dasharray: 6 4; }
 .axis-label { fill: #42585e; font-size: 13px; }

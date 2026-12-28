@@ -10,7 +10,7 @@ if (Test-Path -LiteralPath $output) {
 # Explicit publication list. Keep the repository-relative layout used by the site.
 $files = @(
     'webapp/index.html', 'webapp/styles.css', 'webapp/comparison.js',
-    'webapp/combined.js', 'webapp/combined-data.json',
+    'webapp/combined.js', 'webapp/hover.js', 'webapp/combined-data.json',
     'webapp/interpolation.js', 'webapp/floor.js', 'webapp/comparison-data.json',
     'webapp/floor-data.json', 'webapp/floor-locations.json', 'webapp/floor-bands.json',
     'data/processed/measurements.json', 'data/processed/measurements.csv',

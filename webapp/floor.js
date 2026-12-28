@@ -130,6 +130,19 @@ function floorPointInk(value, low, high) {
 function renderFloor(plan, data, combined, bands) {
   const ns = 'http://www.w3.org/2000/svg';
   const get = id => document.getElementById(id);
+  const tooltip = createValueTooltip();
+  const map = get('floor-map');
+  let hoverAt = () => null;
+  let hoverLines = () => [];
+  const showMapHover = event => {
+    const point = svgPointerPosition(map, event.clientX, event.clientY);
+    const result = point && hoverAt(point);
+    if (result) tooltip.show(hoverLines(result), event.clientX, event.clientY);
+    else tooltip.hide();
+  };
+  map.addEventListener('pointermove', showMapHover);
+  map.addEventListener('pointerdown', showMapHover);
+  map.addEventListener('pointerleave', () => tooltip.hide());
   const make = (tag, attrs, text) => {
     const element = document.createElementNS(ns, tag);
     Object.entries(attrs).forEach(([key, value]) => element.setAttribute(key, value));
@@ -144,6 +157,7 @@ function renderFloor(plan, data, combined, bands) {
   let selected = null;
   get('floor-session').querySelector('[value="difference"]').disabled = !floorMappingConfirmed(plan);
   function draw() {
+    tooltip.hide();
     const session = get('floor-session').value, speaker = get('floor-speaker').value;
     const metricControl = get('floor-metric');
     Array.from(metricControl.options).forEach(option => { option.disabled = speaker === 'LR' && option.value !== 'spl'; });
@@ -204,12 +218,29 @@ function renderFloor(plan, data, combined, bands) {
     body.replaceChildren();
     const heat = get('floor-heat');
     const estimated = get('floor-mode').value === 'estimated';
+    const samples = floorSamples(plan, speaker, (number, side) => valueAt(number, session, side), estimated && symmetry);
+    const hull = floorHull(samples);
+    const markers = [
+      ...plan.points.map(p => ({ ...p, value: valueAt(p.number, session), source: 'point' })),
+      ...samples.filter(p => p.source === 'mirrored')
+    ];
+    const seating = ['seat-left', 'seat-left-center', 'seat-right-center', 'seat-right'].map(get);
+    hoverAt = point => floorHoverResult(markers, samples, hull, point.x, point.y,
+      seating.some(shape => shape.isPointInFill(point)), estimated);
+    hoverLines = result => {
+      const label = result.source === 'point' ? `Point ${result.number} · ${session === 'difference' ? 'Calculated difference' : speaker === 'LR' ? 'Calculated prediction' : 'Measured'}`
+        : result.source === 'mirrored' ? `Mirrored estimate · point ${result.number} (${result.speaker})`
+        : result.source === 'extrapolated' ? 'Extrapolated estimate · outside sample boundary' : 'Estimated between points';
+      const context = result.source === 'estimated' || result.source === 'extrapolated'
+        ? (speaker === 'LR' ? ' · L+R prediction' : '') + (symmetry ? ' · includes symmetry' : '') : '';
+      return [label + context, Number.isFinite(result.value) ? result.value.toFixed(1) + ' ' + unit +
+        (center ? ' from shared median' : '') : 'Unavailable'];
+    };
     heat.replaceChildren();
     const mirroredPoints = get('floor-mirrored-points');
     mirroredPoints.replaceChildren();
     get('floor-estimate-note').hidden = !estimated;
     if (estimated) {
-      const samples = floorSamples(plan, speaker, (number, side) => valueAt(number, session, side), symmetry);
       for (const p of samples.filter(p => p.source === 'mirrored')) {
         const marker = make('path', { d: `M ${p.x} ${p.y - 22} l 22 22 -22 22 -22 -22 Z`,
           fill: floorColor(p.value, low, high), stroke: '#132d29', 'stroke-width': 4, 'stroke-dasharray': '5 3' });
@@ -221,7 +252,6 @@ function renderFloor(plan, data, combined, bands) {
         });
         body.append(row);
       }
-      const hull = floorHull(samples);
       if (hull.length) {
         // Cover the entire marked seating area, including beyond the measured hull.
         const bounds = get('floor-seating-outlines').getBBox();
@@ -259,7 +289,13 @@ function renderFloor(plan, data, combined, bands) {
       group.append(make('text', { x: point.x, y: point.y, fill: floorPointInk(value, low, high) }, point.number));
       const choose = () => { selected = point.number; updateSelection(); };
       group.addEventListener('click', choose);
+      group.addEventListener('focus', () => {
+        const bounds = group.getBoundingClientRect();
+        tooltip.show(hoverLines({ ...point, value, source: 'point' }), bounds.right, bounds.top);
+      });
+      group.addEventListener('blur', () => tooltip.hide());
       group.addEventListener('keydown', event => {
+        if (event.key === 'Escape') tooltip.hide();
         if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); choose(); }
       });
       points.append(group);

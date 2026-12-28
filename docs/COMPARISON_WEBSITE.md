@@ -115,6 +115,21 @@ C50 describes early versus late energy and cannot establish speech
 intelligibility. T20 extrapolates a portion of the decay and fit quality
 varies. The floor plan defaults to an estimated heatmap and also offers measured points.
 
+## Value readouts
+
+The chart readout selects the nearest displayed frequency bin on the logarithmic
+axis. Compare shows both Old and New values, including unavailable values where
+appropriate. Other views show their displayed series. Focus the chart and use
+the arrow keys to move between bins, or Home and End to reach the endpoints.
+
+The floor plan shows the value at a numbered marker first. Over the seating
+areas, estimated mode reports the inverse-distance estimate at the pointer
+position. Outside the sample hull it is labeled extrapolated. Mirrored markers
+and L+R predictions retain their distinct labels. On centered response maps,
+readouts are in dB from the shared median, matching the map scale. The rendered
+surface uses 10-pixel cells, so the continuous pointer estimate may differ
+slightly from the cell color. In measured-points mode only markers have readouts.
+
 ## Local checks
 
 Run the commands in the README. The preview URL includes a repository-style

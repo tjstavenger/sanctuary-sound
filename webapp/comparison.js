@@ -46,6 +46,26 @@ function frequencyTicks(min, max, availableWidth) {
   return ticks;
 }
 
+// Select the nearest displayed bin on the logarithmic frequency axis.
+function nearestChartBin(x, frequency) {
+  if (!x.length || !Number.isFinite(frequency) || frequency <= 0) return -1;
+  let low = 0, high = x.length - 1;
+  while (low < high) {
+    const mid = Math.floor((low + high) / 2);
+    if (x[mid] < frequency) low = mid + 1;
+    else high = mid;
+  }
+  return low > 0 && Math.abs(Math.log(x[low - 1] / frequency)) <= Math.abs(Math.log(x[low] / frequency)) ? low - 1 : low;
+}
+
+function chartHoverLines(x, series, index, unit) {
+  if (index < 0 || index >= x.length) return [];
+  return [Number(x[index].toFixed(1)).toLocaleString('en-US') + ' Hz', ...series.map(item => {
+    const value = item.values[index];
+    return item.label.replace(/\s*Â?·\s*/g, ' · ') + ': ' + (Number.isFinite(value) ? value.toFixed(2) + ' ' + unit : 'Unavailable');
+  })];
+}
+
 function chartSeries(data, speaker, view, metric) {
   const values = session => metric === 'spl'
     ? data.sessions[session][speaker].spl
@@ -104,6 +124,7 @@ function renderSweepSummary(data) {
 
 function renderComparison(data, combined) {
   const chart = document.querySelector('#chart');
+  const tooltip = createValueTooltip();
   const metricControl = document.querySelector('#metric');
   const rangeControl = document.querySelector('#range');
   const locationControl = document.querySelector('#combined-location');
@@ -115,6 +136,7 @@ function renderComparison(data, combined) {
     return node;
   }
   function draw() {
+    tooltip.hide();
     const combinedRadio = document.querySelector('input[name="speaker"][value="LR"]');
     combinedRadio.disabled = metricControl.value !== 'spl';
     if (combinedRadio.disabled && combinedRadio.checked) document.querySelector('input[name="speaker"][value="L"]').checked = true;
@@ -141,7 +163,7 @@ function renderComparison(data, combined) {
     const xMin = Math.min(...x), xMax = Math.max(...x);
     const sx = value => left + Math.log(value / xMin) / Math.log(xMax / xMin) * (right - left);
     const sy = value => bottom - (value - low) / (high - low) * (bottom - top);
-    const svg = element('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-labelledby': 'svg-title svg-desc' });
+    const svg = element('svg', { viewBox: `0 0 ${width} ${height}`, role: 'group', 'aria-labelledby': 'svg-title svg-desc' });
     svg.append(element('title', { id: 'svg-title' }, `${metrics[metric].label}, ${predicted ? 'L+R predicted' : speaker === 'L' ? 'left speaker' : 'right speaker'}`));
     svg.append(element('desc', { id: 'svg-desc' }, 'Session summaries by frequency. Values are also available in the table below. Gaps indicate unavailable values.'));
     yTicks.forEach(value => {
@@ -172,6 +194,48 @@ function renderComparison(data, combined) {
       });
       svg.append(element('path', { d: path, stroke: colors[item.key], class: 'series' }));
     });
+    if (x.length > 1) {
+      const cursor = element('line', { x1: left, x2: left, y1: top, y2: bottom, class: 'chart-cursor', visibility: 'hidden' });
+      const hit = element('rect', { x: left, y: top, width: right - left, height: bottom - top,
+        class: 'chart-hit', tabindex: 0, role: 'group', 'aria-label': 'Chart values. Use left and right arrow keys to explore frequencies.' });
+      let index = -1;
+      const show = (i, clientX, clientY) => {
+        index = i;
+        const px = sx(x[i]);
+        cursor.setAttribute('x1', px); cursor.setAttribute('x2', px); cursor.setAttribute('visibility', 'visible');
+        const lines = chartHoverLines(x, series, i, metrics[metric].unit);
+        hit.setAttribute('aria-label', lines.join(', ') + '. Use left and right arrow keys to explore.');
+        tooltip.show(lines, clientX, clientY);
+      };
+      const showAtBin = i => {
+        const point = svg.createSVGPoint(); point.x = sx(x[i]); point.y = top;
+        const screen = point.matrixTransform(svg.getScreenCTM());
+        show(i, screen.x, screen.y);
+      };
+      const hide = () => { tooltip.hide(); cursor.setAttribute('visibility', 'hidden'); };
+      hit.addEventListener('pointermove', event => {
+        const point = svgPointerPosition(svg, event.clientX, event.clientY);
+        if (!point) return;
+        const hz = xMin * Math.exp((point.x - left) / (right - left) * Math.log(xMax / xMin));
+        show(nearestChartBin(x, hz), event.clientX, event.clientY);
+      });
+      hit.addEventListener('pointerdown', event => {
+        const point = svgPointerPosition(svg, event.clientX, event.clientY);
+        if (point) show(nearestChartBin(x, xMin * Math.exp((point.x - left) / (right - left) * Math.log(xMax / xMin))), event.clientX, event.clientY);
+      });
+      hit.addEventListener('pointerleave', hide);
+      hit.addEventListener('focus', () => showAtBin(index < 0 ? 0 : index));
+      hit.addEventListener('blur', hide);
+      hit.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End', 'Escape'].includes(event.key)) return;
+        event.preventDefault();
+        if (event.key === 'Escape') { hide(); return; }
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? x.length - 1 :
+          Math.max(0, Math.min(x.length - 1, index + (event.key === 'ArrowLeft' ? -1 : 1)));
+        showAtBin(next);
+      });
+      svg.append(cursor, hit);
+    }
     chart.replaceChildren(svg);
     document.querySelector('#chart-guide-text').textContent = predicted ? 'Predicted response for both speakers receiving identical mono input.' + (view === 'difference' ? ' Difference is New minus Old.' : '') : chartGuide(metric, view);
     const legend = document.querySelector('#legend');
@@ -222,5 +286,5 @@ if (typeof document !== 'undefined') {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { chartSeries, chartScale, frequencyRanges, restrictFrequencyRange, frequencyTicks, sweepSummaryRows, chartGuide };
+    module.exports = { chartSeries, chartScale, frequencyRanges, restrictFrequencyRange, frequencyTicks, sweepSummaryRows, chartGuide, nearestChartBin, chartHoverLines };
 }

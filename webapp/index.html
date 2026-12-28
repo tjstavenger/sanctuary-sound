@@ -6,6 +6,7 @@
   <title>Sanctuary Sound Explorer | Lord of Life</title>
   <link rel="stylesheet" href="styles.css">
   <script defer src="combined.js"></script>
+  <script defer src="hover.js"></script>
   <script defer src="comparison.js"></script>
   <script defer src="interpolation.js"></script>
   <script defer src="floor.js"></script>
@@ -51,6 +52,7 @@
         <div id="legend" class="legend"></div>
 
       </div>
+      <p class="hover-hint">Hover or tap the chart for values. With a keyboard, focus the chart and use the arrow keys.</p>
 
       <p id="chart-guide-text" class="chart-description" aria-live="polite"></p><p class="learn-link"><a href="https://github.com/tjstavenger/sanctuary-sound/blob/main/docs/EXPLORER_GUIDE.md#reading-the-chart">Learn about the chart</a></p>
       <details id="table-details"><summary>View chart values as a table</summary><div class="table-wrap"><table id="values"><caption>Values shown in the chart</caption><thead></thead><tbody></tbody></table></div></details>
@@ -113,7 +115,7 @@
       <g id="floor-points"></g>
     </svg>
     <div class="floor-info">
-      <p>Front of sanctuary is at the top. Select a numbered point for its value.</p><p id="floor-scale"></p>
+      <p>Front of sanctuary is at the top. Hover over points or seating areas for values. Select a numbered point to keep its value below.</p><p id="floor-scale"></p>
         <div id="floor-color-key" class="floor-color-legend" aria-label="Heatmap color legend">
           <div class="floor-color-key" aria-hidden="true"></div>
           <div class="floor-color-labels"><span id="floor-key-low"></span><span id="floor-key-mid"></span><span id="floor-key-high"></span></div>
