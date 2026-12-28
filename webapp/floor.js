@@ -80,6 +80,25 @@ function floorBounds(values, difference = false) {
   return difference ? [-limit, limit] : [Math.min(...valid), Math.max(...valid)];
 }
 
+// Mirror the opposite speaker's values across the assumed plan centerline.
+// Actual samples at the same position always take precedence.
+function floorSamples(plan, speaker, valueAt, useSymmetry = false) {
+  const measured = plan.points.map(p => ({ ...p, value: valueAt(p.number, speaker), source: 'measured' }))
+    .filter(p => Number.isFinite(p.value));
+  const axis = plan.symmetry?.axis_x;
+  if (!useSymmetry || !Number.isFinite(axis)) return measured;
+  const opposite = speaker === 'L' ? 'R' : speaker === 'R' ? 'L' : speaker;
+  const samples = [...measured];
+  for (const point of plan.points) {
+    const x = 2 * axis - point.x, y = point.y;
+    const value = valueAt(point.number, opposite);
+    if (!Number.isFinite(value) || x < 0 || x > plan.width ||
+        samples.some(p => p.x === x && p.y === y)) continue;
+    samples.push({ number: point.number, x, y, value, source: 'mirrored', speaker: opposite });
+  }
+  return samples;
+}
+
 function floorColor(value, low, high) {
   if (value == null) return '#c7cfcc';
   const fraction = Math.max(0, Math.min(1, (value - low) / (high - low || 1)));
@@ -142,10 +161,14 @@ function renderFloor(plan, data, combined, bands) {
         'Blue is lower and red is higher on the scale.'
       : (band ? 'Compare the band-average relative level across measured locations. ' : '') + floorGuide(metric, speaker, session);
     const unit = metric === 't20_s' ? 's' : 'dB';
-    const valueAt = (point, view) => floorMapValue(plan, data, combined, point, view, speaker, metric, hz, bands);
+    const valueAt = (point, view, side = speaker) => floorMapValue(plan, data, combined, point, view, side, metric, hz, bands);
+    const symmetryControl = get('floor-symmetry');
+    symmetryControl.disabled = get('floor-mode').value !== 'estimated' || !Number.isFinite(plan.symmetry?.axis_x);
+    const symmetry = symmetryControl.checked && !symmetryControl.disabled;
+    get('floor-symmetry-note').hidden = !symmetry;
     // Keep the same scale across sessions. Differences use symmetric bounds.
     const all = band ? plan.points.flatMap(p => (session === 'difference' ? ['difference'] : ['old', 'new'])
-      .map(s => valueAt(p.number, s))).filter(Number.isFinite) : session === 'difference'
+      .flatMap(s => (symmetry && speaker !== 'LR' ? ['L', 'R'] : [speaker]).map(side => valueAt(p.number, s, side)))).filter(Number.isFinite) : session === 'difference'
       ? plan.points.flatMap(p => ['L', 'R', 'LR'].map(s => floorMapValue(plan, data, combined, p.number, session, s, metric, hz))).filter(Number.isFinite)
       : speaker === 'LR'
         ? plan.points.flatMap(p => ['old', 'new'].map(s => valueAt(p.number, s))).filter(Number.isFinite)
@@ -168,12 +191,22 @@ function renderFloor(plan, data, combined, bands) {
     const heat = get('floor-heat');
     const estimated = get('floor-mode').value === 'estimated';
     heat.replaceChildren();
+    const mirroredPoints = get('floor-mirrored-points');
+    mirroredPoints.replaceChildren();
     get('floor-estimate-note').hidden = !estimated;
     if (estimated) {
-      const samples = plan.points.map(point => ({
-        ...point,
-        value: valueAt(point.number, session)
-      })).filter(point => Number.isFinite(point.value));
+      const samples = floorSamples(plan, speaker, (number, side) => valueAt(number, session, side), symmetry);
+      for (const p of samples.filter(p => p.source === 'mirrored')) {
+        const marker = make('path', { d: `M ${p.x} ${p.y - 22} l 22 22 -22 22 -22 -22 Z`,
+          fill: floorColor(p.value, low, high), stroke: '#132d29', 'stroke-width': 4, 'stroke-dasharray': '5 3' });
+        marker.append(make('title', {}, `Mirrored estimate from point ${p.number} (${p.speaker}): ${p.value.toFixed(1)} ${unit}`));
+        mirroredPoints.append(marker);
+        const row = document.createElement('tr');
+        [`Mirrored from ${p.number} (${p.speaker})`, p.value.toFixed(1) + ' ' + unit].forEach(v => {
+          const cell = document.createElement('td'); cell.textContent = v; row.append(cell);
+        });
+        body.append(row);
+      }
       const hull = floorHull(samples);
       if (hull.length) {
         // Cover the entire marked seating area, including beyond the measured hull.
@@ -194,6 +227,7 @@ function renderFloor(plan, data, combined, bands) {
         get('floor-estimate-note').textContent = 'An estimated heatmap is unavailable with fewer than three non-collinear locations with values.';
       }
       if (hull.length) get('floor-estimate-note').textContent = 'Estimated heatmap across the marked seating areas. Colors use nearby points. Beyond the outermost points, estimates are less reliable. ' +
+        (symmetry ? 'Mirrored points are assumptions and do not add measurements. ' : '') +
         (speaker === 'LR' ? 'L+R interference can change rapidly between seats, making this surface especially uncertain.' : '');
     }
     const kind = (session === 'difference' ? 'Calculated difference' : speaker === 'LR' ? 'Calculated prediction' : 'Measured value') +
@@ -239,5 +273,5 @@ if (typeof document !== 'undefined') {
 }
 
 if (typeof module !== 'undefined' && module.exports) module.exports = {
-  floorValue, floorColor, floorGuide, floorMappingConfirmed, floorLocation, floorPrediction, floorMapValue, floorBounds, floorBandValue
+  floorValue, floorColor, floorGuide, floorMappingConfirmed, floorLocation, floorPrediction, floorMapValue, floorBounds, floorBandValue, floorSamples
 };

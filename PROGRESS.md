@@ -1,5 +1,28 @@
 # Project Progress
 
+## Optional room symmetry for heatmaps
+
+Added a default-off room symmetry option to the estimated heatmap. It reflects
+the opposite speaker's values across the assumed plan centerline. L+R values
+are reflected as L+R. Dashed diamonds and table entries identify inferred
+samples. Actual values take priority at identical coordinates. Measured-points
+mode disables the option.
+
+Files changed: webapp/floor-locations.json, webapp/floor.js, webapp/index.html,
+tests/Test-SymmetricHeatmap.js, docs/COMPARISON_WEBSITE.md and PROGRESS.md.
+
+Validation: symmetry, interpolation, combined floor, floor band, chart guide,
+comparison and combined explorer JavaScript checks passed in the available
+JavaScript runtime. Floor data, local site and Pages build checks passed.
+The standalone node command is unavailable in PowerShell.
+
+Limitations: the axis is assumed from plotted speaker positions and has not
+been surveyed. Acoustic symmetry, especially for L+R interference, is unverified.
+Browser interaction and visual layout remain unverified.
+
+Next recommended task: review the symmetry toggle and markers in the local
+preview, including whether the assumed centerline matches the sanctuary.
+
 ## Enable floor-map session differences
 
 Recorded the operator's confirmation that the same numbered measurement
