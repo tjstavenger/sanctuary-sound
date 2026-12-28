@@ -22,6 +22,11 @@ If Node.js is installed, also run `node tests/Test-Comparison.js` to check
 the comparison calculations. See [chart methodology](docs/COMPARISON_WEBSITE.md)
 for the display calculations and limitations.
 
+The L+R frequency explorer uses an evidence-gated public projection. Rebuild
+it with `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\processing\Build-CombinedExplorer.ps1`.
+See the chart methodology for validation requirements. Current pairs remain
+unapproved, so the prediction is unavailable.
+
 ## Build for GitHub Pages
 
 From the repository root in PowerShell, run

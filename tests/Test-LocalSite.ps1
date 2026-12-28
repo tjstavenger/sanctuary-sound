@@ -11,7 +11,7 @@ try {
     }
     if (-not $ready) { throw 'Local server did not start.' }
     $base = [uri]"http://127.0.0.1:$Port/sanctuary-sound/webapp/"
-    $paths = @('', 'styles.css', 'comparison.js', 'comparison-data.json',
+    $paths = @('', 'styles.css', 'comparison.js', 'comparison-data.json', 'combined.js', 'combined-data.json',
         'floor.js', 'interpolation.js', 'floor-locations.json', 'floor-data.json',
         '../docs/COMPARISON_WEBSITE.md', '../docs/DATA_FORMAT.md',
         '../data/processed/measurements.json', '../data/processed/measurements.csv', '../data/processed/decay-bands.csv')

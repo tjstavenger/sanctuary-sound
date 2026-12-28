@@ -1,0 +1,32 @@
+// Run with Node.js: node tests/Test-CombinedExplorer.js
+const assert = require('node:assert/strict');
+const data = require('../webapp/combined-data.json');
+const comparison = require('../webapp/comparison-data.json');
+const { combinedSeries, combinedBounds } = require('../webapp/combined.js');
+assert.deepEqual(data.frequency_hz, comparison.frequency_hz);
+assert.equal(data.schema_version, 1);
+for (const pair of data.pairs) {
+  assert.ok(['old', 'new'].includes(pair.session));
+  assert.equal(pair.values.length, data.frequency_hz.length);
+  assert.ok(pair.values.every(v => v === null || Number.isFinite(v)));
+}
+// Synthetic approved pairs exercise the UI even while real pairs are withheld.
+const fixture = { frequency_hz: [100, 1000, 5000], pairs: [] };
+for (const session of ['old', 'new']) {
+  for (let id = 1; id <= 10; id++) {
+    fixture.pairs.push({ session, location_id: id, values: [id + (session === 'new' ? 2 : 0), id === 1 ? null : 0, -id] });
+  }
+}
+assert.deepEqual(combinedSeries(fixture, 'difference').series[0].values, [2, null, 0]);
+assert.deepEqual(combinedSeries(fixture, 'old', '1').series[0].values, [1, null, -1]);
+assert.deepEqual(combinedSeries(fixture, 'compare', '1').counts.old, [10, 9, 10]);
+assert.deepEqual(combinedSeries(fixture, 'old').series[0].values, [5.5, 0, -5.5]);
+fixture.pairs.pop();
+assert.deepEqual(combinedSeries(fixture, 'difference').series[0].values, [null, null, null]);
+const [low, high] = combinedBounds(fixture, 'old');
+assert.ok(low <= -10 && high >= 12);
+const [diffLow, diffHigh] = combinedBounds(fixture, 'difference');
+assert.equal(diffLow, -diffHigh);
+assert.ok(diffHigh >= 5);
+assert.deepEqual(combinedSeries({ frequency_hz: [100], pairs: [] }, 'compare').series[0].values, [null]);
+console.log('Combined explorer checks passed.');

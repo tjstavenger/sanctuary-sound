@@ -217,3 +217,33 @@ and error cases, coverage and REW example agreement. Stage 1 checks passed.
 No UI or source measurements changed. Physical timing and usable frequency
 ranges remain unconfirmed. Next recommended task: review timing and level
 evidence before authorizing any public L+R view.
+
+## Combined speaker Stage 3 — frequency explorer
+
+Added L, R and predicted L+R selection to the frequency chart. The public
+projection admits only passed pairs with confirmed physical reference and
+approved ranges. Current evidence admits zero pairs, so the UI explains why
+prediction is unavailable. Approved locations can be viewed individually in
+Old or New. Differences require all ten locations in both sessions per bin.
+The floor map and averaging diagnostics are unchanged.
+
+Files changed: .gitattributes, AGENTS.md, README.md, docs/COMPARISON_WEBSITE.md,
+processing/Build-CombinedDerived.ps1, processing/Build-CombinedExplorer.ps1,
+processing/Build-Pages.ps1, tests/Test-CombinedExplorer.js,
+tests/Test-CombinedExplorer.ps1, tests/Test-LocalSite.ps1, webapp/combined.js,
+webapp/combined-data.json, webapp/comparison.js, webapp/index.html,
+webapp/styles.css and PROGRESS.md. LF attributes keep generated data
+reproducible on Windows.
+
+Validation: combined Stage 1 and 2 checks, projection tests, JavaScript
+comparison, chart guide, interpolation and combined explorer checks, local
+site checks, Pages builds and Git whitespace checks passed. JavaScript
+checks ran in the available Node runtime. Synthetic approvals exercise the
+range gate and summary calculations. The in-app browser could not reach
+the local server, so visual, mobile and keyboard interaction checks remain
+unverified. Native radio and select controls retain keyboard focus styles.
+
+Known limitations: physical timing and level remain unconfirmed. The
+Stage 1 audit needs a reviewed evidence update before any prediction can
+appear. Next recommended task: confirm reference geometry and REW settings
+for a representative pair, then review the local explorer before proceeding.

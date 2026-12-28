@@ -22,6 +22,7 @@ Build the Lord of Life Sanctuary Sound Explorer: a simple, public, static websit
 - Exclude the measurement named `R Far Field Dec 26` from spatial comparisons.
 - Keep left and right speaker measurements separate.
 - Never synthesize a both-speakers-playing response by averaging separate left/right SPL magnitudes.
+- A separately labeled L+R prediction may use complex pressure summation only for pairs and ranges with confirmed timing and level evidence. See the combined speaker plan.
 - The 10 measurement positions are distributed locations, not necessarily mirrored or paired left/right locations.
 - Playback SPL/calibration level may differ between sessions. Do not make unsupported absolute loudness claims across sessions.
 - Compare relative frequency-response shape only with a documented and consistent normalization method.
