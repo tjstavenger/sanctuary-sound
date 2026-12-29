@@ -4,7 +4,8 @@ const { floorMapValue, floorBandValue } = require('../webapp/floor.js');
 const { floorHull } = require('../webapp/interpolation.js');
 const read = path => JSON.parse(fs.readFileSync(path, 'utf8').replace(/^\uFEFF/, ''));
 const bands = read('webapp/floor-bands.json');
-assert.deepEqual(bands.bands.map(b => b.id), ['bass', 'mid', 'treble', 'full']);
+assert.deepEqual(bands.bands.map(b => b.id), ['bass', 'mid', 'treble', 'full', 'speech']);
+assert.deepEqual(bands.bands.find(b => b.id === 'speech').effective_hz, [250, 8000]);
 assert.ok(bands.bands[3].effective_hz[1] > 19000);
 assert.deepEqual(bands.bands[0].effective_hz, [150, 250]);
 assert.equal(bands.bands[3].effective_hz[0], 150);
@@ -70,6 +71,6 @@ plan.physical_mapping = { status: 'confirmed', evidence: 'Synthetic mapping',
 assert.equal(value('difference'), 3);
 assert.equal(floorMapValue(plan, {}, {}, 1, 'old', 'L', 'c50_db', 'mid', fixture), null);
 const html = fs.readFileSync('webapp/index.html', 'utf8');
-for (const id of ['bass', 'mid', 'treble', 'full']) assert.ok(html.includes('value="' + id + '"'));
+for (const id of ['bass', 'mid', 'treble', 'full', 'speech']) assert.ok(html.includes('value="' + id + '"'));
 assert.match(html, /Individual frequency/);
 console.log('Floor band map checks passed.');

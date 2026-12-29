@@ -8,11 +8,11 @@ using System.Text.RegularExpressions;
 public static class FloorBands
 {
     static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
-    static readonly string[] Names = { "bass", "mid", "treble", "full" };
+    static readonly string[] Names = { "bass", "mid", "treble", "full", "speech" };
     static readonly int[] SmoothCenters = { 500, 1000, 2000, 4000, 8000 };
     // Microphone channels use a 150 Hz high-pass filter.
     const double MicrophoneHighPassHz = 150;
-    static readonly double[,] Limits = { {MicrophoneHighPassHz,250}, {250,2000}, {2000,8000}, {MicrophoneHighPassHz,20000} };
+    static readonly double[,] Limits = { {MicrophoneHighPassHz,250}, {250,2000}, {2000,8000}, {MicrophoneHighPassHz,20000}, {250,8000} };
 
     // Keep samples below the high-pass cutoff out of coverage summaries.
     static double Boundary(double[] axis, int index, bool applyHighPass)
@@ -82,7 +82,7 @@ public static class FloorBands
         }
         var b = new StringBuilder();
         b.Append("{\"schema_version\":1,\"bands\":[");
-        for (int band=0; band<4; band++)
+        for (int band=0; band<Names.Length; band++)
         {
             if (band > 0) b.Append(',');
             double lo = Math.Max(axis[0],Limits[band,0]), hi = Math.Min(axis[axis.Length-1],Limits[band,1]);
@@ -118,7 +118,7 @@ public static class FloorBands
                     }
                 }
                 b.Append("{\"session\":\""+name+"\",\"speaker\":\""+speaker+"\",\"number\":"+number+",\"values\":{");
-                for (int band=0; band<4; band++)
+                for (int band=0; band<Names.Length; band++)
                 {
                     if (band > 0) b.Append(',');
                     double lo = Math.Max(axis[0],Limits[band,0]), hi = Math.Min(axis[axis.Length-1],Limits[band,1]);

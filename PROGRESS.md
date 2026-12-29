@@ -1,5 +1,23 @@
 # Project Progress
 
+## Speech frequency response preset
+
+Added Speech (250 Hz–8 kHz) to the response chart and floor-map range
+selectors. Full Spectrum remains the default. The chart selects existing
+display bins and the map uses the existing log-frequency power mean and
+L+R approval gate. This preset does not measure intelligibility or STI.
+
+Files changed: webapp/index.html, webapp/comparison.js, webapp/floor-bands.json,
+processing/FloorBands.cs, tests/Test-Comparison.js, tests/Test-FloorBands.js,
+tests/Test-FloorBands.ps1, docs/COMPARISON_WEBSITE.md, docs/EXPLORER_GUIDE.md
+and PROGRESS.md.
+
+Validation: all JavaScript checks, floor-band calculation and reproducibility
+checks, local-site checks, Pages build and link checks, and Git whitespace
+checks passed. Browser interaction was not verified.
+
+Next recommended task: review the Speech selection in the local preview.
+
 ## Median-relative heatmap legend labels
 
 Changed dB color legends to show offsets from the selected seating median.

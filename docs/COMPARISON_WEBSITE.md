@@ -73,8 +73,8 @@ do not affect the deviation.
 
 ## Optional frequency exploration
 
-The frequency-response chart can display the full range or one of three
-teaching ranges. Bass is below 250 Hz, midrange is 250 Hz to below 2,000 Hz,
+The frequency-response chart can display the full range, three teaching
+ranges, or the Speech preset (250–8,000 Hz). Bass is below 250 Hz, midrange is 250 Hz to below 2,000 Hz,
 and treble is 2,000 Hz and above. These are convenient listening categories,
 not standardized acoustic bands. The available measurement range limits the
 display. Selection uses the existing display-bin center frequencies, so no
@@ -84,7 +84,9 @@ stays fixed across range selections for a given view type.
 Bass can contribute warmth and weight, midrange the body of voices and
 instruments, and treble brightness and detail. Descriptions of excess and
 deficiency are qualitative and depend on the source, room and listener.
-Speech sounds span frequencies and change over time. Individual letters
+Speech is a practical response view above the microphone high-pass cutoff,
+and includes higher-frequency consonant detail. It is not an intelligibility
+or STI measurement. Speech sounds span frequencies and change over time. Individual letters
 cannot be assigned to one band. See the
 [ASHA review of high-frequency speech energy](https://pubs.asha.org/doi/10.1044/2020_PERSP-20-00075).
 The [REW SPL and phase guide](https://www.roomeqwizard.com/betahelp/help/html/graph_splphase.html)
@@ -213,7 +215,7 @@ checks. Synthetic fixtures exercise approved cases without altering evidence.
 ## Frequency range maps
 
 Choose Bass (150–250 Hz), Midrange (250–2,000 Hz), Treble (2,000–8,000 Hz),
-or Full range (150–20,000 Hz) under frequency or range. The effective upper
+Speech (250–8,000 Hz), or Full range (150–20,000 Hz) under frequency or range. The effective upper
 limit is approximately 19,999.88 Hz. Full includes frequencies above 8,000 Hz.
 
 The microphone channels have a 150 Hz high-pass filter. Coverage summaries
