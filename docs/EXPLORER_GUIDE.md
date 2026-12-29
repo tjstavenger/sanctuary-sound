@@ -14,6 +14,8 @@ Frequency response shows tonal balance. Each session uses a shared reference bas
 
 Bass contributes warmth and weight, midrange carries much of the body of voices and instruments, and treble adds brightness and detail. These broad listening categories depend on the source and room. Speech sounds span multiple frequencies and change over time. Individual letters do not map to single bands. See the [ASHA review of high-frequency speech energy](https://pubs.asha.org/doi/10.1044/2020_PERSP-20-00075).
 
+Speech (250 Hz–8 kHz) focuses on voice body and consonant detail above the microphone high-pass cutoff. It shows relative frequency response and cannot measure speech intelligibility.
+
 ## Clarity and decay
 
 C50 compares energy in the first 50 milliseconds with later energy. Early sound includes direct sound and early reflections. At 0 dB the two are equal. Speech understanding also depends on noise, hearing and the voice, so C50 alone cannot establish intelligibility.

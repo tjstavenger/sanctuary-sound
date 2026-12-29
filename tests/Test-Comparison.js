@@ -3,6 +3,11 @@ const assert = require('node:assert/strict');
 const data = require('../webapp/comparison-data.json');
 const { chartSeries, chartScale, frequencyRanges, restrictFrequencyRange, frequencyTicks, sweepSummaryRows } = require('../webapp/comparison.js');
 
+const boundaryFixture = { x: [249, 250, 1000, 8000, 8001], series: [{ values: [1, 2, 3, 4, 5] }] };
+assert.deepEqual(restrictFrequencyRange(boundaryFixture, 'speech'), {
+  x: [250, 1000, 8000], series: [{ values: [2, 3, 4] }]
+});
+
 for (const row of sweepSummaryRows(data)) {
   for (const stats of [row.old, row.fresh]) {
     assert.ok([stats.min_db, stats.mean_db, stats.max_db].every(Number.isFinite));

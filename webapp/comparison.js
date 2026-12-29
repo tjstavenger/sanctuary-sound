@@ -22,13 +22,14 @@ const frequencyRanges = {
   all: { min: 0, max: Infinity },
   bass: { min: 0, max: 250 },
   mid: { min: 250, max: 2000 },
-  treble: { min: 2000, max: Infinity }
+  treble: { min: 2000, max: Infinity },
+  speech: { min: 250, max: 8000, includeMax: true }
 };
 
 // Select existing display bins by their center frequency. No values are interpolated.
 function restrictFrequencyRange(result, range) {
   const bounds = frequencyRanges[range] || frequencyRanges.all;
-  const indices = result.x.map((hz, i) => hz >= bounds.min && hz < bounds.max ? i : -1).filter(i => i >= 0);
+  const indices = result.x.map((hz, i) => hz >= bounds.min && (hz < bounds.max || (bounds.includeMax && hz === bounds.max)) ? i : -1).filter(i => i >= 0);
   return {
     x: indices.map(i => result.x[i]),
     series: result.series.map(item => ({ ...item, values: indices.map(i => item.values[i]) }))
