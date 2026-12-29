@@ -1,5 +1,32 @@
 # Project Progress
 
+## Engineering and volunteer UX review (docs only)
+
+Completed an independent audio-engineering audit and volunteer sound-tech
+usability review of `main` (`ea71cf3`). Reported all findings as Markdown
+documents on `docs/engineering-and-ux-review` with no code or data changes.
+
+Files added: `docs/ENGINEER_ANALYSIS_REVIEW.md`, `docs/VOLUNTEER_UX_REVIEW.md`.
+Files updated: `PROGRESS.md`.
+
+Key findings: strong forensic evidence of `R`-channel electrical bleed
+(severe in `new`, weaker in `old`); 13 filter-ringing `new-R` `T20` artifacts
+(`0.002–0.018 s`) passing `|r| >= 0.95` and skewing `New R` T20 down by
+0.10–0.20 s; floor-plan `New − old` Difference maps centering yellow (`0.0 dB`)
+on the median instead of true zero; arithmetic dB vs. power-averaging bias
+between chart and floor map; `< 1 dB` rainbow exaggeration; Point 10 inclusion
+mismatch; HPF asymmetry below 150 Hz; and UI polish issues (wrapped `<select>`
+chevrons, missing `0` lines on non-C50 difference charts, missing Hz units,
+`ResizeObserver` console error).
+
+Validation: cross-checked raw REW SPL/RT60 exports against processed and
+webapp JSON via read-only PowerShell/C# checks, visually inspected the live
+local preview at desktop (`1280×900`) and mobile (`390×844`) viewports, and
+verified no source, processing, test, or webapp code files were modified.
+
+Next recommended task: review the PR findings and inspect the `new R` and
+`old R` impulse responses inside REW before deciding on implementation tasks.
+
 ## Speech frequency response preset
 
 Added Speech (250 Hz–8 kHz) to the response chart and floor-map range
