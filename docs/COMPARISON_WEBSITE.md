@@ -256,6 +256,10 @@ confirmed physical matches. Point labels and the table show the selected
 metric's values without subtracting the color-scale median. Relative response
 still uses the session reference described above.
 
+For dB maps, legend labels show offsets from the seating median. Yellow is
+0.0 dB, with blue and red showing the minimum and maximum offsets. The point
+readouts retain the selected metric's values. Decay legends remain in seconds.
+
 The underlying band values are relative levels, not calibrated playback SPL.
 These summaries describe coverage across a frequency range. Predicting speech
 or music levels requires a source spectrum and calibrated playback levels.

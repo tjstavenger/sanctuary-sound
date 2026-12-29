@@ -89,6 +89,16 @@ function floorMedianScale(values) {
   return { median, low: sorted[0], high: sorted[sorted.length - 1] };
 }
 
+function floorScaleLabels({ low, median, high }, unit) {
+  const format = value => value.toFixed(1) + ' ' + unit;
+  const offset = value => {
+    const rounded = Number((value - median).toFixed(1));
+    return (rounded > 0 ? '+' : '') + format(rounded === 0 ? 0 : rounded);
+  };
+  if (unit === 'dB') return { low: high === low ? '' : offset(low), mid: '0.0 dB', high: high === low ? '' : offset(high) };
+  return { low: high === low ? '' : format(low), mid: format(median), high: high === low ? '' : format(high) };
+}
+
 // Mirror the opposite speaker's values across the assumed plan centerline.
 // Actual samples at the same position always take precedence.
 function floorSamples(plan, speaker, valueAt, useSymmetry = false) {
@@ -214,13 +224,14 @@ function renderFloor(plan, data, combined, bands) {
     const color = value => floorColor(value, low, high, median);
     get('floor-color-key').hidden = !hasScale;
     if (hasScale) {
-      const label = value => value.toFixed(1) + ' ' + unit;
-      get('floor-key-low').textContent = label(low);
-      get('floor-key-mid').textContent = high === low ? '' : label(median);
-      get('floor-key-high').textContent = high === low ? '' : label(high);
+      const labels = floorScaleLabels(scale, unit);
+      get('floor-key-low').textContent = labels.low;
+      get('floor-key-mid').textContent = labels.mid;
+      get('floor-key-high').textContent = labels.high;
     }
     get('floor-scale').textContent = hasScale
-      ? 'Selected seating scale: ' + low.toFixed(1) + ' to ' + high.toFixed(1) + ' ' + unit + ' (blue to red).'
+      ? unit === 'dB' ? 'Seating color scale: dB relative to the yellow median.'
+        : 'Selected seating scale: ' + low.toFixed(1) + ' to ' + high.toFixed(1) + ' ' + unit + ' (blue to red).'
       : speaker === 'LR' ? 'No approved L+R predictions are available for this selection.' : 'No values available.';
     if (scale) get('floor-guide-text').textContent += ' Yellow marks the median for this selection. Colors show variation within the selection.';
     if (metric === 'spl' && !band) get('floor-guide-text').textContent += ' Individual frequencies use 1/6-octave power averaging.';
@@ -332,5 +343,5 @@ if (typeof document !== 'undefined') {
 }
 
 if (typeof module !== 'undefined' && module.exports) module.exports = {
-  floorValue, floorColor, floorGuide, floorMappingConfirmed, floorLocation, floorPrediction, floorMapValue, floorBounds, floorMedianScale, floorBandValue, floorSamples, floorSeatingSamples
+  floorValue, floorColor, floorGuide, floorMappingConfirmed, floorLocation, floorPrediction, floorMapValue, floorBounds, floorMedianScale, floorScaleLabels, floorBandValue, floorSamples, floorSeatingSamples
 };
