@@ -35,11 +35,16 @@ try {
     $data = Get-Content -Raw $temp | ConvertFrom-Json
     $approved = $data.records | Where-Object { $_.session -eq 'old' -and $_.number -eq 1 -and $_.speaker -eq 'LR' }
     if ($null -eq $approved.values.full -or $null -eq $approved.values.bass) { throw 'Approved band missing.' }
+    if ($null -eq $approved.smoothed.'1000') { throw 'Approved smoothed value missing.' }
     $other = $data.records | Where-Object { $_.session -eq 'new' -and $_.number -eq 1 -and $_.speaker -eq 'LR' }
     if ($null -ne $other.values.full) { throw 'Unapproved prediction exposed.' }
     [FloorBands]::Build((Join-Path $root 'data/processed/measurements.json'),$temp,[string[]]@('old-1:250:2000'))
     $data = Get-Content -Raw $temp | ConvertFrom-Json
     $approved = $data.records | Where-Object { $_.session -eq 'old' -and $_.number -eq 1 -and $_.speaker -eq 'LR' }
     if ($null -eq $approved.values.mid -or $null -ne $approved.values.full -or $null -ne $approved.values.bass) { throw 'Range gate failed.' }
+    [FloorBands]::Build((Join-Path $root 'data/processed/measurements.json'),$temp,[string[]]@('old-1:1000:1060'))
+    $data = Get-Content -Raw $temp | ConvertFrom-Json
+    $approved = $data.records | Where-Object { $_.session -eq 'old' -and $_.number -eq 1 -and $_.speaker -eq 'LR' }
+    if ($null -ne $approved.smoothed.'1000') { throw 'Partial smoothing band approval accepted.' }
 } finally { if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp } }
 Write-Output 'Floor band calculation checks passed.'

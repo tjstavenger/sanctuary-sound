@@ -125,8 +125,8 @@ the arrow keys to move between bins, or Home and End to reach the endpoints.
 The floor plan shows the value at a numbered marker first. Over the seating
 areas, estimated mode reports the inverse-distance estimate at the pointer
 position. Outside the sample hull it is labeled extrapolated. Mirrored markers
-and L+R predictions retain their distinct labels. On centered response maps,
-readouts are in dB from the shared median, matching the map scale. The rendered
+and L+R predictions retain their distinct labels. Readouts show the selected
+metric's value. Each selection has its own color scale. The rendered
 surface uses 10-pixel cells, so the continuous pointer estimate may differ
 slightly from the cell color. In measured-points mode only markers have readouts.
 
@@ -165,17 +165,18 @@ outside the four sections.
 
 Rebuild with `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\processing\Build-FloorData.ps1`.
 Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\Test-FloorData.ps1`.
-Relative response uses the nearest exported sample to each selected frequency
-and subtracts the shared session reference. C50 and T20 use the selected
-REW band. T20 requires a positive value and absolute fit correlation of at
-least 0.95. Colors share a scale across sessions and speakers for the selected
-metric and frequency. Gray indicates unavailable data. The estimated heatmap is
-the default display. Circles show measured values. L+R squares show calculated
-predictions using the nearest log-frequency display bin from the approved
-projection, including its range and cancellation mask. These bins average
-relative dB samples and can differ from a single-frequency sample. Missing
-or unapproved predictions are gray. C50 and T20 are unavailable for L+R
-until a combined impulse-response workflow is separately validated.
+Relative response at an individual frequency uses a centered 1/6-octave
+power average of the unsmoothed export and subtracts the session reference.
+The band edges are center / 2^(1/12) and center * 2^(1/12). Sample intervals
+are weighted by log frequency as in the range summaries below. This is a
+power-averaged approximation to REW smoothing. Agreement with REW's own
+1/6-octave display has not been independently validated.
+C50 and T20 use the selected REW band. T20 requires a positive value and
+absolute fit correlation of at least 0.95. Gray indicates unavailable data.
+Circles show measured-data summaries. L+R squares show calculated predictions
+from complex sums on the original grid, requiring approval over the entire
+smoothing band. C50 and T20 are unavailable for L+R until a combined
+impulse-response workflow is separately validated.
 
 ## Optional spatial estimates
 
@@ -192,8 +193,8 @@ points to cover the sections. Values outside that hull are extrapolated and
 are especially uncertain. A surface is unavailable when fewer than three
 non-collinear points have values. Missing points are excluded from the
 calculation and remain gray markers. The same blue–cyan–yellow–orange–red color
-scale is used in both display modes and across sessions and speakers for the
-selected metric and frequency. Markers remain visible above the surface.
+scale is used in both display modes for the current selection. Markers remain
+visible above the surface.
 
 The surface is a visual estimate, especially uncertain in gaps and beyond
 the outermost measurements. It cannot capture local reflections or rapid frequency-dependent
@@ -239,20 +240,21 @@ coverage of those samples.
 L+R sums complex pressures on the original grid first and requires approval
 over the entire effective band. The same modeled-pair approval applies.
 
-For SPL maps (individual frequencies and bands), the color scale is centered
-on the median of the available Old and New seating-area location values for the selected
-speaker and frequency selection. Each location in each session has equal
-weight. Yellow is 0 dB from this shared median. The endpoints are symmetric
-and extend to the most distant seating-area location value. Switching speaker or frequency
-recalculates the center and bounds. Interpolated and mirrored values do not
+Each map uses its own color scale for the selected session, speaker, metric
+and frequency or range. The lowest and highest available seating-area values
+define the endpoints. Yellow marks the median of those values. The scale
+is linear on each side of the median, so the endpoints can be asymmetric.
+Colors show variation within a selection. The same color can represent
+different numeric values in another selection. Interpolated and mirrored values do not
 contribute to the median or bounds. L+R uses only available approved predictions.
 Locations outside the four outlined seating areas remain available as markers
 and in the values table. They do not contribute to scale calculations or
 interpolation. Mirrored estimates must originate from a seating-area point and
 land within a seating area. The outlines are approximate plan annotations.
-Difference maps retain New minus Old in dB, centered at zero change. Other
-metrics retain their existing scales. Point labels and the table show values
-relative to the shared median on centered SPL maps.
+Difference maps retain New minus Old in the metric's units and require
+confirmed physical matches. Point labels and the table show the selected
+metric's values without subtracting the color-scale median. Relative response
+still uses the session reference described above.
 
 The underlying band values are relative levels, not calibrated playback SPL.
 These summaries describe coverage across a frequency range. Predicting speech

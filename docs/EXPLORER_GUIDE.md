@@ -24,7 +24,7 @@ See the REW [SPL and phase guide](https://www.roomeqwizard.com/betahelp/help/htm
 
 ## Floor plan
 
-The front is at the top. Numbered markers identify measurement locations; select one to see its value. The plan is simplified. Circles show measured values and squares show calculated values or differences. Blue is lower and red is higher on the selected scale. For relative response, yellow is the median of available Old and New locations for the selection.
+The front is at the top. Numbered markers identify measurement locations; select one to see its value. The plan is simplified. Circles show measured values and squares show calculated values or differences. Blue is lower and red is higher on the selected scale. Yellow is the median of the available seating locations for the selected session, speaker, measurement and frequency. Each selection has its own scale, so compare patterns of variation and read the legend for numeric values. Individual relative-response frequencies use 1/6-octave power averaging.
 
 The estimated heatmap uses nearby points to estimate values across the marked seating sections. Estimates beyond the outermost points are especially uncertain. L+R interference can change rapidly between seats, making its heatmap particularly uncertain.
 
