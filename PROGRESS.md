@@ -1,5 +1,20 @@
 # Project Progress
 
+## Median-relative heatmap legend labels
+
+Changed dB color legends to show offsets from the selected seating median.
+Yellow reads 0.0 dB and the endpoints show signed offsets. Point readouts,
+color calculations and seconds-based decay legends remain unchanged.
+
+Files changed: webapp/floor.js, tests/Test-MedianScale.js,
+docs/COMPARISON_WEBSITE.md, docs/EXPLORER_GUIDE.md and PROGRESS.md.
+
+Validation: median scale, seating scale, floor band and combined floor
+JavaScript checks passed in the available Node runtime. Git whitespace checks
+passed. Browser layout has not been visually verified.
+
+Next recommended task: review the updated legend in the local preview.
+
 ## Selection-relative heatmap and 1/6-octave averages
 
 Individual-frequency relative-response maps now use log-frequency-weighted
