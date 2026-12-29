@@ -27,6 +27,7 @@ assert.ok(samples.some(p => p.number === 3 && p.value === -25));
 assert.ok(!samples.some(p => p.number === 10));
 const scale = floorMedianScale(samples.map(p => p.value));
 assert.equal(scale.low, -25);
+assert.equal(scale.high, 0);
 const mirrored = floorSeatingSamples(plan, 'L', values, true, isSeating);
 assert.ok(mirrored.every(p => p.number !== 10 && isSeating(p.x, p.y)));
 assert.equal(floorSeatingSamples(plan, 'L', values, false, () => false).length, 0);

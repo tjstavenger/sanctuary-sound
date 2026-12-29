@@ -1,5 +1,27 @@
 # Project Progress
 
+## Selection-relative heatmap and 1/6-octave averages
+
+Individual-frequency relative-response maps now use log-frequency-weighted
+1/6-octave power averages. L+R uses complex sums before averaging and requires
+approval across the whole band. Each selection uses its own seating minimum,
+median and maximum for blue, yellow and red. Values retain session normalization
+and are no longer offset by a shared seating median.
+
+Files changed: processing/FloorBands.cs, webapp/floor-bands.json, webapp/floor.js,
+tests/Test-FloorBands.js, tests/Test-FloorBands.ps1, tests/Test-MedianScale.js,
+tests/Test-SeatingScale.js, docs/COMPARISON_WEBSITE.md,
+docs/EXPLORER_GUIDE.md and PROGRESS.md.
+
+Validation: all 10 JavaScript checks, floor-band reproducibility and approval
+checks, local site checks, Pages build and links, and Git whitespace checks
+passed. The location 5 average was independently checked against its REW export.
+
+Limitations: power averaging approximates REW smoothing and has not been
+compared with a REW 1/6-octave export. Colors cannot establish absolute level
+differences between selections. Next recommended task is to compare one
+smoothed REW export with the map values.
+
 ## Heatmap microphone high-pass limit
 
 Excluded samples below 150 Hz from Bass and Full range map summaries to account

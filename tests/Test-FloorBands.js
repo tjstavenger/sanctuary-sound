@@ -10,6 +10,31 @@ assert.deepEqual(bands.bands[0].effective_hz, [150, 250]);
 assert.equal(bands.bands[3].effective_hz[0], 150);
 assert.ok(Math.abs(bands.bands[3].effective_hz[1] - 19999.87793) < 0.00001);
 assert.equal(bands.records.length, 60);
+assert.equal(bands.smoothing.octave_fraction, 6);
+assert.deepEqual(bands.smoothing.centers_hz, [500, 1000, 2000, 4000, 8000]);
+for (const r of bands.records) for (const hz of bands.smoothing.centers_hz) {
+  assert.ok(Number.isFinite(r.smoothed[String(hz)]), `Missing smoothed ${r.session} ${r.speaker} ${r.number} ${hz}`);
+}
+// Independently integrate the location 5 REW export over the 1 kHz band.
+const source = readSource('source-data/rew/exports/spl/new-speakers-2026-12-26/L 5 Dec 26.txt');
+function readSource(path) {
+  return fs.readFileSync(path, 'utf8').split(/\r?\n/).filter(line => /^\d/.test(line))
+    .map(line => line.trim().split(/\s+/).slice(0, 2).map(Number));
+}
+const lo = 1000 / 2 ** (1 / 12), hi = 1000 * 2 ** (1 / 12);
+let power = 0, weight = 0;
+for (let i = 1; i < source.length - 1; i++) {
+  const left = Math.max(lo, Math.sqrt(source[i-1][0] * source[i][0]));
+  const right = Math.min(hi, Math.sqrt(source[i][0] * source[i+1][0]));
+  if (right <= left) continue;
+  const w = Math.log(right / left);
+  power += w * 10 ** (source[i][1] / 10);
+  weight += w;
+}
+const expected = 10 * Math.log10(power / weight) - 67.21884714355471;
+const location5 = bands.records.find(r => r.session === 'new' && r.speaker === 'L' && r.number === 5);
+assert.ok(Math.abs(location5.smoothed['1000'] - expected) < 1e-8);
+assert.equal(floorMapValue({}, {}, {}, 5, 'new', 'L', 'spl', 1000, bands), location5.smoothed['1000']);
 for (const r of bands.records) {
   for (const b of bands.bands) {
     assert.ok(Number.isFinite(r.values[b.id]), `${r.session} ${r.speaker} ${r.number} ${b.id} missing`);

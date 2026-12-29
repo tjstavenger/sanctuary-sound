@@ -9,6 +9,7 @@ public static class FloorBands
 {
     static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
     static readonly string[] Names = { "bass", "mid", "treble", "full" };
+    static readonly int[] SmoothCenters = { 500, 1000, 2000, 4000, 8000 };
     // Microphone channels use a 150 Hz high-pass filter.
     const double MicrophoneHighPassHz = 150;
     static readonly double[,] Limits = { {MicrophoneHighPassHz,250}, {250,2000}, {2000,8000}, {MicrophoneHighPassHz,20000} };
@@ -94,7 +95,7 @@ public static class FloorBands
             }
             b.Append("{\"id\":\""+Names[band]+"\",\"effective_hz\":["+N(lo)+","+N(hi)+"],\"sample_count\":"+samples+"}");
         }
-        b.Append("],\"records\":[");
+        b.Append("],\"smoothing\":{\"method\":\"log-frequency weighted power mean\",\"octave_fraction\":6,\"centers_hz\":[500,1000,2000,4000,8000]},\"records\":[");
         int count=0;
         for (int session=0; session<2; session++) for (int number=1; number<=10; number++)
         {
@@ -124,6 +125,15 @@ public static class FloorBands
                     double? value = speaker == "LR" && (range == null || range[0] > lo || range[1] < hi)
                         ? null : Mean(axis,db,lo,hi,reference[session]);
                     b.Append("\""+Names[band]+"\":"+(value.HasValue ? N(value.Value) : "null"));
+                }
+                b.Append("},\"smoothed\":{");
+                for (int center=0; center<SmoothCenters.Length; center++)
+                {
+                    if (center > 0) b.Append(',');
+                    double lo = SmoothCenters[center] / Math.Pow(2, 1.0/12), hi = SmoothCenters[center] * Math.Pow(2, 1.0/12);
+                    double? value = speaker == "LR" && (range == null || range[0] > lo || range[1] < hi)
+                        ? null : Mean(axis,db,lo,hi,reference[session]);
+                    b.Append("\""+SmoothCenters[center]+"\":"+(value.HasValue ? N(value.Value) : "null"));
                 }
                 b.Append("}}");
             }
