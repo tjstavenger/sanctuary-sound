@@ -1,12 +1,36 @@
 // Run with Node.js: node tests/Test-Comparison.js
 const assert = require('node:assert/strict');
 const data = require('../webapp/comparison-data.json');
-const { chartSeries, chartScale, frequencyRanges, restrictFrequencyRange, frequencyTicks, sweepSummaryRows, chartGuide } = require('../webapp/comparison.js');
+const {
+  chartSeries, chartScale, frequencyRanges, restrictFrequencyRange, frequencyTicks,
+  sweepSummaryRows, chartGuide, differenceGuide, gapGuide, metricAvailabilityGuide,
+  combinedMetricGuide, formatFrequency,
+  frequencyRangeDescription, zeroReferenceLabel
+} = require('../webapp/comparison.js');
 
 const boundaryFixture = { x: [249, 250, 1000, 8000, 8001], series: [{ values: [1, 2, 3, 4, 5] }] };
 assert.deepEqual(restrictFrequencyRange(boundaryFixture, 'speech'), {
   x: [250, 1000, 8000], series: [{ values: [2, 3, 4] }]
 });
+assert.equal(frequencyRangeDescription([254.8547, 7829.7506], 'speech'),
+  'Displayed frequency-bin centers: 255 Hz to 7.83 kHz (Speech preset: 250 Hz to 8 kHz).');
+assert.equal(formatFrequency(12500), '12.5 kHz');
+assert.equal(zeroReferenceLabel('spl', 'difference'), '0 dB: no change in relative frequency response');
+assert.equal(zeroReferenceLabel('t20_s', 'difference'), '0 s: no change in T20');
+assert.equal(zeroReferenceLabel('c50_db', 'difference'), '0 dB: no change in C50');
+assert.equal(zeroReferenceLabel('c50_db', 'old'), '0 dB: equal early and later sound energy');
+assert.equal(zeroReferenceLabel('t20_s', 'new'), null);
+assert.deepEqual(chartScale([{ values: [null, null] }], 't20_s', 'difference'), {
+  low: -1, high: 1, ticks: [-1, -0.5, 0, 0.5, 1]
+});
+assert.match(gapGuide('t20_s'), /T20 fits that did not pass screening; they are not zero/);
+assert.match(gapGuide('c50_db'), /missing values, not zero/);
+assert.match(metricAvailabilityGuide('t20_s'), /Old L\+R C50\/T20 cannot be predicted from the SPL pressure sum/);
+assert.match(combinedMetricGuide('t20_s', 'difference'), /Old L\+R values are unavailable/);
+assert.match(combinedMetricGuide('t20_s', 'difference'), /Difference is New minus Old T20/);
+for (const metric of ['spl', 'c50_db', 't20_s']) {
+  assert.match(differenceGuide(metric), /Difference is New minus Old/);
+}
 
 for (const row of sweepSummaryRows(data)) {
   for (const stats of [row.old, row.fresh]) {
@@ -75,4 +99,6 @@ for (const speaker of ['L', 'R']) {
 assert.match(chartGuide('spl', 'compare', 'R'), /historical.*cannot be remeasured or corrected/);
 assert.match(chartGuide('c50_db', 'old', 'R'), /C50 alone does not establish speech intelligibility/);
 assert.match(chartGuide('c50_db', 'old', 'R'), /Old Right is from that historical session/);
+assert.match(chartGuide('t20_s', 'difference'), /Above zero means New has a longer T20 estimate/);
+assert.match(chartGuide('t20_s', 'difference'), /T20 fits that did not pass screening; they are not zero/);
 console.log('Comparison calculations and missing-value checks passed.');

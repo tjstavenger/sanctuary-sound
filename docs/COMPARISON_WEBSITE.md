@@ -95,7 +95,7 @@ do not affect the deviation.
 ## Optional frequency exploration
 
 The frequency-response chart can display the full range, three teaching
-ranges, or the Speech preset (250–8,000 Hz). Bass is below 250 Hz, midrange is 250 Hz to below 2,000 Hz,
+ranges, or the Speech preset (250 Hz–8 kHz). Bass is below 250 Hz, midrange is 250 Hz to below 2,000 Hz,
 and treble is 2,000 Hz and above. These are convenient listening categories,
 not standardized acoustic bands. The available measurement range limits the
 display. Selection uses the existing display-bin center frequencies, so no
@@ -126,17 +126,29 @@ and is not displayed.
 
 ## Differences and limitations
 
-Difference is the new session mean minus the old session mean at the same
-frequency or band. A difference is unavailable if either summary is missing.
-The chart fits its vertical bounds to the displayed series, with rounded ticks
-and padding. C50 and difference views include zero. C50 has a dashed zero line
-for equal early and late energy, or no change in the Difference view. Measurements are summarized
-independently, without pairing numbered positions. Left and right are never
-combined. Averages can conceal variation between locations.
+Difference is the New session mean minus the Old session mean at the same
+frequency or band. Above zero means the New value is higher; below zero means
+it is lower. A difference is unavailable if either summary is missing. SPL,
+C50, and T20 Difference charts have a visually distinct zero line for no
+change. The C50 session views also show zero, where early and later sound
+energy are equal. The chart fits its vertical bounds to the displayed series,
+with rounded ticks and padding. Frequency tick labels include Hz or kHz.
+The displayed frequency limits are rounded frequency-bin centers; the Speech
+preset selects centers from 250 Hz through 8 kHz, so its actual displayed
+endpoints can fall inside those limits. C50 and T20 use their recorded REW
+bands and do not support the frequency-response presets. Old L+R C50 and T20
+are unavailable because the SPL pressure-sum prediction does not calculate
+combined clarity or decay; New L+R metrics are direct measurements.
+Gaps mark missing values or unreliable T20 fits, not zero. Measurements are
+summarized independently, without pairing numbered positions. Left and right
+are never combined. Averages can conceal variation between locations.
 
 C50 describes early versus late energy and cannot establish speech
-intelligibility. T20 extrapolates a portion of the decay and fit quality
-varies. The floor plan defaults to an estimated heatmap and also offers measured points.
+intelligibility or overall sound quality. Higher T20 means a longer decay
+estimate, not necessarily better or worse sound; T20 alone does not establish
+speech intelligibility or overall sound quality. T20 extrapolates a portion
+of the decay and fit quality varies. The floor plan defaults to an estimated
+heatmap and also offers measured points.
 
 ## Value readouts
 

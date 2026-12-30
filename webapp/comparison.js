@@ -7,22 +7,45 @@ const metrics = {
 const colors = { old: '#a45b25', new: '#176e65', difference: '#4659a0' };
 const chartGuides = {
   spl: 'The lines show relative tonal balance across frequencies. Playback levels may differ between sessions.',
-  c50_db: 'C50 compares sound in the first 50 milliseconds with later sound. At 0 dB their energy is equal. C50 alone does not establish speech intelligibility.',
-  t20_s: 'T20 estimates how long sound takes to fade. Higher values indicate a longer fade.'
+  c50_db: 'C50 compares sound in the first 50 milliseconds with later sound. At 0 dB their energy is equal. C50 alone does not establish speech intelligibility or overall sound quality.',
+  t20_s: 'T20 estimates how long sound takes to fade. A higher value means a longer decay estimate, not necessarily better or worse sound. T20 alone does not establish speech intelligibility or overall sound quality.'
 };
 
+function differenceGuide(metric) {
+  const guides = {
+    spl: 'Difference is New minus Old relative response. Above zero means the relative response is higher in New; below zero means it is lower in New. This does not compare absolute playback loudness.',
+    c50_db: 'Difference is New minus Old C50. Above zero means New C50 is higher; below zero means it is lower. C50 compares early with later energy; C50 alone does not establish speech intelligibility or overall sound quality.',
+    t20_s: 'Difference is New minus Old T20. Above zero means New has a longer T20 estimate; below zero means it is shorter. A longer decay is not automatically better or worse, and T20 alone does not establish speech intelligibility or overall sound quality.'
+  };
+  return guides[metric];
+}
+
+function gapGuide(metric) {
+  return metric === 't20_s'
+    ? 'Gaps indicate missing values or T20 fits that did not pass screening; they are not zero.'
+    : 'Gaps indicate missing values, not zero.';
+}
+
+function metricAvailabilityGuide(metric) {
+  return 'C50 and T20 use recorded REW one-third-octave bands, not frequency-response range presets. Old L+R C50/T20 cannot be predicted from the SPL pressure sum; New L+R values are direct measurements. ' +
+    gapGuide(metric);
+}
+
+function combinedMetricGuide(metric, view) {
+  const source = 'New L+R C50/T20 are direct December 29 measurements; Old L+R values are unavailable because the SPL pressure-sum prediction does not calculate combined metrics.';
+  const metricGuide = view === 'difference' ? differenceGuide(metric) : chartGuides[metric];
+  return `${source} ${metricGuide} ${gapGuide(metric)}`;
+}
+
 function chartGuide(metric, view, speaker = 'L') {
-  if (metric === 'c50_db' && view === 'difference') {
-    return 'Above zero means the new C50 is higher; below zero means it is lower. Zero means no change in C50. C50 alone does not establish speech intelligibility. The Old session is historical (Jan 3, 2026) and cannot be remeasured or corrected; playback/calibration may have differed, so cross-session results do not establish absolute loudness.' +
-      (speaker === 'R' ? ' This includes Old Right.' : '');
-  }
   const historicalNote = view === 'new' && metric !== 'c50_db' ? '' :
     ' The Old session is historical (Jan 3, 2026) and cannot be remeasured or corrected; playback/calibration may have differed, so cross-session results do not establish absolute loudness.';
-  const comparisonNote = view === 'difference'
-    ? ' Above zero means the new value is higher; below zero means it is lower.' : '';
+  const comparisonNote = view === 'difference' ? differenceGuide(metric) + ' ' : '';
   const rightNote = speaker === 'R' && view !== 'new'
     ? ' Old Right is from that historical session.' : '';
-  return chartGuides[metric] + comparisonNote + historicalNote + rightNote;
+  return (view === 'difference' ? comparisonNote : chartGuides[metric] + ' ') +
+    gapGuide(metric) +
+    historicalNote + rightNote;
 }
 const frequencyRanges = {
   all: { min: 0, max: Infinity },
@@ -51,6 +74,30 @@ function frequencyTicks(min, max, availableWidth) {
     if (position - lastPosition >= 48) { ticks.push(hz); lastPosition = position; }
   });
   return ticks;
+}
+
+function formatFrequency(hz) {
+  if (hz >= 1000) {
+    return `${Number((hz / 1000).toPrecision(3)).toLocaleString('en-US')} kHz`;
+  }
+  return `${Math.round(hz).toLocaleString('en-US')} Hz`;
+}
+
+function frequencyRangeDescription(x, range) {
+  if (!x.length) return 'No measured frequencies are available for this selection.';
+  const speechPreset = range === 'speech' ? ' (Speech preset: 250 Hz to 8 kHz).' : '.';
+  return `Displayed frequency-bin centers: ${formatFrequency(x[0])} to ${formatFrequency(x.at(-1))}${speechPreset}`;
+}
+
+function zeroReferenceLabel(metric, view) {
+  if (view === 'difference') {
+    return {
+      spl: '0 dB: no change in relative frequency response',
+      c50_db: '0 dB: no change in C50',
+      t20_s: '0 s: no change in T20'
+    }[metric];
+  }
+  return metric === 'c50_db' ? '0 dB: equal early and later sound energy' : null;
 }
 
 // Select the nearest displayed bin on the logarithmic frequency axis.
@@ -92,7 +139,9 @@ function chartSeries(data, speaker, view, metric) {
 // Fit the displayed series with rounded ticks and a little breathing room.
 function chartScale(series, metric, view, height = 300) {
   const values = series.flatMap(item => item.values.filter(Number.isFinite));
-  if (!values.length) return { low: 0, high: 1, ticks: [0, 0.25, 0.5, 0.75, 1] };
+  if (!values.length) return view === 'difference'
+    ? { low: -1, high: 1, ticks: [-1, -0.5, 0, 0.5, 1] }
+    : { low: 0, high: 1, ticks: [0, 0.25, 0.5, 0.75, 1] };
   const includeZero = metric === 'c50_db' || view === 'difference';
   let min = Math.min(...values), max = Math.max(...values);
   if (includeZero) { min = Math.min(min, 0); max = Math.max(max, 0); }
@@ -152,6 +201,8 @@ function renderComparison(data, combined) {
     const metric = metricControl.value;
     const range = metric === 'spl' ? rangeControl.value : 'all';
     document.querySelector('#range-control').hidden = metric !== 'spl';
+    const rangeSummary = document.querySelector('#range-summary');
+    rangeSummary.hidden = metric !== 'spl';
     const predicted = speaker === 'LR';
     const individual = predicted && metric === 'spl' && (view === 'old' || view === 'new');
     document.querySelector('#location-control').hidden = !individual;
@@ -163,6 +214,10 @@ function renderComparison(data, combined) {
     if (individual && locationControl.selectedOptions[0]?.disabled) locationControl.value = 'all';
     const result = predicted && metric === 'spl' ? combinedSeries(combined, view, locationControl.value) : chartSeries(data, speaker, view, metric);
     const { x, series } = restrictFrequencyRange(result, range);
+    rangeSummary.textContent = frequencyRangeDescription(x, range);
+    const metricAvailability = document.querySelector('#metric-availability');
+    metricAvailability.hidden = metric === 'spl';
+    metricAvailability.textContent = metricAvailabilityGuide(metric);
     const width = Math.max(260, Math.round(chart.clientWidth));
     const height = width < 520 ? 310 : 370;
     const left = 52, right = width - 15, top = 18, bottom = height - 52;
@@ -172,7 +227,7 @@ function renderComparison(data, combined) {
     const sy = value => bottom - (value - low) / (high - low) * (bottom - top);
     const svg = element('svg', { viewBox: `0 0 ${width} ${height}`, role: 'group', 'aria-labelledby': 'svg-title svg-desc' });
     svg.append(element('title', { id: 'svg-title' }, `${metrics[metric].label}, ${predicted ? 'L+R' : speaker === 'L' ? 'left speaker' : 'right speaker'}`));
-    svg.append(element('desc', { id: 'svg-desc' }, 'Session summaries by frequency. Values are also available in the table below. Gaps indicate unavailable values.'));
+    svg.append(element('desc', { id: 'svg-desc' }, `Session summaries by frequency. Values are also available in the table below. ${gapGuide(metric)}`));
     yTicks.forEach(value => {
       const y = sy(value);
       svg.append(element('line', { x1: left, x2: right, y1: y, y2: y, class: 'grid' }));
@@ -182,13 +237,14 @@ function renderComparison(data, combined) {
     ticks.forEach(value => {
       const px = sx(value);
       svg.append(element('line', { x1: px, x2: px, y1: top, y2: bottom, class: 'grid' }));
-      svg.append(element('text', { x: px, y: bottom + 18, 'text-anchor': 'middle', class: 'axis-label' }, value >= 1000 ? `${value / 1000}k` : value));
+      svg.append(element('text', { x: px, y: bottom + 18, 'text-anchor': 'middle', class: 'axis-label' }, formatFrequency(value)));
     });
-    svg.append(element('text', { x: (left + right) / 2, y: height - 5, 'text-anchor': 'middle', class: 'axis-label' }, 'Frequency (Hz, log scale)'));
+    svg.append(element('text', { x: (left + right) / 2, y: height - 5, 'text-anchor': 'middle', class: 'axis-label' }, 'Frequency (log scale)'));
     svg.append(element('text', { x: left, y: 12, class: 'axis-label' }, metrics[metric].unit));
-    if (metric === 'c50_db' && low <= 0 && high >= 0) {
+    const zeroLabel = zeroReferenceLabel(metric, view);
+    if (zeroLabel && low <= 0 && high >= 0) {
       const line = element('line', { x1: left, x2: right, y1: sy(0), y2: sy(0), class: 'zero-line' });
-      line.append(element('title', {}, view === 'difference' ? '0 dB: no change in C50' : '0 dB: equal early and late sound energy'));
+      line.append(element('title', {}, zeroLabel));
       svg.append(line);
     }
     series.forEach(item => {
@@ -245,9 +301,9 @@ function renderComparison(data, combined) {
     }
     chart.replaceChildren(svg);
     document.querySelector('#chart-guide-text').textContent = predicted ? (metric === 'spl'
-      ? 'New L+R was measured directly on Dec 29, 2026. Old L+R is predicted from Jan 3, 2026 Left and Right measurements for identical mono input. The historical Old session cannot be remeasured or corrected; playback/calibration may have differed, so cross-session results do not establish absolute loudness.'
-      : 'New L+R clarity and decay come from Dec 29, 2026 REW measurements. Old L+R metrics are unavailable. C50 alone does not establish speech intelligibility.') +
-      (view === 'difference' ? ' Difference is New minus Old where both values are available.' : '')
+      ? 'New L+R was measured directly on Dec 29, 2026. Old L+R is predicted from Jan 3, 2026 Left and Right measurements for identical mono input. The historical Old session cannot be remeasured or corrected; playback/calibration may have differed, so cross-session results do not establish absolute loudness.' +
+        (view === 'difference' ? ` ${differenceGuide(metric)} ` : ' ') + gapGuide(metric)
+      : combinedMetricGuide(metric, view))
       : chartGuide(metric, view, speaker);
     const legend = document.querySelector('#legend');
     legend.replaceChildren(...series.map(item => {
@@ -297,5 +353,5 @@ if (typeof document !== 'undefined') {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { chartSeries, chartScale, frequencyRanges, restrictFrequencyRange, frequencyTicks, sweepSummaryRows, chartGuide, nearestChartBin, chartHoverLines };
+    module.exports = { chartSeries, chartScale, frequencyRanges, restrictFrequencyRange, frequencyTicks, sweepSummaryRows, chartGuide, differenceGuide, gapGuide, metricAvailabilityGuide, combinedMetricGuide, formatFrequency, frequencyRangeDescription, zeroReferenceLabel, nearestChartBin, chartHoverLines };
 }
