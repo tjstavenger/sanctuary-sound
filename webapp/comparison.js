@@ -48,11 +48,17 @@ function chartGuide(metric, view, speaker = 'L') {
     historicalNote + rightNote;
 }
 const frequencyRanges = {
-  all: { min: 0, max: Infinity },
-  bass: { min: 0, max: 250 },
+  all: { min: 150, max: 20000 },
+  full: { min: 150, max: 20000 },
+  bass: { min: 150, max: 250 },
   mid: { min: 250, max: 2000 },
   treble: { min: 2000, max: Infinity },
-  speech: { min: 250, max: 8000, includeMax: true }
+  speech: { min: 250, max: 8000, includeMax: true },
+  500: { min: 500 / Math.pow(2, 1 / 12), max: 500 * Math.pow(2, 1 / 12), includeMax: true },
+  1000: { min: 1000 / Math.pow(2, 1 / 12), max: 1000 * Math.pow(2, 1 / 12), includeMax: true },
+  2000: { min: 2000 / Math.pow(2, 1 / 12), max: 2000 * Math.pow(2, 1 / 12), includeMax: true },
+  4000: { min: 4000 / Math.pow(2, 1 / 12), max: 4000 * Math.pow(2, 1 / 12), includeMax: true },
+  8000: { min: 8000 / Math.pow(2, 1 / 12), max: 8000 * Math.pow(2, 1 / 12), includeMax: true }
 };
 const thirdOctaveLabels = [200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600,
   2000, 2500, 3150, 4000, 5000, 6300, 8000, 10000, 12500, 16000];

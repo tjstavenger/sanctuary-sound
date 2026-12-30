@@ -34,12 +34,21 @@
           <option value="c50_db">Clarity · C50</option>
           <option value="t20_s">Decay · T20</option>
         </select></label>
-        <label class="metric" id="range-control">Frequency range <select id="range">
-          <option value="all">Full Spectrum</option>
-          <option value="bass">Bass</option>
-          <option value="mid">Midrange</option>
-          <option value="treble">Treble</option>
-          <option value="speech" selected>Speech (250 Hz–8 kHz)</option>
+        <label class="metric" id="range-control">Frequency or range <select id="range">
+          <optgroup label="Individual frequency">
+            <option value="500">500 Hz</option>
+            <option value="1000">1,000 Hz</option>
+            <option value="2000">2,000 Hz</option>
+            <option value="4000">4,000 Hz</option>
+            <option value="8000">8,000 Hz</option>
+          </optgroup>
+          <optgroup label="Relative response ranges">
+            <option value="bass">Bass (150–250 Hz)</option>
+            <option value="mid">Midrange (250–2,000 Hz)</option>
+            <option value="treble">Treble (2,000–8,000 Hz)</option>
+            <option value="speech" selected>Speech (250 Hz–8 kHz)</option>
+            <option value="full">Full range (150–20,000 Hz)</option>
+          </optgroup>
         </select></label>
         <label class="metric" id="location-control">Location <select id="chart-location">
           <option value="all" selected>All locations (average)</option>

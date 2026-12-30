@@ -327,6 +327,9 @@ checks. Synthetic fixtures exercise approved cases without altering evidence.
 Choose Bass (150–250 Hz), Midrange (250–2,000 Hz), Treble (2,000–8,000 Hz),
 Speech (250–8,000 Hz), or Full range (150–20,000 Hz) under frequency or range. The effective upper
 limit is approximately 19,999.88 Hz. Full includes frequencies above 8,000 Hz.
+The SPL comparison chart uses the same individual frequencies (500, 1,000,
+2,000, 4,000, and 8,000 Hz) and range bands as the floor-plan control. Individual
+chart selections retain the 1/6-octave center convention used by the floor map.
 
 The microphone channels have a 150 Hz high-pass filter. Chart and floor-map
 frequency summaries share this 150 Hz lower analysis boundary so the

@@ -78,5 +78,8 @@ assert.equal(value('difference'), 3);
 assert.equal(floorMapValue(plan, {}, {}, 1, 'old', 'L', 'c50_db', 'mid', fixture), null);
 const html = fs.readFileSync('webapp/index.html', 'utf8');
 for (const id of ['bass', 'mid', 'treble', 'full', 'speech']) assert.ok(html.includes('value="' + id + '"'));
+for (const hz of ['500', '1000', '2000', '4000', '8000']) {
+  assert.ok(html.includes('value="' + hz + '"'));
+}
 assert.match(html, /Individual frequency/);
 console.log('Floor band map checks passed.');
