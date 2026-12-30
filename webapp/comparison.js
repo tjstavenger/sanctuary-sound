@@ -329,7 +329,16 @@ function renderComparison(data, combined) {
     table.tBodies[0].replaceChildren(...rows);
   }
   document.querySelector('.controls').addEventListener('change', draw);
-  new ResizeObserver(draw).observe(chart);
+  let resizePending = false;
+  const resizeObserver = new ResizeObserver(() => {
+    if (resizePending) return;
+    resizePending = true;
+    requestAnimationFrame(() => {
+      resizePending = false;
+      draw();
+    });
+  });
+  resizeObserver.observe(chart);
   draw();
 }
 

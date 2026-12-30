@@ -15,6 +15,7 @@ p { margin: 0 0 12px; }
 .intro > p:last-child { font-size: 1.13rem; }
 .panel { background: white; border: 1px solid #d6dfda; border-radius: 14px; padding: clamp(16px, 3vw, 30px); box-shadow: 0 3px 12px #203e4309; }
 .controls { display: flex; flex-wrap: wrap; align-items: end; gap: 16px 24px; margin-bottom: 20px; }
+.controls .metric { min-width: 0; }
 fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 legend, .metric { font-size: .85rem; font-weight: 650; color: #345057; margin-bottom: 5px; }
 .choices { display: flex; flex-wrap: wrap; gap: 3px; }
@@ -23,7 +24,7 @@ legend, .metric { font-size: .85rem; font-weight: 650; color: #345057; margin-bo
 .choices span, select { display: block; border: 1px solid #a9bbb6; border-radius: 6px; background: #fff; padding: 8px 12px; color: #203e43; font: inherit; }
 .choices input:checked + span { background: #245b53; color: white; border-color: #245b53; }
 .choices input:focus-visible + span, :focus-visible { outline: 3px solid #a45a15; outline-offset: 3px; }
-select { margin-top: 5px; min-height: 42px; max-width: 100%; }
+select { display: block; width: 100%; min-width: 0; height: 42px; margin-top: 5px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: .9rem; margin: 8px 0; }
 .range-explanation { padding: 10px 14px; border-left: 3px solid #397268; background: #f0f6f2; border-radius: 3px; }
 .chart-description { margin: 10px 0 4px; }

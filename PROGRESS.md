@@ -231,8 +231,37 @@ Known limitations: mirrored values remain symmetry-assisted estimates and
 depend on unverified acoustic symmetry; this stage clarifies their meaning
 without changing estimate eligibility or calculations.
 
-Next recommended task: after this PR is merged and the user approves, Stage 7,
-`fix/explorer-layout-and-sizing`.
+## Review-remediation Stage 7 — Fix controls and chart sizing
+
+Kept native selects on one line with a fixed 42 px height, clipping long
+selection text with an ellipsis while retaining the browser's native control
+and keyboard behavior. Select controls can shrink within their responsive
+control row. Deferred chart redraws from `ResizeObserver` to a coalesced
+animation-frame callback so replacing the chart SVG does not synchronously
+mutate the observed chart during observer delivery.
+
+Files changed: `webapp/styles.css`, `webapp/comparison.js`, and this file.
+
+Validation:
+
+- Local browser preview checked at 320 px, 375 px, and 1280 px widths. Selects
+  remained 42 px tall and single-line; the long speaker label fit or clipped
+  within the available width. No horizontal overflow was observed.
+- Native select keyboard navigation changed the speaker from Left to Right
+  and back. The chart SVG width tracked its container through repeated
+  desktop/mobile resizing.
+- No browser console errors, including the reported `ResizeObserver` loop
+  notification, occurred during the resize check.
+- `tests/Test-PagesBuild.ps1` passed, including deterministic builds,
+  publication-link, and source-file checks.
+- `git diff --check` passed.
+- `node tests/Test-Comparison.js` could not run because Node.js is unavailable.
+
+Known limitations: JavaScript unit tests were not run because Node.js is not
+installed. No measurement data or chart calculations were changed.
+
+Next recommended task: after this PR is merged and the user approves, Stage 8,
+`feature/readable-frequency-detail`.
 
 ## Current project context
 
