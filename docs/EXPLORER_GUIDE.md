@@ -14,7 +14,7 @@ cross-session results do not establish absolute loudness. The Old calculation
 was checked against REW at location 1. Changed gain, polarity, timing or room
 conditions can change the prediction. Stereo content can behave differently.
 
-Old and New show session summaries. Compare shows both, and Difference subtracts Old from New. A positive difference means New is higher. The lines summarize locations independently and can hide seat-to-seat variation. The L+R response selector can show one location in either session.
+Old and New show session summaries. Compare shows both, and Difference is New minus Old. Above zero means the New value is higher; below zero means it is lower. These are relative-response differences, not absolute playback loudness. The lines summarize locations independently and can hide seat-to-seat variation. The L+R response selector can show one location in either session.
 
 Frequency response shows tonal balance. Each session uses a shared reference based on 500–2,000 Hz. Chart and floor-map frequency summaries use log-frequency weighted power means and exclude frequencies below 150 Hz because the microphone channels use a 150 Hz high-pass filter. Playback levels may have differed, so these curves cannot establish which system was louder. See the [chart methodology](COMPARISON_WEBSITE.md) for averaging and display details.
 
@@ -22,13 +22,13 @@ Frequency response shows tonal balance. Each session uses a shared reference bas
 
 Bass contributes warmth and weight, midrange carries much of the body of voices and instruments, and treble adds brightness and detail. These broad listening categories depend on the source and room. Speech sounds span multiple frequencies and change over time. Individual letters do not map to single bands. See the [ASHA review of high-frequency speech energy](https://pubs.asha.org/doi/10.1044/2020_PERSP-20-00075).
 
-Speech (250 Hz–8 kHz) focuses on voice body and consonant detail above the microphone high-pass cutoff. It shows relative frequency response and cannot measure speech intelligibility.
+Speech (250 Hz–8 kHz) focuses on voice body and consonant detail above the microphone high-pass cutoff. It shows relative frequency response and cannot measure speech intelligibility. The chart reports the rounded frequency limits of the measured-bin centers it displays; those centers may not land exactly on the preset endpoints.
 
 ## Clarity and decay
 
-C50 compares energy in the first 50 milliseconds with later energy. Early sound includes direct sound and early reflections. At 0 dB the two are equal. Old Right and Old/New C50 comparisons use the historical January 3 Old session, which cannot be remeasured or corrected; playback/calibration may have differed. Speech understanding also depends on noise, hearing and the voice, so C50 alone cannot establish intelligibility.
+C50 compares energy in the first 50 milliseconds with later energy. Early sound includes direct sound and early reflections. At 0 dB the two are equal. In Difference view, values are New minus Old: above zero means New C50 is higher, below zero means it is lower, and zero means no change. Old Right and Old/New C50 comparisons use the historical January 3 Old session, which cannot be remeasured or corrected; playback/calibration may have differed. Speech understanding also depends on noise, hearing and the voice, so C50 alone cannot establish intelligibility or overall sound quality.
 
-T20 estimates reverberation time from part of the decay. The chart shows a band only when all ten measurements have positive T20 and an absolute fit correlation of at least 0.95. This screening does not guarantee an accurate fit. New L+R clarity and decay use REW measurements. Old L+R clarity and decay are unavailable.
+T20 estimates reverberation time from part of the decay. A higher value means a longer decay estimate, not necessarily better or worse sound. In Difference view, values are New minus Old: above zero means New has a longer estimate, below zero a shorter one, and zero no change. The chart shows a band only when all ten measurements have positive T20 and an absolute fit correlation of at least 0.95. This screening does not guarantee an accurate fit; gaps indicate missing values or unreliable fits, not zero. C50 and T20 use recorded REW bands, so the frequency-response range presets do not apply. New L+R clarity and decay use direct REW measurements. Old L+R clarity and decay are unavailable because the SPL pressure-sum prediction does not calculate combined clarity or decay. Neither metric alone establishes speech intelligibility or overall sound quality.
 
 See the REW [SPL and phase guide](https://www.roomeqwizard.com/betahelp/help/html/graph_splphase.html) and [filtered impulse response guide](https://www.roomeqwizard.com/betahelp/help/html/graph_filteredir.html).
 

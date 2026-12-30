@@ -122,8 +122,45 @@ equivalent to REW's smoothing. The 150 Hz boundary is an analysis cutoff; the
 microphone filter may affect data above it. Playback/calibration levels remain
 uncertain across sessions.
 
-Next recommended task: after this PR merges, proceed with Stage 4,
-`ux/clarify-comparison-charts`, after user approval.
+## Review-remediation Stage 4 — Clarify comparison charts
+
+Added visible dashed zero references to SPL, C50, and T20 Difference charts,
+with metric-specific zero meanings and a centered zero scale when a Difference
+selection has no available values. Difference guidance now explicitly says
+New minus Old and describes the direction without making claims about absolute
+loudness, intelligibility, or overall sound quality. Chart gaps are identified
+as missing values or T20 fits screened out as unreliable, never as zero.
+
+C50/T20 controls now explain that these metrics use the recorded REW
+one-third-octave bands rather than the SPL frequency presets. They also explain
+that Old L+R metrics cannot be predicted by the SPL pressure-sum calculation.
+Frequency-axis tick labels include Hz/kHz units. A range note shows rounded
+effective frequency-bin centers while preserving full-precision selection. It
+distinguishes the Speech preset's nominal 250 Hz–8 kHz from its displayed
+255 Hz–7.83 kHz centers.
+
+Files changed: `webapp/comparison.js`, `webapp/index.html`,
+`tests/Test-Comparison.js`, `docs/COMPARISON_WEBSITE.md`,
+`docs/EXPLORER_GUIDE.md`, and this file.
+
+Validation:
+
+- `tests/Test-PagesBuild.ps1`: passed deterministic build, publication-link,
+  and source-file checks.
+- Local browser checks verified the SPL, C50, and T20 Difference zero
+  references and guidance; metric-specific unavailable/gap explanations;
+  Speech endpoint labels; and the empty L+R Difference zero scale.
+- Desktop (1280 px) and mobile (375 px) previews had no horizontal overflow.
+- `git diff --check`: passed.
+- `node tests/Test-Comparison.js` could not run because Node.js is not
+  installed. Focused assertions were added to that test file.
+
+Known limitations: JavaScript unit assertions were not run without Node.js.
+The chart changes affect presentation only; measurement data and calculations
+are unchanged.
+
+Next recommended task: after this PR is reviewed/merged and the user approves,
+consider Stage 5, `feature/seating-evenness-summary`.
 
 ## Current project context
 
