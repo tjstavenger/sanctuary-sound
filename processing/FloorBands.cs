@@ -10,17 +10,9 @@ public static class FloorBands
     static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
     static readonly string[] Names = { "bass", "mid", "treble", "full", "speech" };
     static readonly int[] SmoothCenters = { 500, 1000, 2000, 4000, 8000 };
-    // Microphone channels use a 150 Hz high-pass filter.
     const double MicrophoneHighPassHz = 150;
     static readonly double[,] Limits = { {MicrophoneHighPassHz,250}, {250,2000}, {2000,8000}, {MicrophoneHighPassHz,20000}, {250,8000} };
 
-    // Keep samples below the high-pass cutoff out of coverage summaries.
-    static double Boundary(double[] axis, int index, bool applyHighPass)
-    {
-        if (applyHighPass && axis[index] < MicrophoneHighPassHz && axis[index+1] >= MicrophoneHighPassHz)
-            return MicrophoneHighPassHz;
-        return Math.Sqrt(axis[index]*axis[index+1]);
-    }
     static bool Finite(double x) { return !double.IsNaN(x) && !double.IsInfinity(x); }
     static string N(double x) { return x.ToString("R", Inv); }
     static double[] ArrayField(string json, string key)
@@ -34,25 +26,7 @@ public static class FloorBands
     // Each sample owns the interval between adjacent log-frequency midpoints.
     public static double? Mean(double[] axis, double[] db, double low, double high, double reference)
     {
-        if (axis.Length < 2 || db.Length != axis.Length || low <= 0 || high <= low || !Finite(reference))
-            throw new ArgumentException("Invalid band input");
-        double lo = Math.Max(low, axis[0]), hi = Math.Min(high, axis[axis.Length-1]);
-        if (hi <= lo) return null;
-        double power = 0, width = 0;
-        for (int i = 0; i < axis.Length; i++)
-        {
-            if (!Finite(axis[i]) || axis[i] <= 0 || (i > 0 && axis[i] <= axis[i-1]))
-                throw new ArgumentException("Invalid frequency grid");
-            double left = i == 0 ? axis[0] : Boundary(axis, i-1, low >= MicrophoneHighPassHz);
-            double right = i == axis.Length-1 ? axis[i] : Boundary(axis, i, low >= MicrophoneHighPassHz);
-            double w = Math.Log(Math.Min(right, hi) / Math.Max(left, lo));
-            if (w <= 0) continue;
-            // Negative infinity denotes a true cancellation; NaN denotes missing data.
-            if (double.IsNaN(db[i]) || double.IsPositiveInfinity(db[i])) return null;
-            if (!double.IsNegativeInfinity(db[i])) power += w * Math.Pow(10, (db[i]-reference)/10);
-            width += w;
-        }
-        return power > 0 && width > 0 && Finite(power) ? (double?)(10*Math.Log10(power/width)) : null;
+        return LogFrequencyAveraging.Mean(axis, db, low, high, reference, MicrophoneHighPassHz);
     }
 
     public static void Build(string input, string output, string[] approvals)
@@ -86,13 +60,7 @@ public static class FloorBands
         {
             if (band > 0) b.Append(',');
             double lo = Math.Max(axis[0],Limits[band,0]), hi = Math.Min(axis[axis.Length-1],Limits[band,1]);
-            int samples = 0;
-            for (int i=0; i<axis.Length; i++)
-            {
-                double left = i == 0 ? axis[0] : Boundary(axis, i-1, lo >= MicrophoneHighPassHz);
-                double right = i == axis.Length-1 ? axis[i] : Boundary(axis, i, lo >= MicrophoneHighPassHz);
-                if (Math.Min(right,hi) > Math.Max(left,lo)) samples++;
-            }
+            int samples = LogFrequencyAveraging.SampleCount(axis, lo, hi, MicrophoneHighPassHz);
             b.Append("{\"id\":\""+Names[band]+"\",\"effective_hz\":["+N(lo)+","+N(hi)+"],\"sample_count\":"+samples+"}");
         }
         b.Append("],\"smoothing\":{\"method\":\"log-frequency weighted power mean\",\"octave_fraction\":6,\"centers_hz\":[500,1000,2000,4000,8000]},\"records\":[");

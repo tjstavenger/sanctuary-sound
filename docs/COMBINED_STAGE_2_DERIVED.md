@@ -31,15 +31,17 @@ The shared session reference is subtracted after combining. This preserves
 combined gain relative to the single-speaker reference. Session levels may
 differ, so relative values cannot establish absolute loudness changes.
 
-The output stores 180 logarithmic display bins. Each dB value is the arithmetic
-mean of the original-grid relative dB samples in its bin. Mean relative power
-is also retained for each method, with zero pressure contributing zero power.
-An exact cancellation, or a magnitude within 1e-12 of the summed input
-pressure, is flagged as zero. A bin containing any such sample has null vector
-sum and vector average dB values. Counts describe original samples, including
-zeros. Old coverage counts its ten pairs without pairing Old and New seats.
-The common input grid and matching array lengths are required. Missing values
-or pairs fail the build. No interpolation is performed.
+The output stores 180 logarithmic display bins from 150 Hz to the top of the
+shared measured grid. Each dB value is the log-frequency weighted power mean
+of the original-grid relative response, using the same interval weighting as
+the comparison chart and floor maps. Mean relative power is also retained for
+each method, with zero pressure contributing zero power. An exact
+cancellation, or a magnitude within 1e-12 of the summed input pressure, is
+treated as zero at that source frequency. A bin is unavailable in dB only if
+its total power is zero. Counts describe source samples, including zeros.
+Old coverage counts its ten pairs without pairing Old and New seats. The
+common input grid and matching array lengths are required. Missing values or
+pairs fail the build. No interpolation is performed.
 
 Tests check in-phase gain, cancellation, unequal levels, averaging conventions,
 invalid inputs, pairing, coverage, reproducible output and the Stage 1 REW

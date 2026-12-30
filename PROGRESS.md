@@ -77,8 +77,53 @@ Known limitations: this stage changes presentation and documentation only; it
 does not alter measurements or prediction eligibility. JavaScript unit test
 files were updated but could not be executed without Node.js.
 
-Next recommended task: after this PR merges and the user approves continuing,
-begin Stage 3, `analysis/align-frequency-methods`, from the latest `main`.
+## Review-remediation Stage 3 — Align frequency-analysis methods
+
+Aligned chart bins, floor-map frequency summaries, and historical L+R display
+bins on one log-frequency weighted power-mean calculation. The chart now
+covers 150 Hz through the measured upper endpoint (about 19,999.88 Hz), matching
+the floor-map high-pass boundary. The shared 500–2,000 Hz session references
+and equal weighting across measurement locations are unchanged. Floor-map
+individual frequencies and range bands retain their existing widths but use
+the shared interval and missing-value rules. Removed unused nearest-sample SPL
+fields from `floor-data.json`; its displayed SPL values now come from the
+smoothed floor-band dataset. Regenerated the affected comparison, combined,
+and floor datasets. Documentation describes the calculation and does not
+claim equivalence to REW smoothing.
+
+Files changed: `processing/LogFrequencyAveraging.cs`,
+`processing/ComparisonBins.cs`, `processing/FloorBands.cs`,
+`processing/CombinedDerived.cs`, their build scripts, floor-data generation
+and `webapp/floor.js`; `.gitattributes` for deterministic floor-data line
+endings; focused calculation, projection, floor-data, and
+interpolation tests; `webapp/comparison-data.json`,
+`webapp/combined-data.json`, `webapp/floor-data.json`,
+`data/derived/combined-stage-2.json`; `docs/COMPARISON_WEBSITE.md`,
+`docs/COMBINED_STAGE_2_DERIVED.md`, `docs/ACOUSTIC_METHODOLOGY.md`,
+`docs/EXPLORER_GUIDE.md`, and this file.
+
+Validation:
+
+- Comparison-data, combined-derived, combined-explorer, floor-data,
+  floor-band, and processed-data PowerShell checks passed.
+- The floor-band check independently re-integrated the 1 kHz band from the
+  retained December 29 L+R Point 5 REW export; regenerated comparison,
+  combined, floor-band, and floor-data outputs were reproducible.
+- Pages build, publication-link/source checks, and local subdirectory/download
+  checks passed.
+- Local browser smoke check confirmed the chart loads with its new range and
+  the 1 kHz floor map displays ten measured points with 1/6-octave readouts.
+- `git diff --check` passed.
+- Node.js is not installed, so the repository's JavaScript unit tests could
+  not run.
+
+Known limitations: the project's 1/6-octave power average is not validated as
+equivalent to REW's smoothing. The 150 Hz boundary is an analysis cutoff; the
+microphone filter may affect data above it. Playback/calibration levels remain
+uncertain across sessions.
+
+Next recommended task: after this PR merges, proceed with Stage 4,
+`ux/clarify-comparison-charts`, after user approval.
 
 ## Current project context
 

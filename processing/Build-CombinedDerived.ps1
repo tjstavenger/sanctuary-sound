@@ -23,7 +23,7 @@ $statuses = @(foreach ($session in @('old')) {
         [string]$matches[0].status
     }
 })
-Add-Type -Path (Join-Path $PSScriptRoot 'CombinedDerived.cs')
+Add-Type -Path @((Join-Path $PSScriptRoot 'CombinedDerived.cs'), (Join-Path $PSScriptRoot 'ComparisonBins.cs'), (Join-Path $PSScriptRoot 'LogFrequencyAveraging.cs'))
 $parent = Split-Path -Parent ([IO.Path]::GetFullPath($OutputPath))
 if (!(Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Path $parent | Out-Null }
 [CombinedDerived]::Build((Resolve-Path -LiteralPath $InputPath).Path, [IO.Path]::GetFullPath($OutputPath), [string[]]$statuses)

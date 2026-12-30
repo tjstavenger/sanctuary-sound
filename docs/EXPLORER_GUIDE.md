@@ -16,7 +16,7 @@ conditions can change the prediction. Stereo content can behave differently.
 
 Old and New show session summaries. Compare shows both, and Difference subtracts Old from New. A positive difference means New is higher. The lines summarize locations independently and can hide seat-to-seat variation. The L+R response selector can show one location in either session.
 
-Frequency response shows tonal balance. Each session uses a shared reference based on 500–2,000 Hz. Playback levels may have differed, so these curves cannot establish which system was louder. See the [chart methodology](COMPARISON_WEBSITE.md) for averaging and display details.
+Frequency response shows tonal balance. Each session uses a shared reference based on 500–2,000 Hz. Chart and floor-map frequency summaries use log-frequency weighted power means and exclude frequencies below 150 Hz because the microphone channels use a 150 Hz high-pass filter. Playback levels may have differed, so these curves cannot establish which system was louder. See the [chart methodology](COMPARISON_WEBSITE.md) for averaging and display details.
 
 ## Frequency ranges
 
@@ -40,7 +40,7 @@ The estimated heatmap uses nearby points to estimate values across the marked se
 
 Room symmetry optionally adds mirrored estimates, shown as dashed diamonds. This assumes similar acoustics and speaker behavior on both sides. Actual measurements take priority. Differences use operator-confirmed matching locations across sessions.
 
-Frequency-range maps summarize relative level across the selected range with equal weight per octave. The map excludes frequencies below 150 Hz because the microphone channels use a 150 Hz high-pass filter. The full range retains frequencies up to 20,000 Hz. They cannot predict the loudness of speech or music without a source spectrum and calibrated playback levels. See the [chart methodology](COMPARISON_WEBSITE.md) for calculation details.
+Frequency-range maps summarize relative level across the selected range with equal weight per octave. The map excludes frequencies below 150 Hz because the microphone channels use a 150 Hz high-pass filter. The full range extends to the highest available sample, approximately 19,999.88 Hz (nominally 20 kHz). They cannot predict the loudness of speech or music without a source spectrum and calibrated playback levels. See the [chart methodology](COMPARISON_WEBSITE.md) for calculation details.
 
 Relative-response maps use the same fixed color range for every session,
 speaker and frequency/range: -3 to +3 dB from the yellow median. Difference

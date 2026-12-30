@@ -4,9 +4,9 @@ param([string]$InputPath = (Join-Path $PSScriptRoot '../data/processed/measureme
 $ErrorActionPreference = 'Stop'
 $data = Get-Content -Raw -Encoding UTF8 $InputPath | ConvertFrom-Json
 if ($data.schema_version -ne 1) { throw 'Unsupported processed data schema.' }
-Add-Type -Path (Join-Path $PSScriptRoot 'ComparisonBins.cs')
+Add-Type -Path @((Join-Path $PSScriptRoot 'ComparisonBins.cs'), (Join-Path $PSScriptRoot 'LogFrequencyAveraging.cs'))
 $frequency = [double[]]$data.frequency_hz
-$bins = [SanctuaryComparisonBins]::new($frequency, 180)
+$bins = [SanctuaryComparisonBins]::new($frequency, 180, 150)
 $sessions = [ordered]@{}
 foreach ($session in @('old', 'new')) {
     $sessions[$session] = [ordered]@{}

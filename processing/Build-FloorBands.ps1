@@ -23,6 +23,6 @@ $approvals = @(foreach ($pair in @($projection.pairs | Where-Object { $_.session
     $culture = [Globalization.CultureInfo]::InvariantCulture
     "$($pair.session)-$($pair.location_id):$(([double]$range[0]).ToString('R',$culture)):$(([double]$range[1]).ToString('R',$culture))"
 })
-Add-Type -Path @((Join-Path $PSScriptRoot 'CombinedDerived.cs'), (Join-Path $PSScriptRoot 'FloorBands.cs'))
+Add-Type -Path @((Join-Path $PSScriptRoot 'CombinedDerived.cs'), (Join-Path $PSScriptRoot 'ComparisonBins.cs'), (Join-Path $PSScriptRoot 'FloorBands.cs'), (Join-Path $PSScriptRoot 'LogFrequencyAveraging.cs'))
 [FloorBands]::Build((Resolve-Path -LiteralPath $InputPath).Path, [IO.Path]::GetFullPath($OutputPath), [string[]]$approvals)
 Write-Output "Wrote $OutputPath"

@@ -1,11 +1,13 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const { floorSamples } = require('../webapp/floor.js');
+const { floorSamples, floorMapValue } = require('../webapp/floor.js');
 const read = path => JSON.parse(fs.readFileSync(path, 'utf8').replace(/^\uFEFF/, ''));
 const plan = read('webapp/floor-locations.json');
 const data = read('webapp/floor-data.json');
+const combined = read('webapp/combined-data.json');
+const bands = read('webapp/floor-bands.json');
 const original = JSON.stringify({ plan, data });
-const valueAt = (number, side) => data.records.find(r => r.session === 'old' && r.speaker === side && r.number === number)?.spl['1000'];
+const valueAt = (number, side) => floorMapValue(plan, data, combined, number, 'old', side, 'spl', 1000, bands);
 for (const side of ['L', 'R']) {
   const plain = floorSamples(plan, side, valueAt);
   assert.equal(plain.length, plan.points.length);
