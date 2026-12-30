@@ -40,6 +40,8 @@ public static class ProcessedDataChecks
         using (var reader = JsonReaderWriterFactory.CreateJsonReader(stream, XmlDictionaryReaderQuotas.Max))
             while (reader.Read()) { }
         string json = File.ReadAllText(path);
+        Require(!json.Contains("Dec 26") && !json.Contains("2026-12-26"),
+            "Withdrawn measurement session returned to processed data");
         string[] axis = Field(json, "frequency_hz").Split(',');
         Require(axis.Length == 54477, "Unexpected axis length");
         MatchCollection starts = Regex.Matches(json, "\"id\":\"(?:old|new)-(?:LR|L|R)-[0-9]+\"");
@@ -54,7 +56,7 @@ public static class ProcessedDataChecks
             string id = StringField(record, "id");
             Require(ids.Add(id), "Duplicate " + id);
             string name = StringField(record, "original_name");
-            Require(name != "R Far Field Dec 26", "Excluded name");
+            Require(!name.Contains("Dec 26"), "Withdrawn measurement name");
             string splPath = Path.Combine(root, StringField(record, "spl_export").Replace('/', Path.DirectorySeparatorChar));
             string rtPath = Path.Combine(root, StringField(record, "rt_export").Replace('/', Path.DirectorySeparatorChar));
             Require(Hash(splPath) == StringField(record, "spl_sha256"), "SPL hash " + id);

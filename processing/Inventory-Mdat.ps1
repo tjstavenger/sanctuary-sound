@@ -14,7 +14,7 @@ foreach ($file in Get-ChildItem -LiteralPath $SourceDirectory -Filter '*.mdat' |
         $start = $token.Index + 3
         if ($start + $length -gt $text.Length) { continue }
         $value = $text.Substring($start, $length)
-        if ($value -match '^(?:[LR] (?:[1-9]|10) Dec 26|(?:[1-9]|10) [LR] Jan 3|R Far Field Dec 26)$') {
+        if ($value -match '^(?:(?:[1-9]|10) [LR] Jan 3|(?:L|R|L\+R) (?:[1-9]|10) Dec 29)$') {
             $value
         }
     }

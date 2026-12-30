@@ -24,22 +24,26 @@ try { [CombinedDerived]::Magnitudes([double]::NaN,0,70,0) | Out-Null } catch { $
 if (!$rejected) { throw 'Nonfinite input accepted' }
 $report = Get-Content -Raw (Join-Path $root 'data/validation/combined-stage-1.json') | ConvertFrom-Json
 $statuses = @()
-foreach ($session in @('old','new')) {
-    foreach ($number in 1..10) {
-        $p = $report.pairs | Where-Object { $_.session -eq $session -and $_.location_id -eq $number }
-        $statuses += $p.status
-        if ($number -eq 1) {
-            $fraction = [CombinedDerived]::CheckRew((Join-Path $root $p.L.export), (Join-Path $root $p.R.export), (Join-Path $root $p.rew_sum))
-            Assert-Near $fraction ($p.comparison.within_0_5_db / $p.comparison.non_null)
-            if ($fraction -lt 0.95) { throw 'REW agreement failed' }
-        }
+$temp = Join-Path ([IO.Path]::GetTempPath()) ('combined-derived-' + [guid]::NewGuid().ToString('N') + '.json')
+foreach ($number in 1..10) {
+    $p = $report.pairs | Where-Object { $_.session -eq 'old' -and $_.location_id -eq $number }
+    $statuses += $p.status
+    if ($number -eq 1) {
+        $fraction = [CombinedDerived]::CheckRew((Join-Path $root $p.L.export), (Join-Path $root $p.R.export), (Join-Path $root $p.rew_sum))
+        Assert-Near $fraction ($p.comparison.within_0_5_db / $p.comparison.non_null)
+        if ($fraction -lt 0.95) { throw 'REW agreement failed' }
     }
 }
-# The historical output remains available for the old prediction.
-$historical = Get-Content -Raw (Join-Path $root 'data/derived/combined-stage-2.json') | ConvertFrom-Json
-if (@($historical.pairs | Where-Object session -eq 'old').Count -ne 10) { throw 'Missing historical old pairs' }
-$rejected = $false
-try { [CombinedDerived]::Build((Join-Path $root 'data/processed/measurements.json'), (Join-Path ([IO.Path]::GetTempPath()) 'unused-derived.json'), [string[]]$statuses) }
-catch { $rejected = $_.Exception.ToString().Contains('historical combined builder') }
-if (!$rejected) { throw 'Current measured session must not be modeled' }
+try {
+    [CombinedDerived]::Build((Join-Path $root 'data/processed/measurements.json'), $temp, [string[]]$statuses)
+    $rebuilt = Get-Content -Raw $temp | ConvertFrom-Json
+    if (@($rebuilt.pairs).Count -ne 10 -or @($rebuilt.pairs | Where-Object session -ne 'old').Count) {
+        throw 'Rebuild reintroduced a prediction for the withdrawn session.'
+    }
+    $historical = Get-Content -Raw (Join-Path $root 'data/derived/combined-stage-2.json') | ConvertFrom-Json
+    if (@($historical.pairs | Where-Object session -eq 'old').Count -ne 10 -or
+        @($historical.pairs | Where-Object session -ne 'old').Count) { throw 'Historical output must contain only Old predictions.' }
+} finally {
+    if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp -Force }
+}
 Write-Output 'Combined derived history and guard checks passed.'

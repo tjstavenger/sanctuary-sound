@@ -2,11 +2,15 @@ param([string]$ExportDirectory = (Join-Path $PSScriptRoot '../source-data/rew/ex
 
 $ErrorActionPreference = 'Stop'
 $culture = [Globalization.CultureInfo]::InvariantCulture
-$expected = @('R Far Field Dec 26')
+$expected = @()
 foreach ($number in 1..10) {
     foreach ($side in @('L', 'R')) {
         $expected += "$number $side Jan 3"
-        $expected += "$side $number Dec 26"
+    }
+}
+foreach ($number in 1..10) {
+    foreach ($speaker in @('L', 'R', 'L+R')) {
+        $expected += "$speaker $number Dec 29"
     }
 }
 $results = foreach ($file in Get-ChildItem -LiteralPath $ExportDirectory -Recurse -Filter '*.txt' | Sort-Object FullName) {
@@ -39,4 +43,4 @@ if ($actual.Count -ne $expected.Count -or @(Compare-Object $expected $actual).Co
     throw 'RT60 names differ from the expected measurement inventory'
 }
 $results | Group-Object Bands, ZeroModelRows | Select-Object Name, Count
-Write-Output "Validated $($actual.Count) RT60 text exports."
+Write-Output "Validated $($actual.Count) retained RT60 text exports."

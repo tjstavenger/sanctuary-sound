@@ -67,7 +67,12 @@ Use the exact REW metric name and method. Confirm that the measurement quality a
 
 ## 6. Left/right and combined operation
 
-Keep left and right speaker measurements separate. Separate magnitude responses cannot simply be averaged to predict the response with both speakers playing, because phase and interference matter. A true combined measurement requires both speakers operating together during a suitable measurement.
+Keep left and right speaker measurements separate. Separate magnitude
+responses cannot simply be averaged to predict the response with both
+speakers playing, because phase and interference matter. The December 29 New
+L+R data are direct measurements made with both speakers operating. The
+historical Old L+R response is a separate prediction and may use complex
+pressure summation only within its documented validation limits.
 
 ## 7. Spatial interpolation
 
