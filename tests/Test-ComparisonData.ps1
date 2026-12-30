@@ -7,7 +7,7 @@ if ($chart.schema_version -ne 1 -or $chart.frequency_hz.Count -ne 180) { throw '
 $low = [double]$source.frequency_hz[0]
 $high = [double]$source.frequency_hz[-1]
 foreach ($session in @('old', 'new')) {
-    foreach ($speaker in @('L', 'R')) {
+    foreach ($speaker in $(if ($session -eq 'new') { @('L', 'R', 'LR') } else { @('L', 'R') })) {
         $measurements = @($source.measurements | Where-Object { $_.session -eq $session -and $_.speaker -eq $speaker })
         $group = $chart.sessions.$session.$speaker
         if ($measurements.Count -ne 10 -or $group.count -ne 10 -or $group.spl.Count -ne 180) { throw 'Invalid group.' }

@@ -100,7 +100,7 @@ public static class RewDataBuilder
         // Stage outputs so a failed validation leaves the previous dataset intact.
         string stage = Path.Combine(output, "build-" + Guid.NewGuid().ToString("N") + ".tmp");
         Directory.CreateDirectory(stage);
-        string[] sessions = { "old-speakers-2026-01-03", "new-speakers-2026-12-26" };
+        string[] sessions = { "old-speakers-2026-01-03", "new-speakers-2026-12-29" };
         List<string> axis = null;
         double[] sessionSums = new double[2];
         int[] sessionCounts = new int[2];
@@ -117,24 +117,27 @@ public static class RewDataBuilder
             json.Write("\"reference_band_hz\":[500,2000],\"smoothing\":\"none\",");
             json.Write("\"weighting\":\"Arithmetic mean of linear-grid SPL bins per curve, then equal mean of 20 curves\",");
             json.Write("\"caution\":\"Playback levels may differ; normalized values describe relative shape only\"},");
-            json.Write("\"location_mapping\":\"Number is a name identifier only; physical mapping unconfirmed\",");
+            json.Write("\"location_mapping\":\"Number maps to the operator-confirmed physical measurement location used across both sessions\",");
             json.Write("\"missing\":\"T60M unavailable; null. Full-band rows have null band_hz.\",");
             json.Write("\"sessions\":[");
             for (int s = 0; s < 2; s++)
             {
                 if (s > 0) json.Write(",");
-                string mdat = Path.Combine(root, "source-data", "rew", sessions[s] + ".mdat");
+                string mdat = Path.Combine(root, "source-data", "rew", s == 0 ? sessions[s] + ".mdat" : "sanctuary-2026-12-29-raw.mdat");
                 json.Write("{\"id\":" + Q(s == 0 ? "old" : "new") + ",\"source_mdat\":" + Q(Rel(root, mdat))
-                    + ",\"sha256\":" + Q(Hash(mdat)) + "}");
+                    + ",\"sha256\":" + Q(Hash(mdat)));
+                if (s == 1) { string lr = Path.Combine(root, "source-data", "rew", "sanctuary-2026-12-29-lr.mdat");
+                    json.Write(",\"combined_source_mdat\":" + Q(Rel(root, lr)) + ",\"combined_sha256\":" + Q(Hash(lr))); }
+                json.Write("}");
             }
             json.Write("],\"measurements\":[");
             int index = 0;
             for (int s = 0; s < 2; s++)
-            foreach (string side in new string[] { "L", "R" })
+            foreach (string side in (s == 0 ? new string[] { "L", "R" } : new string[] { "L", "R", "LR" }))
             for (int num = 1; num <= 10; num++)
             {
                 string session = s == 0 ? "old" : "new";
-                string name = s == 0 ? num + " " + side + " Jan 3" : side + " " + num + " Dec 26";
+                string name = s == 0 ? num + " " + side + " Jan 3" : (side == "LR" ? "L+R" : side) + " " + num + " Dec 29";
                 string id = session + "-" + side + "-" + num;
                 string dir = Path.Combine(root, "source-data", "rew", "exports");
                 string spl = Path.Combine(dir, "spl", sessions[s], name + ".txt");
@@ -166,7 +169,7 @@ public static class RewDataBuilder
                         if (axis[j] != hz[j]) throw new InvalidDataException("Grid mismatch: " + spl + " row " + j);
                 }
                 double mean = sum / count;
-                sessionSums[s] += mean; sessionCounts[s]++;
+                if (side != "LR") { sessionSums[s] += mean; sessionCounts[s]++; }
                 if (index++ > 0) json.Write(",");
                 json.Write("{\"id\":" + Q(id) + ",\"session\":" + Q(session) + ",\"speaker\":" + Q(side)
                     + ",\"number\":" + num + ",\"original_name\":" + Q(name));
@@ -186,6 +189,6 @@ public static class RewDataBuilder
         foreach (string file in new string[] { "measurements.json", "measurements.csv", "decay-bands.csv" })
             File.Copy(Path.Combine(stage, file), Path.Combine(output, file), true);
         Directory.Delete(stage, true);
-        Console.WriteLine("Built 40 measurements; verified " + axis.Count + " shared frequency bins.");
+        Console.WriteLine("Built 50 measurements; verified " + axis.Count + " shared frequency bins.");
     }
 }

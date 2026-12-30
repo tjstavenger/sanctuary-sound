@@ -28,6 +28,6 @@ $records = @(foreach ($m in $data.measurements) {
     })
     [pscustomobject]@{ id=$m.id; name=$m.original_name; session=$m.session; speaker=$m.speaker; number=$m.number; spl=$spl; bands=$bands }
 })
-if ($records.Count -ne 40) { throw 'Expected 40 numbered measurements.' }
+if ($records.Count -ne 50) { throw 'Expected 50 numbered measurements.' }
 $result = [ordered]@{ schema_version=1; frequencies_hz=$frequencies; spl_sample_hz=@(foreach ($hz in $frequencies) { $data.frequency_hz[$indices[$hz]] }); records=$records }
 [IO.File]::WriteAllText([IO.Path]::GetFullPath($OutputPath), ($result | ConvertTo-Json -Depth 10 -Compress) + "`n", [Text.UTF8Encoding]::new($false))

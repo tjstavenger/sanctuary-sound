@@ -39,16 +39,16 @@ assert.equal(value('difference', 'LR'), null);
 assert.deepEqual(floorBounds([null, -3, 2], true), [-3, 3]);
 assert.deepEqual(floorBounds([1, 8, null]), [1, 8]);
 assert.equal(floorBounds([null]), null);
-assert.match(floorGuide('spl', 'LR'), /calculated predictions/);
+assert.match(floorGuide('spl', 'LR'), /measured with both speakers/);
 const html = fs.readFileSync('webapp/index.html', 'utf8');
-assert.match(html, /value="LR" selected>L\+R predicted/);
-assert.match(html, /value="difference" disabled/);
+assert.match(html, /value="LR" selected>L\+R both speakers/);
+assert.match(html, /<option value="difference">New − old<\/option>/);
 const readJson = path => JSON.parse(fs.readFileSync(path, 'utf8').replace(/^\uFEFF/, ''));
 const actualPlan = readJson('webapp/floor-locations.json');
 const actualCombined = readJson('webapp/combined-data.json');
 const actualData = readJson('webapp/floor-data.json');
 const actualBands = readJson('webapp/floor-bands.json');
-assert.ok(floorMappingConfirmed(actualPlan));
+assert.equal(floorMappingConfirmed(actualPlan), true);
 let availableDifferences = 0;
 for (const { number } of actualPlan.points) {
   for (const speaker of ['L', 'R', 'LR']) {
@@ -60,7 +60,7 @@ for (const { number } of actualPlan.points) {
     for (const { id } of actualBands.bands) {
       const at = session => floorMapValue(actualPlan, actualData, actualCombined, number, session, speaker, 'spl', id, actualBands);
       const old = at('old'), fresh = at('new');
-      if (Number.isFinite(old) && Number.isFinite(fresh)) {
+      if (floorMappingConfirmed(actualPlan) && Number.isFinite(old) && Number.isFinite(fresh)) {
         assert.equal(at('difference'), fresh - old);
         availableDifferences++;
       } else assert.equal(at('difference'), null);

@@ -5,6 +5,9 @@ $review = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $root 'data/va
 if ($review.schema_version -ne 1) { throw 'Unsupported review format' }
 Add-Type -Path (Join-Path $PSScriptRoot 'CombinedValidation.cs')
 $rows = Import-Csv (Join-Path $root 'data/processed/measurements.csv')
+if (@($rows | Where-Object { $_.session -eq 'new' -and $_.speaker -eq 'LR' }).Count) {
+    throw 'This historical prediction audit does not apply to the measured December 29 session.'
+}
 $pairs = @()
 foreach ($session in @('old','new')) {
     foreach ($number in 1..10) {

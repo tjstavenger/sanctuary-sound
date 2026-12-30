@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
-const { floorMedianScale, floorColor, floorScaleLabels } = require('../webapp/floor.js');
+const bands = require('../webapp/floor-bands.json');
+const { floorMedianScale, floorDifferenceScale, floorColor, floorScaleLabels, floorValueText } = require('../webapp/floor.js');
 
 assert.equal(floorMedianScale([null, NaN]), null);
 assert.deepEqual(floorMedianScale([1, 2, 9]), { median: 2, low: 1, high: 9 });
@@ -17,4 +18,27 @@ assert.deepEqual(floorScaleLabels({ low: 4, median: 4, high: 4 }, 'dB'),
   { low: '', mid: '0.0 dB', high: '' });
 assert.deepEqual(floorScaleLabels({ low: 0.5, median: 0.8, high: 1.2 }, 's'),
   { low: '0.5 s', mid: '0.8 s', high: '1.2 s' });
+assert.deepEqual(floorDifferenceScale([-2, 0, 3]), { median: 0, low: -3, high: 3 });
+assert.equal(floorColor(0, -3, 3, 0), 'rgb(255,224,115)');
+assert.equal(floorColor(-3, -3, 3, 0), 'rgb(36,89,166)');
+assert.equal(floorColor(3, -3, 3, 0), 'rgb(181,31,54)');
+assert.equal(floorValueText(1, 'dB', 'new', 1.8, 1, 5.8), '1.0 dB (-0.8 dB from median)');
+assert.equal(floorValueText(0, 'dB', 'new', 1.8, 1, 5.8), '0.0 dB (-1.8 dB from median; below color range)');
+assert.equal(floorValueText(2, 'dB', 'difference', 0, -1.8, 1.8), '2.0 dB (above color range)');
+assert.equal(floorValueText(0.9, 's', 'new', 0.8, 0.5, 1.2), '0.9 s');
+const newLeft = bands.records.filter(record => record.session === 'new' && record.speaker === 'L');
+const fullRangeScale = floorMedianScale(newLeft.filter(record => record.number <= 9)
+  .map(record => record.values.full));
+for (const [number, expectedText] of [
+  [9, '0.2 dB (-1.6 dB from median)'],
+  [10, '0.2 dB (-1.5 dB from median)']
+]) {
+  const value = newLeft.find(record => record.number === number).values.full;
+  assert.equal(floorValueText(value, 'dB', 'new', fullRangeScale.median,
+    fullRangeScale.low, fullRangeScale.high), expectedText);
+}
+assert.equal(floorColor(newLeft.find(record => record.number === 9).values.full,
+  fullRangeScale.low, fullRangeScale.high, fullRangeScale.median), 'rgb(36,89,166)');
+assert.equal(floorColor(newLeft.find(record => record.number === 10).values.full,
+  fullRangeScale.low, fullRangeScale.high, fullRangeScale.median), 'rgb(37,94,168)');
 console.log('Median scale checks passed.');

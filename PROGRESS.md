@@ -1,5 +1,54 @@
 # Project Progress
 
+## Clarify floor-map point colors
+
+Point hovers, selected-point readouts and accessible labels now show dB values
+alongside their offset from the median used by the legend. Values beyond the
+displayed color range are explicitly labeled. For New / Left / Full range,
+locations 9 and 10 are both near the low end: 0.2 dB is about -1.6 and -1.5 dB
+from the seating median, respectively, so their blue shades are expected.
+
+Files changed: webapp/floor.js, tests/Test-MedianScale.js,
+docs/EXPLORER_GUIDE.md and PROGRESS.md.
+
+Validation: the Full-range values and marker fills for New / Left / points 9
+and 10 were verified in the local browser. The focused real-data regression,
+all JavaScript tests, reproducible Pages build and link checks, and Git
+whitespace check passed.
+
+## Zero-centered floor differences
+
+Corrected New − Old floor-map scaling so differences are centered on zero
+instead of the median difference. Zero is yellow, negative differences are
+blue and positive differences are red. Old, New and median-relative session
+views remain unchanged.
+
+Files changed: webapp/floor.js, tests/Test-MedianScale.js,
+docs/COMPARISON_WEBSITE.md and PROGRESS.md.
+
+Validation: focused median/difference scale test and complete JavaScript suite
+passed after the change.
+
+## Confirmed December 29 measurement locations
+
+Updated the floor-plan mapping so all ten December 29 measurement locations
+are confirmed as the exact same physical locations used in the previous
+session. The operator also confirmed use of the exact same equipment. New −
+Old is now enabled in the floor-map session selector, and the provisional
+December 29 location warning has been removed.
+
+Files changed: webapp/floor-locations.json, webapp/index.html,
+processing/RewDataBuilder.cs, tests/Test-FloorData.ps1,
+tests/Test-CombinedFloor.js, docs/COMPARISON_WEBSITE.md and PROGRESS.md.
+
+Validation: comparison data, floor data, floor bands, local site, Pages build,
+link checks, combined-floor JavaScript and all JavaScript test files passed.
+Git whitespace checks passed.
+
+Known limitation: location confirmation establishes that numbered measurements
+are from the same physical positions; it does not add survey precision or
+remove the established limits of interpolation and relative SPL normalization.
+
 ## Speech frequency response preset
 
 Added Speech (250 Hz–8 kHz) to the response chart and floor-map range
