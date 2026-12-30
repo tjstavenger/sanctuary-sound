@@ -119,6 +119,13 @@ function floorValueText(value, unit, session, median, low, high) {
   return text;
 }
 
+function floorHoverValueText(value, unit, session, median, low, high) {
+  if (unit !== 'dB') return floorValueText(value, unit, session, median, low, high);
+  if (!Number.isFinite(value) || !Number.isFinite(median)) return 'Unavailable';
+  const offset = Number((value - median).toFixed(1));
+  return (offset > 0 ? '+' : '') + (offset === 0 ? '0.0' : offset.toFixed(1)) + ' dB';
+}
+
 // Mirror the opposite speaker's values across the assumed plan centerline.
 // Actual samples at the same position always take precedence.
 function floorSamples(plan, speaker, valueAt, useSymmetry = false) {
@@ -280,7 +287,7 @@ function renderFloor(plan, data, combined, bands) {
         : result.source === 'extrapolated' ? 'Extrapolated estimate · outside sample boundary' : 'Estimated between points';
       const context = result.source === 'estimated' || result.source === 'extrapolated'
         ? (speaker === 'LR' && session === 'old' ? ' · L+R prediction' : '') + (symmetry ? ' · includes symmetry' : '') : '';
-      return [label + context, floorValueText(result.value, unit, session,
+      return [label + context, floorHoverValueText(result.value, unit, session,
         scale?.median, scale?.low, scale?.high)];
     };
     heat.replaceChildren();
@@ -370,5 +377,5 @@ if (typeof document !== 'undefined') {
 }
 
 if (typeof module !== 'undefined' && module.exports) module.exports = {
-  floorValue, floorColor, floorGuide, floorMappingConfirmed, floorLocation, floorPrediction, floorMapValue, floorBounds, floorMedianScale, floorDifferenceScale, floorScaleLabels, floorValueText, floorBandValue, floorSamples, floorSeatingSamples
+  floorValue, floorColor, floorGuide, floorMappingConfirmed, floorLocation, floorPrediction, floorMapValue, floorBounds, floorMedianScale, floorDifferenceScale, floorScaleLabels, floorValueText, floorHoverValueText, floorBandValue, floorSamples, floorSeatingSamples
 };
