@@ -366,3 +366,42 @@ Validation:
 
 Known limitations: no measurement or calculation behavior changed. The
 standalone Node-based assertion suites remain unexecuted in this environment.
+
+## Engineer and volunteer review confirmation
+
+Confirmed that the engineer and volunteer review findings in
+`docs/ENGINEER_ANALYSIS_REVIEW.md` and `docs/VOLUNTEER_UX_REVIEW.md` are
+represented by the completed Stage 1-9 remediation work:
+
+- The withdrawn prior New session has been removed and guarded against
+  accidental reintroduction.
+- Historical Old limits and measured-versus-predicted L+R origins are visible
+  in chart, floor, and methodology copy.
+- Chart, floor, and combined frequency calculations use the documented shared
+  policy and ranges.
+- Difference charts have visible zero references and accurate New-minus-Old
+  explanations; C50/T20 gaps and unsupported combinations are identified.
+- Seating evenness uses locations 1-9 only, excludes Point 10, and excludes
+  interpolated and mirrored estimates.
+- Measured, calculated/difference, and mirrored floor markers are identified
+  and Point 10 is labeled as the Tech alcove outside seating.
+- Native controls remain stable and the chart handles responsive resizing
+  without the reported `ResizeObserver` loop.
+- 1/3-octave summaries retain the technical chart-bin disclosure and explain
+  within-sweep spread separately from seat-to-seat variation.
+- C50/T20 map direction cues are metric-specific, explained in text, and do
+  not imply preference or intelligibility.
+- The current default is New, Speech, with the measured Left speaker selected.
+
+Validation for this confirmation:
+
+- All available PowerShell processed-data, comparison, combined, floor-data,
+  floor-band, Pages-build, and local-site checks passed in fresh processes.
+- `git diff --check` passed.
+- A local browser check confirmed New/Speech defaults, no horizontal overflow
+  at 375 px and 1280 px, dated Difference labels and New-minus-Old copy, C50
+  guidance and direction cues, the seat-range summary, and Point 10 semantics.
+
+Residual limitation: standalone JavaScript unit suites remain unexecuted
+because Node.js is not installed in this environment. Their focused assertions
+were retained, and the equivalent browser and PowerShell checks passed.
