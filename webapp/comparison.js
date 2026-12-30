@@ -7,16 +7,22 @@ const metrics = {
 const colors = { old: '#a45b25', new: '#176e65', difference: '#4659a0' };
 const chartGuides = {
   spl: 'The lines show relative tonal balance across frequencies. Playback levels may differ between sessions.',
-  c50_db: 'C50 compares sound in the first 50 milliseconds with later sound. At 0 dB their energy is equal.',
+  c50_db: 'C50 compares sound in the first 50 milliseconds with later sound. At 0 dB their energy is equal. C50 alone does not establish speech intelligibility.',
   t20_s: 'T20 estimates how long sound takes to fade. Higher values indicate a longer fade.'
 };
 
-function chartGuide(metric, view) {
+function chartGuide(metric, view, speaker = 'L') {
   if (metric === 'c50_db' && view === 'difference') {
-    return 'Above zero means the new C50 is higher; below zero means it is lower. Zero means no change in C50.';
+    return 'Above zero means the new C50 is higher; below zero means it is lower. Zero means no change in C50. C50 alone does not establish speech intelligibility. The Old session is historical (Jan 3, 2026) and cannot be remeasured or corrected; playback/calibration may have differed, so cross-session results do not establish absolute loudness.' +
+      (speaker === 'R' ? ' This includes Old Right.' : '');
   }
-  return chartGuides[metric] + (view === 'difference'
-    ? ' Above zero means the new value is higher; below zero means it is lower.' : '');
+  const historicalNote = view === 'new' && metric !== 'c50_db' ? '' :
+    ' The Old session is historical (Jan 3, 2026) and cannot be remeasured or corrected; playback/calibration may have differed, so cross-session results do not establish absolute loudness.';
+  const comparisonNote = view === 'difference'
+    ? ' Above zero means the new value is higher; below zero means it is lower.' : '';
+  const rightNote = speaker === 'R' && view !== 'new'
+    ? ' Old Right is from that historical session.' : '';
+  return chartGuides[metric] + comparisonNote + historicalNote + rightNote;
 }
 const frequencyRanges = {
   all: { min: 0, max: Infinity },
@@ -74,10 +80,10 @@ function chartSeries(data, speaker, view, metric) {
   const x = metric === 'spl' ? data.frequency_hz : data.sessions.old[speaker].bands.map(band => band.hz);
   const old = values('old'), fresh = values('new');
   const series = [];
-  if (view === 'compare' || view === 'old') series.push({ key: 'old', label: 'Old · Jan 3, 2026', values: old });
-  if (view === 'compare' || view === 'new') series.push({ key: 'new', label: 'New · Dec 29, 2026', values: fresh });
+  if (view === 'compare' || view === 'old') series.push({ key: 'old', label: 'Old · Jan 3, 2026 · measured', values: old });
+  if (view === 'compare' || view === 'new') series.push({ key: 'new', label: 'New · Dec 29, 2026 · measured', values: fresh });
   if (view === 'difference') series.push({
-    key: 'difference', label: 'New − old',
+    key: 'difference', label: 'New (Dec 29, 2026) − Old (Jan 3, 2026)',
     values: fresh.map((value, i) => value == null || old[i] == null ? null : value - old[i])
   });
   return { x, series };
@@ -239,9 +245,10 @@ function renderComparison(data, combined) {
     }
     chart.replaceChildren(svg);
     document.querySelector('#chart-guide-text').textContent = predicted ? (metric === 'spl'
-      ? 'New L+R was measured with both speakers playing. Old L+R is a calculated prediction for identical mono input.'
-      : 'New L+R clarity and decay come from REW measurements. Old L+R metrics are unavailable.') +
-      (view === 'difference' ? ' Difference is New minus Old where both values are available.' : '') : chartGuide(metric, view);
+      ? 'New L+R was measured directly on Dec 29, 2026. Old L+R is predicted from Jan 3, 2026 Left and Right measurements for identical mono input. The historical Old session cannot be remeasured or corrected; playback/calibration may have differed, so cross-session results do not establish absolute loudness.'
+      : 'New L+R clarity and decay come from Dec 29, 2026 REW measurements. Old L+R metrics are unavailable. C50 alone does not establish speech intelligibility.') +
+      (view === 'difference' ? ' Difference is New minus Old where both values are available.' : '')
+      : chartGuide(metric, view, speaker);
     const legend = document.querySelector('#legend');
     legend.replaceChildren(...series.map(item => {
       const label = document.createElement('span');

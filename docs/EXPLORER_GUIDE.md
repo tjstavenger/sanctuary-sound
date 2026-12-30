@@ -4,12 +4,15 @@ The explorer compares measurements from the old and new sanctuary systems. Start
 
 ## Reading the chart
 
-Left and Right show each speaker separately. New L+R uses measurements made
-with both speakers playing on December 29. Old L+R is a prediction for
-identical mono input, calculated from the separate speakers’ pressures and
-phases. The old calculation was checked against REW at location 1. Changed
-gain, polarity, timing or room conditions can change the result. Stereo
-content can behave differently.
+Left and Right show measured single-speaker responses. New L+R is measured
+directly with both speakers playing on December 29, 2026. Old L+R is a
+prediction from the January 3, 2026 Old Left and Right measurements for
+identical mono input, calculated from their pressures and phases. The Old
+session is historical and cannot be remeasured or corrected. Its conditions
+may not match the New session; playback/calibration may have differed, so
+cross-session results do not establish absolute loudness. The Old calculation
+was checked against REW at location 1. Changed gain, polarity, timing or room
+conditions can change the prediction. Stereo content can behave differently.
 
 Old and New show session summaries. Compare shows both, and Difference subtracts Old from New. A positive difference means New is higher. The lines summarize locations independently and can hide seat-to-seat variation. The L+R response selector can show one location in either session.
 
@@ -23,7 +26,7 @@ Speech (250 Hz–8 kHz) focuses on voice body and consonant detail above the mic
 
 ## Clarity and decay
 
-C50 compares energy in the first 50 milliseconds with later energy. Early sound includes direct sound and early reflections. At 0 dB the two are equal. Speech understanding also depends on noise, hearing and the voice, so C50 alone cannot establish intelligibility.
+C50 compares energy in the first 50 milliseconds with later energy. Early sound includes direct sound and early reflections. At 0 dB the two are equal. Old Right and Old/New C50 comparisons use the historical January 3 Old session, which cannot be remeasured or corrected; playback/calibration may have differed. Speech understanding also depends on noise, hearing and the voice, so C50 alone cannot establish intelligibility.
 
 T20 estimates reverberation time from part of the decay. The chart shows a band only when all ten measurements have positive T20 and an absolute fit correlation of at least 0.95. This screening does not guarantee an accurate fit. New L+R clarity and decay use REW measurements. Old L+R clarity and decay are unavailable.
 

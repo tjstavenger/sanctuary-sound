@@ -1,7 +1,7 @@
 // Run with Node.js: node tests/Test-Comparison.js
 const assert = require('node:assert/strict');
 const data = require('../webapp/comparison-data.json');
-const { chartSeries, chartScale, frequencyRanges, restrictFrequencyRange, frequencyTicks, sweepSummaryRows } = require('../webapp/comparison.js');
+const { chartSeries, chartScale, frequencyRanges, restrictFrequencyRange, frequencyTicks, sweepSummaryRows, chartGuide } = require('../webapp/comparison.js');
 
 const boundaryFixture = { x: [249, 250, 1000, 8000, 8001], series: [{ values: [1, 2, 3, 4, 5] }] };
 assert.deepEqual(restrictFrequencyRange(boundaryFixture, 'speech'), {
@@ -17,6 +17,10 @@ for (const row of sweepSummaryRows(data)) {
 }
 
 for (const speaker of ['L', 'R']) {
+  const labels = chartSeries(data, speaker, 'compare', 'spl').series.map(item => item.label);
+  assert.deepEqual(labels, ['Old · Jan 3, 2026 · measured', 'New · Dec 29, 2026 · measured']);
+  assert.equal(chartSeries(data, speaker, 'difference', 'spl').series[0].label,
+    'New (Dec 29, 2026) − Old (Jan 3, 2026)');
   for (const view of ['compare', 'old', 'new', 'difference']) {
     const full = chartSeries(data, speaker, view, 'spl');
     assert.deepEqual(restrictFrequencyRange(full, 'all'), full);
@@ -68,4 +72,7 @@ for (const speaker of ['L', 'R']) {
     }
   }
 }
+assert.match(chartGuide('spl', 'compare', 'R'), /historical.*cannot be remeasured or corrected/);
+assert.match(chartGuide('c50_db', 'old', 'R'), /C50 alone does not establish speech intelligibility/);
+assert.match(chartGuide('c50_db', 'old', 'R'), /Old Right is from that historical session/);
 console.log('Comparison calculations and missing-value checks passed.');

@@ -1,7 +1,10 @@
 # Combined speaker Stage 2 derived data
 
-The derived dataset contains predictions only for the historical January 3 Old
-session. The New L+R view uses direct December 29 REW measurements. See
+The derived dataset contains predicted L+R results only for the historical
+January 3, 2026 Old session. Its output `source` is `predicted`. The New L+R
+view uses direct December 29, 2026 REW measurements; its projection `source`
+is `measured`. These source labels describe different origins, not equivalent
+measurements. See
 [Stage 1 validation](COMBINED_STAGE_1_VALIDATION.md) for the Old prediction
 evidence.
 
