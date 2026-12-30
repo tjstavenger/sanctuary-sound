@@ -8,6 +8,12 @@ if ($html -notmatch 'name="speaker" value="L" checked' -or
     $html -notmatch 'id="floor-speaker"[^>]*>[\s\S]*?<option value="L" selected>Left</option>') {
     throw 'The chart and floor-plan defaults must use measured Left.'
 }
+if ($html -notmatch 'name="view" value="new" checked' -or
+    $html -notmatch 'id="range"[^>]*>[\s\S]*?<option value="speech" selected>' -or
+    $html -notmatch 'id="floor-session"[^>]*>[\s\S]*?<option value="new" selected>' -or
+    $html -notmatch 'id="floor-frequency"[^>]*>[\s\S]*?<option value="speech" selected>') {
+    throw 'The chart and floor-plan defaults must use New and the Speech range.'
+}
 if ($html -notmatch 'L\+R \(Old predicted.*New measured\)' -or
     $html -notmatch 'Old \(Jan 3, 2026\)' -or $html -notmatch 'New \(Dec 29, 2026\)') {
     throw 'Speaker labels must distinguish measured and predicted L+R and show session dates.'

@@ -1,6 +1,9 @@
 # Sanctuary Sound Explorer guide
 
 The explorer compares measurements from the old and new sanctuary systems. Start with the chart to see tonal balance, then use the floor plan to explore differences across seats.
+By default, the chart opens in New view with the Speech range, and the floor
+plan opens in New view with the Speech range. The Old data remains available,
+but it is historical and is not treated as a fresh or corrected measurement.
 
 ## Reading the chart
 
