@@ -4,8 +4,8 @@ const FLOOR_RESPONSE_SCALE_DB = 3;
 function floorGuide(metric, speaker = 'L', session = 'old') {
   const descriptions = {
     spl: 'Compare relative sound levels across locations.',
-    c50_db: 'Higher C50 means more early sound relative to late sound. C50 alone does not establish speech intelligibility.',
-    t20_s: 'Higher T20 means sound lingers longer.'
+    c50_db: 'Higher C50 means more early sound relative to late sound, but neither direction is inherently better. C50 alone does not establish speech intelligibility or overall sound quality.',
+    t20_s: 'Higher T20 means a longer decay estimate, not necessarily better or worse sound.'
   };
   const combined = speaker === 'LR'
     ? 'New L+R is measured directly on Dec 29, 2026. Old L+R is predicted from Jan 3, 2026 Left and Right measurements for identical mono input. Interference can change rapidly between seats.'
@@ -144,6 +144,23 @@ function floorScaleLabels({ low, median, high }, unit) {
   return { low: high === low ? '' : format(low), mid: format(median), high: high === low ? '' : format(high) };
 }
 
+function floorColorDirections(metric, session) {
+  const difference = session === 'difference';
+  if (metric === 'c50_db') return {
+    low: difference ? 'Lower C50 vs Old' : 'Lower C50',
+    mid: difference ? 'No change' : 'Median',
+    high: difference ? 'Higher C50 vs Old' : 'Higher C50',
+    explanation: 'Higher C50 means more early sound relative to later sound. Neither direction is inherently better; C50 alone does not establish speech intelligibility or overall sound quality.'
+  };
+  if (metric === 't20_s') return {
+    low: difference ? 'Shorter vs Old' : 'Shorter estimate',
+    mid: difference ? 'No change' : 'Median',
+    high: difference ? 'Longer vs Old' : 'Longer estimate',
+    explanation: 'Higher T20 means a longer decay estimate, not necessarily better or worse sound. T20 alone does not establish speech intelligibility or overall sound quality.'
+  };
+  return null;
+}
+
 function floorValueText(value, unit, session, median, low, high) {
   if (!Number.isFinite(value)) return 'Unavailable';
   let text = value.toFixed(1) + ' ' + unit;
@@ -192,21 +209,23 @@ function floorSeatingSamples(plan, speaker, valueAt, useSymmetry, isSeating) {
     .filter(p => isSeating(p.x, p.y));
 }
 
-function floorColor(value, low, high, median = (low + high) / 2) {
+function floorColor(value, low, high, median = (low + high) / 2, metric = 'spl') {
   if (value == null) return '#c7cfcc';
   value = Math.max(low, Math.min(high, value));
   const fraction = value === median || high === low ? 0.5 : value < median
     ? 0.5 * (value - low) / (median - low) : 0.5 + 0.5 * (value - median) / (high - median);
-  const stops = [[36, 89, 166], [49, 184, 198], [255, 224, 115], [242, 138, 56], [181, 31, 54]];
+  const stops = metric === 'c50_db' || metric === 't20_s'
+    ? [[33, 102, 172], [247, 247, 247], [178, 24, 43]]
+    : [[36, 89, 166], [49, 184, 198], [255, 224, 115], [242, 138, 56], [181, 31, 54]];
   const position = fraction * (stops.length - 1);
   const index = Math.min(Math.floor(position), stops.length - 2);
   const mix = position - index;
   return 'rgb(' + stops[index].map((v, i) => Math.round(v + (stops[index + 1][i] - v) * mix)).join(',') + ')';
 }
 
-function floorPointInk(value, low, high, median) {
+function floorPointInk(value, low, high, median, metric = 'spl') {
   if (value == null) return '#132d29';
-  const rgb = floorColor(value, low, high, median).match(/\d+/g).map(Number);
+  const rgb = floorColor(value, low, high, median, metric).match(/\d+/g).map(Number);
   const luminance = channels => channels.map(c => {
     const s = c / 255;
     return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
@@ -301,26 +320,35 @@ function renderFloor(plan, data, combined, bands) {
       : 'No valid values are available for seating locations 1–9; missing values are not treated as zero.' + summaryUnavailable + summarySource;
     const { low, high, median } = scale ?? { low: 0, high: 0, median: 0 };
     const hasScale = Boolean(scale);
-    const color = value => floorColor(value, low, high, median);
+    const directions = floorColorDirections(metric, session);
+    const color = value => floorColor(value, low, high, median, metric);
     get('floor-color-key').hidden = !hasScale;
+    get('floor-color-key').classList.toggle('metric-direction', Boolean(directions));
+    get('floor-color-meaning').hidden = !directions || !hasScale;
+    get('floor-color-meaning').textContent = directions?.explanation ?? '';
     if (hasScale) {
       const labels = floorScaleLabels(scale, unit);
       get('floor-key-low').textContent = labels.low;
       get('floor-key-mid').textContent = labels.mid;
       get('floor-key-high').textContent = labels.high;
+      get('floor-key-low-label').textContent = directions?.low ?? '';
+      get('floor-key-mid-label').textContent = directions?.mid ?? '';
+      get('floor-key-high-label').textContent = directions?.high ?? '';
     }
     get('floor-scale').textContent = hasScale
       ? session === 'difference'
         ? metric === 'spl' ? 'Response difference scale: fixed at +/-' + FLOOR_RESPONSE_SCALE_DB + ' dB; 0 dB is yellow, negative is blue and positive is red. Values outside this range are clipped.'
-          : unit === 'dB' ? 'Difference scale: negative dB is blue, 0 dB is yellow, positive dB is red.'
-          : 'Difference scale: negative ' + unit + ' is blue, zero is yellow, positive ' + unit + ' is red.'
+          : metric === 'c50_db' ? 'C50 difference scale: lower values are blue, zero is neutral, and higher values are red.'
+            : 'T20 difference scale: shorter estimates are blue, zero is neutral, and longer estimates are red.'
         : metric === 'spl' ? 'Response color scale: fixed at +/-' + FLOOR_RESPONSE_SCALE_DB + ' dB from the yellow median across response selections. Values outside this range are clipped.'
-          : unit === 'dB' ? 'Seating color scale: dB relative to the yellow median.'
-          : 'Selected seating scale: ' + low.toFixed(1) + ' to ' + high.toFixed(1) + ' ' + unit + ' (blue to red).'
+          : metric === 'c50_db' ? 'C50 color scale: blue marks lower values, neutral marks the median, and red marks higher values.'
+            : 'T20 color scale: blue marks shorter estimates, neutral marks the median, and red marks longer estimates.'
       : 'No values available for this selection.';
     if (scale) get('floor-guide-text').textContent += session === 'difference'
-      ? ' Yellow marks 0, blue marks negative differences and red marks positive differences.'
-      : ' Yellow marks the median for this selection. Colors show variation within the selection.';
+      ? metric === 'spl' ? ' Yellow marks 0, blue marks negative differences and red marks positive differences.'
+        : ' The neutral center marks no change; blue and red show opposite directions as described in the legend.'
+      : metric === 'spl' ? ' Yellow marks the median for this selection. Colors show variation within the selection.'
+        : ' The neutral center marks the median. Colors show lower-to-higher values, not better-to-worse sound.';
     if (metric === 'spl' && !band) get('floor-guide-text').textContent += ' Individual frequencies use 1/6-octave power averaging.';
     const points = get('floor-points'), body = get('floor-table').tBodies[0];
     points.replaceChildren();
@@ -398,7 +426,7 @@ function renderFloor(plan, data, combined, bands) {
       group.append((speaker === 'LR' && session === 'old') || session === 'difference'
         ? make('rect', { x: point.x - 25, y: point.y - 25, width: 50, height: 50, rx: 5, fill: color(value) })
         : make('circle', { cx: point.x, cy: point.y, r: 28, fill: color(value) }));
-      group.append(make('text', { x: point.x, y: point.y, fill: floorPointInk(value, low, high, median) }, point.number));
+      group.append(make('text', { x: point.x, y: point.y, fill: floorPointInk(value, low, high, median, metric) }, point.number));
       if (point.number === 10) {
         group.append(make('text', { x: point.x - 36, y: point.y + 7, class: 'floor-point-label', 'aria-hidden': 'true' },
           'Tech alcove · not seating'));
@@ -438,5 +466,5 @@ if (typeof document !== 'undefined') {
 }
 
 if (typeof module !== 'undefined' && module.exports) module.exports = {
-  floorValue, floorColor, floorGuide, floorMappingConfirmed, floorLocation, floorPrediction, floorMapValue, floorBounds, floorMedianScale, floorSeatingSummary, floorPointLabel, floorResponseScale, floorDifferenceScale, floorScaleLabels, floorValueText, floorHoverValueText, floorBandValue, floorSamples, floorSeatingSamples
+  floorValue, floorColor, floorColorDirections, floorPointInk, floorGuide, floorMappingConfirmed, floorLocation, floorPrediction, floorMapValue, floorBounds, floorMedianScale, floorSeatingSummary, floorPointLabel, floorResponseScale, floorDifferenceScale, floorScaleLabels, floorValueText, floorHoverValueText, floorBandValue, floorSamples, floorSeatingSamples
 };

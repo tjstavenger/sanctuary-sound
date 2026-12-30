@@ -299,8 +299,40 @@ display bins; they are not direct REW measurements or a fresh calculation
 from source samples. Only complete 1/3-octave bands from 200 Hz through 16 kHz
 are shown.
 
-Next recommended task: Stage 9 is optional and should begin only after this
-stage merges and the user approves its proposal.
+Stage 9 is completed below.
+
+## Review-remediation Stage 9 — Add metric-specific C50/T20 color cues
+
+After proposal approval, kept SPL floor-map colors and Old/New chart series
+colors unchanged. C50 and T20 floor-map colors now use a blue-neutral-red
+diverging ramp. Their legends identify lower/higher C50 and shorter/longer T20
+estimates; Difference labels identify direction relative to Old and mark zero
+as no change. Plain-language text describes what each direction means and
+states that neither direction is inherently better or worse. Numeric scale
+values, marker shapes, and keyboard point selection remain available.
+
+Files changed: `webapp/floor.js`, `webapp/index.html`, `webapp/styles.css`,
+`tests/Test-MedianScale.js`, `tests/Test-ChartGuides.js`,
+`docs/COMPARISON_WEBSITE.md`, `docs/EXPLORER_GUIDE.md`, and this file.
+
+Validation:
+
+- `tests/Test-PagesBuild.ps1`: passed deterministic builds, publication-link,
+  and source-file checks.
+- Browser checks verified C50/T20 session and Difference labels, the neutral
+  Difference center, explanatory limitations, unchanged SPL colors, and
+  keyboard activation of a floor point. At 375 px and 1280 px, no horizontal
+  overflow was observed; no browser errors occurred.
+- Metric marker text contrast was checked at the blue, neutral, and red palette
+  stops: 5.90:1, 13.66:1, and 6.87:1, respectively.
+- Metric point-label contrast assertions and focused color/guide test cases
+  were added, but the standalone JavaScript tests could not run because
+  Node.js is unavailable.
+- `git diff --check`: passed.
+
+Known limitations: color-direction cues do not express preference or
+intelligibility. The UI retains text and numeric labels as non-color cues; a
+dedicated color-vision simulation tool was not available in this environment.
 
 ## Current project context
 

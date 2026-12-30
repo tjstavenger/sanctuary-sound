@@ -211,9 +211,17 @@ opposite side of the room. Over the seating areas, estimated mode reports the
 inverse-distance estimate at the pointer position. Outside the sample hull it
 is labeled extrapolated. Mirrored markers and L+R predictions retain their
 distinct labels. Readouts show the selected metric's value. Each selection
-has its own color scale. The rendered surface uses 10-pixel cells, so the
-continuous pointer estimate may differ slightly from the cell color. In
-measured-points mode only markers have readouts.
+has its own color scale. SPL keeps its blue-cyan-yellow-orange-red scale. C50
+and T20 use a blue-neutral-red diverging scale with metric-specific endpoint
+labels: lower/higher C50, or shorter/longer T20 estimates. Difference maps
+label the endpoints relative to Old and center the scale on no change. C50
+direction describes early sound relative to later sound; T20 direction
+describes decay duration. Neither direction is inherently better or worse,
+and color does not establish sound quality or intelligibility. Numeric values
+and marker shapes remain visible, so color is not the only cue. The rendered
+surface uses 10-pixel cells, so the continuous pointer estimate may differ
+slightly from the cell color. In measured-points mode only markers have
+readouts.
 
 ## Local checks
 
@@ -234,10 +242,13 @@ that the exact same equipment was used. The numbered matches are therefore
 confirmed for cross-session floor-map differences. Difference maps are enabled
 when the complete mapping loads.
 
-Floor-map Difference views use a symmetric scale centered on zero. Yellow
-marks no difference, blue marks negative differences and red marks positive
-differences. Session and individual-frequency maps retain their selection-
-specific median-relative scales.
+Floor-map Difference views use a symmetric scale centered on zero. SPL uses
+yellow for no difference, blue for negative differences and red for positive
+differences. C50 and T20 use a neutral center with blue/red opposite-direction
+cues; their labels specify lower/higher C50 or shorter/longer T20 estimates
+relative to Old. Session C50/T20 maps center on the selected median, while
+SPL maps retain their established yellow-centered scale. These colors show
+measurement direction only, not whether one result is preferable.
 
 For a reviewed mapping, set `placement_status` and
 `physical_mapping.status` to `confirmed` in floor-locations.json, record
