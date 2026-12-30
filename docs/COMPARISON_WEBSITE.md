@@ -24,6 +24,15 @@ reference itself remains the equal-weight session mean of the individual
 500–2,000 Hz sample means from the processed dataset. Chart bins are display
 summaries, not raw measurements or a claim of equivalence to REW smoothing.
 
+The Location selector defaults to All locations (average). Left and Right
+averages retain the ten-location calculation above. Selecting 1–10 displays
+that individual measurement, binned directly from its unsmoothed REW export
+with the same session reference and log-frequency method. Difference at a
+numbered location is New minus Old for that same physical measurement point;
+the project owner has confirmed that points 1–10 match between sessions.
+Individual C50 and T20 curves are not shown; those controls continue to show
+the ten-location summary.
+
 ## Compact frequency summary
 
 The optional 1/3-octave table is a compact roll-up of the chart's 180
@@ -59,8 +68,8 @@ subtracted after summation. Each display bin applies the same log-frequency
 weighted power mean to the resulting response, and each session summary gives
 available locations equal weight. A cancellation at one source frequency
 contributes zero power; a bin is unavailable only when its total power is
-zero. Old and New can also show one location within that session. Location
-numbers do not establish physical matches across sessions.
+zero. Old and New can also show one location; Difference compares that same
+confirmed physical location across sessions.
 
 For the historical old prediction, the public projection includes only pairs marked passed with confirmed
 physical reference evidence and an approved frequency range. Only complete

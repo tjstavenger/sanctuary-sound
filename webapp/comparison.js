@@ -177,17 +177,20 @@ function chartHoverLines(x, series, index, unit) {
   })];
 }
 
-function chartSeries(data, speaker, view, metric) {
+function chartSeries(data, speaker, view, metric, location = 'all') {
   const values = session => metric === 'spl'
-    ? data.sessions[session][speaker].spl
+    ? location === 'all'
+      ? data.sessions[session][speaker].spl
+      : data.sessions[session][speaker].locations.find(item => item.number === Number(location)).spl
     : data.sessions[session][speaker].bands.map(band => band[metric]);
   const x = metric === 'spl' ? data.frequency_hz : data.sessions.old[speaker].bands.map(band => band.hz);
   const old = values('old'), fresh = values('new');
+  const locationLabel = location === 'all' ? '' : ` · Location ${location}`;
   const series = [];
-  if (view === 'compare' || view === 'old') series.push({ key: 'old', label: 'Old · Jan 3, 2026 · measured', values: old });
-  if (view === 'compare' || view === 'new') series.push({ key: 'new', label: 'New · Dec 29, 2026 · measured', values: fresh });
+  if (view === 'compare' || view === 'old') series.push({ key: 'old', label: `Old · Jan 3, 2026 · measured${locationLabel}`, values: old });
+  if (view === 'compare' || view === 'new') series.push({ key: 'new', label: `New · Dec 29, 2026 · measured${locationLabel}`, values: fresh });
   if (view === 'difference') series.push({
-    key: 'difference', label: 'New (Dec 29, 2026) − Old (Jan 3, 2026)',
+    key: 'difference', label: `New (Dec 29, 2026) − Old (Jan 3, 2026)${locationLabel}`,
     values: fresh.map((value, i) => value == null || old[i] == null ? null : value - old[i])
   });
   return { x, series };
@@ -263,7 +266,7 @@ function renderComparison(data, combined) {
   const tooltip = createValueTooltip();
   const metricControl = document.querySelector('#metric');
   const rangeControl = document.querySelector('#range');
-  const locationControl = document.querySelector('#combined-location');
+  const locationControl = document.querySelector('#chart-location');
   const ns = 'http://www.w3.org/2000/svg';
   function element(tag, attrs, content) {
     const node = document.createElementNS(ns, tag);
@@ -290,25 +293,35 @@ function renderComparison(data, combined) {
     const rangeSummary = document.querySelector('#range-summary');
     rangeSummary.hidden = metric !== 'spl';
     const predicted = speaker === 'LR';
-    const individual = predicted && metric === 'spl' && (view === 'old' || view === 'new');
-    document.querySelector('#location-control').hidden = !individual;
-    if (!individual) locationControl.value = 'all';
+    document.querySelector('#location-control').hidden = metric !== 'spl';
     for (const option of locationControl.options) {
-      option.disabled = option.value !== 'all' && !combined.pairs.some(pair =>
-        pair.session === view && String(pair.location_id) === option.value);
+      if (option.value === 'all') {
+        option.disabled = false;
+        continue;
+      }
+      const available = session => combined.pairs.some(pair =>
+        pair.session === session && String(pair.location_id) === option.value);
+      option.disabled = speaker === 'LR'
+        ? view === 'old' ? !available('old')
+          : view === 'new' ? !available('new')
+            : !available('old') || !available('new')
+        : false;
     }
-    if (individual && locationControl.selectedOptions[0]?.disabled) locationControl.value = 'all';
-    const result = predicted && metric === 'spl' ? combinedSeries(combined, view, locationControl.value) : chartSeries(data, speaker, view, metric);
+    if (locationControl.selectedOptions[0]?.disabled) locationControl.value = 'all';
+    const selectedLocation = metric === 'spl' ? locationControl.value : 'all';
+    const result = predicted && metric === 'spl'
+      ? combinedSeries(combined, view, selectedLocation)
+      : chartSeries(data, speaker, view, metric, selectedLocation);
     const { x, series } = restrictFrequencyRange(result, range);
     if (metric === 'spl') {
       let summaryRows;
       if (view === 'difference') {
         const oldResult = predicted
-          ? combinedSeries(combined, 'old')
-          : chartSeries(data, speaker, 'old', metric);
+          ? combinedSeries(combined, 'old', selectedLocation)
+          : chartSeries(data, speaker, 'old', metric, selectedLocation);
         const newResult = predicted
-          ? combinedSeries(combined, 'new')
-          : chartSeries(data, speaker, 'new', metric);
+          ? combinedSeries(combined, 'new', selectedLocation)
+          : chartSeries(data, speaker, 'new', metric, selectedLocation);
         const oldSummary = frequencySummaryRows(oldResult.x, oldResult.series, range);
         const newSummary = frequencySummaryRows(newResult.x, newResult.series, range);
         const availableDifference = frequencyBandCoverage(result.x, result.series, range);
@@ -335,8 +348,9 @@ function renderComparison(data, combined) {
     const sx = value => left + Math.log(value / xMin) / Math.log(xMax / xMin) * (right - left);
     const sy = value => bottom - (value - low) / (high - low) * (bottom - top);
     const svg = element('svg', { viewBox: `0 0 ${width} ${height}`, role: 'group', 'aria-labelledby': 'svg-title svg-desc' });
-    svg.append(element('title', { id: 'svg-title' }, `${metrics[metric].label}, ${predicted ? 'L+R' : speaker === 'L' ? 'left speaker' : 'right speaker'}`));
-    svg.append(element('desc', { id: 'svg-desc' }, `Session summaries by frequency. Frequency-band summaries and chart-bin values are available in tables below. ${gapGuide(metric)}`));
+    const locationDescription = selectedLocation === 'all' ? 'All 10 locations, averaged' : `Location ${selectedLocation}`;
+    svg.append(element('title', { id: 'svg-title' }, `${metrics[metric].label}, ${predicted ? 'L+R' : speaker === 'L' ? 'left speaker' : 'right speaker'}, ${locationDescription}`));
+    svg.append(element('desc', { id: 'svg-desc' }, `${selectedLocation === 'all' ? 'Ten-location averages' : `Individual measurement at location ${selectedLocation}`} by frequency. Frequency-band summaries and chart-bin values are available in tables below. ${gapGuide(metric)}`));
     yTicks.forEach(value => {
       const y = sy(value);
       svg.append(element('line', { x1: left, x2: right, y1: y, y2: y, class: 'grid' }));
@@ -409,11 +423,16 @@ function renderComparison(data, combined) {
       svg.append(cursor, hit);
     }
     chart.replaceChildren(svg);
-    document.querySelector('#chart-guide-text').textContent = predicted ? (metric === 'spl'
+    const locationGuide = metric === 'spl'
+      ? selectedLocation === 'all'
+        ? ' The average represents the ten locations. Select a numbered location to view its individual response.'
+        : ` Location ${selectedLocation} shows one measurement, smoothed directly from its raw REW export into the chart's display bins. The Old and New numbered points are confirmed to be the same physical location.`
+      : '';
+    document.querySelector('#chart-guide-text').textContent = (predicted ? (metric === 'spl'
       ? 'New L+R was measured directly on Dec 29, 2026. Old L+R is predicted from Jan 3, 2026 Left and Right measurements for identical mono input. The historical Old session cannot be remeasured or corrected; playback/calibration may have differed, so cross-session results do not establish absolute loudness.' +
         (view === 'difference' ? ` ${differenceGuide(metric)} ` : ' ') + gapGuide(metric)
       : combinedMetricGuide(metric, view))
-      : chartGuide(metric, view, speaker);
+      : chartGuide(metric, view, speaker)) + locationGuide;
     const legend = document.querySelector('#legend');
     legend.replaceChildren(...series.map(item => {
       const label = document.createElement('span');
@@ -457,7 +476,7 @@ if (typeof document !== 'undefined') {
     return response.json();
   });
   Promise.all([load('comparison-data.json'), load('combined-data.json').catch(() => null)]).then(([data, combined]) => {
-    if (data.schema_version !== 1) throw new Error('Unsupported data');
+    if (data.schema_version !== 2) throw new Error('Unsupported data');
     if (!combined || combined.schema_version !== 1 || !Array.isArray(combined.pairs) ||
       combined.frequency_hz.length !== data.frequency_hz.length ||
       combined.frequency_hz.some((hz, i) => Math.abs(hz - data.frequency_hz[i]) > 1e-7)) {

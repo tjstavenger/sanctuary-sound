@@ -4,7 +4,7 @@ $source = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot '../data/proc
 $chart = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot '../webapp/comparison-data.json') | ConvertFrom-Json
 Add-Type -Path @((Join-Path $PSScriptRoot '../processing/ComparisonBins.cs'), (Join-Path $PSScriptRoot '../processing/LogFrequencyAveraging.cs'))
 $bins = [SanctuaryComparisonBins]::new([double[]]$source.frequency_hz, 180, 150)
-if ($chart.schema_version -ne 1 -or $chart.frequency_hz.Count -ne 180) { throw 'Invalid chart schema.' }
+if ($chart.schema_version -ne 2 -or $chart.frequency_hz.Count -ne 180) { throw 'Invalid chart schema.' }
 if ([math]::Abs($bins.LowHz - 150) -gt 1e-10 -or
     [math]::Abs($chart.frequency_hz[0] - $bins.Centers[0]) -gt 1e-10 -or
     [math]::Abs($chart.frequency_hz[179] - $bins.Centers[179]) -gt 1e-8 -or
@@ -16,7 +16,18 @@ foreach ($session in @('old', 'new')) {
     foreach ($speaker in $(if ($session -eq 'new') { @('L', 'R', 'LR') } else { @('L', 'R') })) {
         $measurements = @($source.measurements | Where-Object { $_.session -eq $session -and $_.speaker -eq $speaker })
         $group = $chart.sessions.$session.$speaker
-        if ($measurements.Count -ne 10 -or $group.count -ne 10 -or $group.spl.Count -ne 180) { throw 'Invalid group.' }
+        if ($measurements.Count -ne 10 -or $group.count -ne 10 -or $group.spl.Count -ne 180 -or
+            $group.locations.Count -ne 10) { throw 'Invalid group.' }
+        foreach ($measurement in $measurements) {
+            $location = @($group.locations | Where-Object { $_.number -eq $measurement.number })
+            if ($location.Count -ne 1 -or $location[0].spl.Count -ne 180) { throw 'Invalid location curve.' }
+            $expected = $bins.Average([double[]]$measurement.spl_db, [double]$source.session_reference_db.$session)
+            for ($bin = 0; $bin -lt 180; $bin++) {
+                if ([math]::Abs($location[0].spl[$bin] - $expected[$bin]) -gt 0.00051) {
+                    throw "Individual curve mismatch: $session $speaker location $($measurement.number) bin $bin"
+                }
+            }
+        }
         $spreads = @(foreach ($measurement in $measurements) {
             $curve = $bins.Average([double[]]$measurement.spl_db, [double]$source.session_reference_db.$session)
             # Independent variance identity, E[x²] - E[x]².
@@ -28,16 +39,10 @@ foreach ($session in @('old', 'new')) {
         foreach ($pair in @(@('mean_db', 'Average'), @('min_db', 'Minimum'), @('max_db', 'Maximum'))) {
             if ([math]::Abs($group.sweep_spread.($pair[0]) - $stats.($pair[1])) -gt 0.00051) { throw "Sweep spread mismatch: $session $speaker" }
         }
-        foreach ($bin in @(0, 90, 179)) {
-            $start = $bins.LowerEdges[$bin]
-            $end = $bins.UpperEdges[$bin]
+        for ($bin = 0; $bin -lt 180; $bin++) {
             $sum = 0.0
-            foreach ($measurement in $measurements) {
-                $mean = [LogFrequencyAveraging]::Mean([double[]]$source.frequency_hz,
-                    [double[]]$measurement.spl_db, $start, $end,
-                    [double]$source.session_reference_db.$session, $bins.LowHz)
-                if ($null -eq $mean) { throw "Missing weighted bin: $session $speaker $bin" }
-                $sum += $mean
+            foreach ($location in $group.locations) {
+                $sum += $location.spl[$bin]
             }
             if ([math]::Abs($group.spl[$bin] - $sum / 10) -gt 0.00051) { throw "SPL mismatch: $session $speaker $bin" }
         }

@@ -41,8 +41,8 @@
           <option value="treble">Treble</option>
           <option value="speech" selected>Speech (250 Hz–8 kHz)</option>
         </select></label>
-        <label class="metric" id="location-control" hidden>Location <select id="combined-location">
-          <option value="all">Session summary</option>
+        <label class="metric" id="location-control">Location <select id="chart-location">
+          <option value="all" selected>All locations (average)</option>
           <option value="1">1</option><option value="2">2</option><option value="3">3</option>
           <option value="4">4</option><option value="5">5</option><option value="6">6</option>
           <option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
@@ -60,7 +60,7 @@
       <p id="chart-guide-text" class="chart-description" aria-live="polite"></p><p class="learn-link"><a href="https://github.com/tjstavenger/sanctuary-sound/blob/main/docs/EXPLORER_GUIDE.md#reading-the-chart">Learn about the chart</a></p>
       <details id="frequency-summary-details">
         <summary>View frequency response in 1/3-octave bands</summary>
-        <p>These are compact summaries of the chart bins for the selected view and range. A band is unavailable if any overlapping chart bin is unavailable.</p>
+        <p>These are compact summaries of the chart bins for the selected view, location, and range. A band is unavailable if any overlapping chart bin is unavailable.</p>
         <div class="table-wrap frequency-summary-wrap"><table id="frequency-summary-table"><caption>Log-frequency weighted summary of chart bins</caption><thead></thead><tbody></tbody></table></div>
       </details>
       <details id="table-details"><summary>View chart-bin values (technical detail)</summary><div class="table-wrap"><table id="values"><caption>Values shown in the chart</caption><thead></thead><tbody></tbody></table></div></details>
