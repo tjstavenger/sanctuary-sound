@@ -197,8 +197,42 @@ method and remain subject to the documented normalization, measurement, and
 metric limitations. A span summarizes the selected sample only; it does not
 establish sound quality or intelligibility.
 
-Next recommended task: after this PR is merged and the user approves, consider
-Stage 6, `ux/clarify-floor-map-semantics`.
+## Review-remediation Stage 6 — Clarify floor-map semantics
+
+Added a visible inline key that identifies measured circles, calculated or
+difference squares, and outlined dashed mirrored diamonds. The symmetry
+explanation now states that mirrored values come from the opposite speaker's
+same-numbered measurement reflected across the plan centerline, not from a
+measurement on the opposite side of the room. Point 10 is labeled on the map
+and in its accessible readout as the Tech alcove area and a non-seating
+location; guidance states it is excluded from seating-area colors and the
+seat-to-seat summary. Existing keyboard selection for numbered measurements
+is preserved.
+
+Files changed: `webapp/index.html`, `webapp/floor.js`,
+`webapp/styles.css`, `tests/Test-SymmetricHeatmap.js`,
+`tests/Test-SeatingScale.js`, `docs/COMPARISON_WEBSITE.md`,
+`docs/EXPLORER_GUIDE.md`, and this file.
+
+Validation:
+
+- `tests/Test-FloorData.ps1` and `tests/Test-PagesBuild.ps1`: passed.
+- Browser checks verified marker-key text, mirrored-source guidance, double
+  mirrored outlines, measured circles, calculated/difference squares, keyboard
+  activation and the Point 10 accessible label.
+- Desktop (1280 px) and mobile (375 px) previews had no horizontal overflow;
+  the marker key wraps on mobile. The map was visually checked at both sizes.
+- `git diff --check`: passed.
+- Node-based JavaScript tests could not run because Node.js is unavailable;
+  focused assertions were added to the existing test files and the equivalent
+  UI states were exercised in the browser.
+
+Known limitations: mirrored values remain symmetry-assisted estimates and
+depend on unverified acoustic symmetry; this stage clarifies their meaning
+without changing estimate eligibility or calculations.
+
+Next recommended task: after this PR is merged and the user approves, Stage 7,
+`fix/explorer-layout-and-sizing`.
 
 ## Current project context
 

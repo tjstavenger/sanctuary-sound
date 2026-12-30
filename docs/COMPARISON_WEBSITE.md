@@ -167,7 +167,9 @@ never treated as zero. Point 10, near the Tech alcove, is not a seating
 location and is excluded.
 
 The calculation reads the selected point values directly and does not include
-mirrored or interpolated estimates. Old L+R SPL is a calculated prediction;
+mirrored or interpolated estimates. Point 10 is the separate measurement near
+the Tech alcove, not a seating location, and is excluded from both seating-area
+scales and the seat-to-seat range. Old L+R SPL is a calculated prediction;
 New L+R SPL is measured directly. L+R difference values compare the measured
 New response with the predicted Old response. Difference selections use New
 minus Old at confirmed matching locations. SPL range values are normalized
@@ -177,13 +179,18 @@ Relative response is not absolute playback loudness. A small span does not
 establish sound quality or speech intelligibility; C50 and T20 also have the
 limitations described above.
 
-The floor plan shows the value at a numbered marker first. Over the seating
-areas, estimated mode reports the inverse-distance estimate at the pointer
-position. Outside the sample hull it is labeled extrapolated. Mirrored markers
-and L+R predictions retain their distinct labels. Readouts show the selected
-metric's value. Each selection has its own color scale. The rendered
-surface uses 10-pixel cells, so the continuous pointer estimate may differ
-slightly from the cell color. In measured-points mode only markers have readouts.
+The floor plan shows the value at a numbered marker first. Circles identify
+measured values; squares identify calculated predictions or differences; and
+outlined dashed diamonds identify mirrored estimates. A mirrored estimate
+uses the opposite speaker's value from the same numbered measurement point,
+reflected across the plan centerline; it is not a measurement from the
+opposite side of the room. Over the seating areas, estimated mode reports the
+inverse-distance estimate at the pointer position. Outside the sample hull it
+is labeled extrapolated. Mirrored markers and L+R predictions retain their
+distinct labels. Readouts show the selected metric's value. Each selection
+has its own color scale. The rendered surface uses 10-pixel cells, so the
+continuous pointer estimate may differ slightly from the cell color. In
+measured-points mode only markers have readouts.
 
 ## Local checks
 

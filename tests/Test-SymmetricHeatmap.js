@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const { floorSamples, floorMapValue } = require('../webapp/floor.js');
+const { floorSamples, floorMapValue, floorPointLabel } = require('../webapp/floor.js');
 const read = path => JSON.parse(fs.readFileSync(path, 'utf8').replace(/^\uFEFF/, ''));
 const plan = read('webapp/floor-locations.json');
 const data = read('webapp/floor-data.json');
@@ -34,4 +34,10 @@ assert.equal(JSON.stringify({ plan, data }), original);
 const html = fs.readFileSync('webapp/index.html', 'utf8');
 assert.match(html, /type="checkbox" id="floor-symmetry"(?![^>]*checked)/);
 assert.match(html, /id="floor-mirrored-points"/);
+assert.match(html, /Measured value \(circle\)/);
+assert.match(html, /Calculated value or difference \(square\)/);
+assert.match(html, /Mirrored estimate \(outlined dashed diamond\)/);
+assert.match(html, /opposite speaker's value from the same numbered measurement point/);
+assert.match(html, /not represent measurements from the opposite side of the room/);
+assert.equal(floorPointLabel(10), 'Point 10 · Tech alcove area (not a seating location)');
 console.log('Symmetric heatmap checks passed.');

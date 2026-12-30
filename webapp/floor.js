@@ -119,6 +119,10 @@ function floorSeatingSummary(points, valueAt) {
   };
 }
 
+function floorPointLabel(number) {
+  return number === 10 ? 'Point 10 · Tech alcove area (not a seating location)' : 'Point ' + number;
+}
+
 function floorResponseScale(values) {
   const scale = floorMedianScale(values);
   return scale ? { ...scale, low: scale.median - FLOOR_RESPONSE_SCALE_DB, high: scale.median + FLOOR_RESPONSE_SCALE_DB } : null;
@@ -332,8 +336,8 @@ function renderFloor(plan, data, combined, bands) {
     hoverAt = point => floorHoverResult(markers, samples, hull, point.x, point.y,
       isSeating(point.x, point.y), estimated);
     hoverLines = result => {
-      const label = result.source === 'point' ? `Point ${result.number} · ${session === 'difference' ? 'Calculated difference' : speaker === 'LR' && session === 'old' ? 'Calculated prediction' : metric === 'spl' && !band ? 'Measured, 1/6-octave average' : 'Measured'}`
-        : result.source === 'mirrored' ? `Mirrored estimate · point ${result.number} (${result.speaker})`
+      const label = result.source === 'point' ? `${floorPointLabel(result.number)} · ${session === 'difference' ? 'Calculated difference' : speaker === 'LR' && session === 'old' ? 'Calculated prediction' : metric === 'spl' && !band ? 'Measured, 1/6-octave average' : 'Measured'}`
+        : result.source === 'mirrored' ? `Mirrored estimate · ${floorPointLabel(result.number)} (${result.speaker})`
         : result.source === 'extrapolated' ? 'Extrapolated estimate · outside sample boundary' : 'Estimated between points';
       const context = result.source === 'estimated' || result.source === 'extrapolated'
         ? (speaker === 'LR' && session === 'old' ? ' · L+R prediction' : '') + (symmetry ? ' · includes symmetry' : '') : '';
@@ -346,9 +350,12 @@ function renderFloor(plan, data, combined, bands) {
     get('floor-estimate-note').hidden = !estimated;
     if (estimated) {
       for (const p of samples.filter(p => p.source === 'mirrored')) {
-        const marker = make('path', { d: `M ${p.x} ${p.y - 22} l 22 22 -22 22 -22 -22 Z`,
-          fill: color(p.value), stroke: '#132d29', 'stroke-width': 4, 'stroke-dasharray': '5 3' });
-        marker.append(make('title', {}, `Mirrored estimate from point ${p.number} (${p.speaker}): ${p.value.toFixed(1)} ${unit}`));
+        const marker = make('g', {});
+        const path = `M ${p.x} ${p.y - 22} l 22 22 -22 22 -22 -22 Z`;
+        marker.append(make('path', { d: path, fill: color(p.value), stroke: '#fff', 'stroke-width': 10, 'stroke-dasharray': '7 3' }));
+        const outline = make('path', { d: path, fill: color(p.value), stroke: '#132d29', 'stroke-width': 4, 'stroke-dasharray': '5 3' });
+        outline.append(make('title', {}, `Mirrored estimate from point ${p.number} (${p.speaker}): ${p.value.toFixed(1)} ${unit}`));
+        marker.append(outline);
         mirroredPoints.append(marker);
         const row = document.createElement('tr');
         [`Mirrored from ${p.number} (${p.speaker})`, p.value.toFixed(1) + ' ' + unit].forEach(v => {
@@ -379,7 +386,7 @@ function renderFloor(plan, data, combined, bands) {
     }
     const kind = (session === 'difference' ? 'Calculated difference' : speaker === 'LR' && session === 'old' ? 'Calculated prediction' : 'Measured value') +
       (band ? ' · band average' : metric === 'spl' ? ' · 1/6-octave average' : '');
-    const describe = (number, value) => 'Point ' + number + ' · ' + kind + ' · ' +
+    const describe = (number, value) => floorPointLabel(number) + ' · ' + kind + ' · ' +
       floorValueText(value, unit, session, scale?.median, scale?.low, scale?.high);
     const updateSelection = () => {
       get('floor-selection').textContent = selected == null ? 'Select a numbered point.' : describe(selected, valueAt(selected, session));
@@ -392,6 +399,10 @@ function renderFloor(plan, data, combined, bands) {
         ? make('rect', { x: point.x - 25, y: point.y - 25, width: 50, height: 50, rx: 5, fill: color(value) })
         : make('circle', { cx: point.x, cy: point.y, r: 28, fill: color(value) }));
       group.append(make('text', { x: point.x, y: point.y, fill: floorPointInk(value, low, high, median) }, point.number));
+      if (point.number === 10) {
+        group.append(make('text', { x: point.x - 36, y: point.y + 7, class: 'floor-point-label', 'aria-hidden': 'true' },
+          'Tech alcove · not seating'));
+      }
       const choose = () => { selected = point.number; updateSelection(); };
       group.addEventListener('click', choose);
       group.addEventListener('focus', () => {
@@ -405,7 +416,7 @@ function renderFloor(plan, data, combined, bands) {
       });
       points.append(group);
       const row = document.createElement('tr');
-      [point.number, value == null ? 'Unavailable' : value.toFixed(1) + ' ' + unit].forEach(v => {
+      [floorPointLabel(point.number), value == null ? 'Unavailable' : value.toFixed(1) + ' ' + unit].forEach(v => {
         const cell = document.createElement('td'); cell.textContent = v; row.append(cell);
       });
       body.append(row);
@@ -427,5 +438,5 @@ if (typeof document !== 'undefined') {
 }
 
 if (typeof module !== 'undefined' && module.exports) module.exports = {
-  floorValue, floorColor, floorGuide, floorMappingConfirmed, floorLocation, floorPrediction, floorMapValue, floorBounds, floorMedianScale, floorSeatingSummary, floorResponseScale, floorDifferenceScale, floorScaleLabels, floorValueText, floorHoverValueText, floorBandValue, floorSamples, floorSeatingSamples
+  floorValue, floorColor, floorGuide, floorMappingConfirmed, floorLocation, floorPrediction, floorMapValue, floorBounds, floorMedianScale, floorSeatingSummary, floorPointLabel, floorResponseScale, floorDifferenceScale, floorScaleLabels, floorValueText, floorHoverValueText, floorBandValue, floorSamples, floorSeatingSamples
 };
