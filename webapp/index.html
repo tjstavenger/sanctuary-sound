@@ -58,9 +58,14 @@
       <p class="hover-hint">Hover or tap the chart for values. With a keyboard, focus the chart and use the arrow keys.</p>
 
       <p id="chart-guide-text" class="chart-description" aria-live="polite"></p><p class="learn-link"><a href="https://github.com/tjstavenger/sanctuary-sound/blob/main/docs/EXPLORER_GUIDE.md#reading-the-chart">Learn about the chart</a></p>
-      <details id="table-details"><summary>View chart values as a table</summary><div class="table-wrap"><table id="values"><caption>Values shown in the chart</caption><thead></thead><tbody></tbody></table></div></details>
+      <details id="frequency-summary-details">
+        <summary>View frequency response in 1/3-octave bands</summary>
+        <p>These are compact summaries of the chart bins for the selected view and range. A band is unavailable if any overlapping chart bin is unavailable.</p>
+        <div class="table-wrap frequency-summary-wrap"><table id="frequency-summary-table"><caption>Log-frequency weighted summary of chart bins</caption><thead></thead><tbody></tbody></table></div>
+      </details>
+      <details id="table-details"><summary>View chart-bin values (technical detail)</summary><div class="table-wrap"><table id="values"><caption>Values shown in the chart</caption><thead></thead><tbody></tbody></table></div></details>
       <details id="sweep-details"><summary>How much does each sweep vary across frequency?</summary>
-        <p>Spread describes variation across frequencies within each sweep.</p>
+        <p>Within-sweep spread measures how much the normalized response level varies from frequency to frequency within one measurement sweep. Each session and speaker row summarizes the ten individual measurement locations with a mean and min–max range; it does not describe differences from seat to seat. A broad tonal tilt affects spread, but this number does not say whether that tonal balance is desirable, so lower spread is not automatically better.</p>
         <div class="table-wrap"><table id="sweep-table"><caption>Within-sweep spread in dB</caption><thead><tr><th scope="col">Speaker</th><th scope="col">Old mean (range)</th><th scope="col">New mean (range)</th><th scope="col">New − old mean</th></tr></thead><tbody></tbody></table></div>
         <p class="learn-link"><a href="https://github.com/tjstavenger/sanctuary-sound/blob/main/docs/COMPARISON_WEBSITE.md#within-sweep-spread">How spread is calculated</a></p>
       </details>

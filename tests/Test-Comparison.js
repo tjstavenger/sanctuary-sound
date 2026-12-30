@@ -3,10 +3,37 @@ const assert = require('node:assert/strict');
 const data = require('../webapp/comparison-data.json');
 const {
   chartSeries, chartScale, frequencyRanges, restrictFrequencyRange, frequencyTicks,
-  sweepSummaryRows, chartGuide, differenceGuide, gapGuide, metricAvailabilityGuide,
+  frequencySummaryRows, sweepSummaryRows, chartGuide, differenceGuide, gapGuide, metricAvailabilityGuide,
   combinedMetricGuide, formatFrequency,
   frequencyRangeDescription, zeroReferenceLabel
 } = require('../webapp/comparison.js');
+
+const bandRatio = Math.pow(2, 1 / 6);
+const bandLow = 1000 / bandRatio;
+const weightedBand = frequencySummaryRows([
+  bandLow * Math.sqrt(bandRatio),
+  bandLow * Math.pow(bandRatio, 1.5)
+], [{ values: [0, 10] }]);
+assert.equal(weightedBand.length, 1);
+assert.equal(weightedBand[0].label, '1 kHz');
+assert.ok(Math.abs(weightedBand[0].values[0] - 10 * Math.log10(5.5)) < 1e-10);
+
+const chartBins = Array.from({ length: 180 }, (_, i) =>
+  150 * Math.pow(20000 / 150, (i + 0.5) / 180));
+const flatSummary = frequencySummaryRows(chartBins, [{ values: chartBins.map(() => 4) }]);
+assert.equal(flatSummary.length, 20);
+assert.equal(flatSummary[0].label, '200 Hz');
+assert.equal(flatSummary.at(-1).label, '16 kHz');
+assert.ok(flatSummary.every(row => Math.abs(row.values[0] - 4) < 1e-10));
+assert.deepEqual(frequencySummaryRows(chartBins, [{ values: chartBins.map(() => 4) }], 'bass')
+  .map(row => row.label), ['200 Hz']);
+const missingBin = chartBins.findIndex(hz =>
+  hz >= 1000 / bandRatio && hz <= 1000 * bandRatio);
+const withMissingBin = chartBins.map(() => 4);
+withMissingBin[missingBin] = null;
+const missingSummary = frequencySummaryRows(chartBins, [{ values: withMissingBin }]);
+assert.equal(missingSummary.find(row => row.label === '1 kHz').values[0], null);
+assert.ok(Math.abs(missingSummary.find(row => row.label === '2 kHz').values[0] - 4) < 1e-10);
 
 const boundaryFixture = { x: [249, 250, 1000, 8000, 8001], series: [{ values: [1, 2, 3, 4, 5] }] };
 assert.deepEqual(restrictFrequencyRange(boundaryFixture, 'speech'), {

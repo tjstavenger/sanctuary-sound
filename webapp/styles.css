@@ -51,6 +51,9 @@ a { color: #245b53; text-underline-offset: 3px; }
 table { border-collapse: collapse; width: 100%; font-size: .9rem; }
 th, td { padding: 6px 10px; border-bottom: 1px solid #dce5e1; text-align: right; }
 caption { text-align: left; padding: 8px; }
+#frequency-summary-table th:first-child, #frequency-summary-table td:first-child { text-align: left; white-space: nowrap; }
+.frequency-summary-wrap table { min-width: 540px; }
+.frequency-summary-wrap { max-height: 280px; }
 @media (max-width: 520px) { .intro { padding-top: 24px; } .controls { gap: 12px; } .choices span { padding: 7px 9px; } .axis-label { font-size: 15px; } }
 
 .floor-panel { margin-top: 24px; }
