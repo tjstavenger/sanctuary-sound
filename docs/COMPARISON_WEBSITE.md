@@ -7,19 +7,28 @@ The source files and full processed curves remain available separately.
 
 ## Frequency response
 
-The display divides the shared frequency grid into 180 equal log-frequency
-intervals. Within each interval it takes the arithmetic mean of the
-unsmoothed dB samples for each curve. It subtracts the session reference
-from the processed dataset, then averages the ten curves for each speaker
-and session with equal weight. The x coordinate is the geometric center
-of the interval. The final interval includes the last frequency sample.
-These display bins smooth fine detail and are not raw measurements.
+The chart uses 180 equal log-frequency intervals from 150 Hz to the highest
+frequency on the shared grid (about 19,999.88 Hz). Each source sample owns the
+interval between the geometric midpoints to its neighboring samples. For
+each display bin, intersect those sample intervals with the bin, weight each
+sample's linear power by the natural-log width of its interval, average the
+power, and convert the result to dB. The x coordinate is the geometric center
+of each bin. Samples below 150 Hz do not contribute because the microphone
+channels use a 150 Hz high-pass filter; the filter may still affect values
+above that boundary.
+
+The shared session reference is subtracted from each curve before the ten
+locations are averaged with equal weight. Applying the reference before or
+after a power mean is equivalent because it is a constant offset. The
+reference itself remains the equal-weight session mean of the individual
+500–2,000 Hz sample means from the processed dataset. Chart bins are display
+summaries, not raw measurements or a claim of equivalence to REW smoothing.
 
 ## L+R frequency response
 
 The new session uses the directly measured December 29, 2026 L+R exports at all
-ten locations. Their display bins use the same arithmetic dB binning and
-session reference as L and R. New L+R clarity and T20 use REW export metrics
+ten locations. Their display bins use the same log-frequency weighted power
+mean and session reference as L and R. New L+R clarity and T20 use REW export metrics
 with the same fit screening as other measurements. Old L+R clarity and decay
 measurements are unavailable. The January 3, 2026 Old response remains a
 prediction as described below. Legends identify Old L+R as predicted and New
@@ -27,11 +36,12 @@ L+R as measured; L+R differences compare a measurement with a prediction.
 
 The Old L+R selection uses the historical Stage 2 vector sum of raw complex
 pressures for each within-session pair. The shared session reference is
-subtracted after summation. Each display bin averages the resulting dB
-samples, and each session summary gives available locations equal weight.
-Cancellation bins are unavailable in dB. Old and New can also show one
-location within that session. Location numbers do not establish
-physical matches across sessions.
+subtracted after summation. Each display bin applies the same log-frequency
+weighted power mean to the resulting response, and each session summary gives
+available locations equal weight. A cancellation at one source frequency
+contributes zero power; a bin is unavailable only when its total power is
+zero. Old and New can also show one location within that session. Location
+numbers do not establish physical matches across sessions.
 
 For the historical old prediction, the public projection includes only pairs marked passed with confirmed
 physical reference evidence and an approved frequency range. Only complete
@@ -73,7 +83,8 @@ does not predict two speakers playing together.
 ## Within-sweep spread
 
 The optional summary calculates the population standard deviation across the
-180 unrounded display bins for each individual sweep. Bins receive equal weight.
+180 unrounded display-bin levels for each individual sweep. Each bin uses the
+same log-frequency weighted power mean as the chart, and bins receive equal weight.
 For each speaker and session, the dataset stores the mean, minimum and maximum
 of the ten deviations in dB, rounded to three decimals. The table displays one
 decimal and the new-minus-old difference of the stored means. This describes
@@ -235,20 +246,21 @@ Choose Bass (150–250 Hz), Midrange (250–2,000 Hz), Treble (2,000–8,000 Hz)
 Speech (250–8,000 Hz), or Full range (150–20,000 Hz) under frequency or range. The effective upper
 limit is approximately 19,999.88 Hz. Full includes frequencies above 8,000 Hz.
 
-The microphone channels have a 150 Hz high-pass filter. Coverage summaries
-exclude samples below 150 Hz so the filter's low-frequency roll-off does not
-dominate the interpretation of system coverage. The cutoff is a practical
-analysis boundary, and the filter may still affect values above it. Raw
-measurements remain unchanged. Individual map frequencies start at 500 Hz.
-The 500–2,000 Hz session reference is unchanged.
+The microphone channels have a 150 Hz high-pass filter. Chart and floor-map
+frequency summaries share this 150 Hz lower analysis boundary so the
+filter's low-frequency roll-off does not dominate the interpretation of
+system coverage. The cutoff is practical, and the filter may still affect
+values above it. Raw measurements remain unchanged. Individual map frequencies
+start at 500 Hz. The 500–2,000 Hz session reference is unchanged.
 The individual frequency choices remain available. Clarity and decay use
 individual REW bands only.
 
-Each location is summarized before spatial estimation. Each unsmoothed sample
-represents the interval between adjacent geometric midpoints, with the interval
-boundary crossing 150 Hz set to 150 Hz to exclude below-cutoff samples, clipped to the
-measured endpoints and requested band. Its weight is the natural log of the
-interval's upper to lower frequency ratio. Shared edges have zero width.
+Each location is summarized before spatial estimation using the same sample
+intervals and log-frequency power weighting as the chart. Each unsmoothed
+sample represents the interval between adjacent geometric midpoints, clipped
+to the measured endpoints, the 150 Hz cutoff, and the requested band. Its
+weight is the natural log of the interval's upper-to-lower frequency ratio.
+Shared edges have zero width.
 The summary is 10 log10(sum(weight × 10^(SPL/10)) / sum(weight)), with the
 shared session reference subtracted. Subtracting the reference before averaging
 power gives the same result. Missing required samples make the band unavailable;

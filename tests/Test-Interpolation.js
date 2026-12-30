@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const { floorHull, floorEstimate } = require('../webapp/interpolation.js');
-const { floorColor } = require('../webapp/floor.js');
+const { floorColor, floorMapValue } = require('../webapp/floor.js');
 const fs = require('node:fs');
 const points = [
   { x: 0, y: 0, value: 0 }, { x: 2, y: 0, value: 10 },
@@ -29,9 +29,13 @@ for (const id of ['seat-left', 'seat-left-center', 'seat-right-center', 'seat-ri
 const readJson = path => JSON.parse(fs.readFileSync(path, 'utf8').replace(/^\uFEFF/, ''));
 const plan = readJson('webapp/floor-locations.json');
 const data = readJson('webapp/floor-data.json');
+const combined = readJson('webapp/combined-data.json');
+const bands = readJson('webapp/floor-bands.json');
+assert.equal(data.spl_sample_hz, undefined);
+assert.ok(data.records.every(record => record.spl === undefined));
 for (const session of ['old', 'new']) for (const speaker of ['L', 'R']) {
   const samples = plan.points.map(p => ({
-    ...p, value: data.records.find(r => r.session === session && r.speaker === speaker && r.number === p.number)?.spl['1000']
+    ...p, value: floorMapValue(plan, data, combined, p.number, session, speaker, 'spl', 1000, bands)
   })).filter(p => Number.isFinite(p.value));
   assert.ok(floorHull(samples).length >= 3);
   for (const p of samples) assert.equal(floorEstimate(samples, p.x, p.y), p.value);

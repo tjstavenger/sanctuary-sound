@@ -104,25 +104,16 @@ public static class CombinedDerived
             records.Add(id, new double[][] { spl, phase });
         }
         const int count = 180;
-        int[] edges = new int[count+1];
-        double[] centers = new double[count];
-        int index = 0;
-        for (int i=0; i<=count; i++)
-        {
-            double edge = axis[0]*Math.Pow(axis[axis.Length-1]/axis[0], (double)i/count);
-            while (index < axis.Length && axis[index] < edge) index++;
-            edges[i] = index;
-            if (i<count) centers[i] = axis[0]*Math.Pow(axis[axis.Length-1]/axis[0], (i+0.5)/count);
-        }
-        edges[count] = axis.Length;
+        const double minimumFrequencyHz = 150;
+        var bins = new SanctuaryComparisonBins(axis, count, minimumFrequencyHz);
         var bld = new StringBuilder();
-        bld.Append("{\"schema_version\":1,\"method_version\":1,\"purpose\":\"Modeled data; public eligibility follows the review report\",\"units\":\"relative dB\",\"timing_validation\":\"See per-pair review basis and physical reference status\",\"assumptions\":\"Coherent mono, unchanged gain, polarity and shared timing, linear system\",\"normalization\":\"Subtract shared session reference after combining raw pressure\",\"aggregation\":\"Arithmetic mean of relative dB on 180 log display intervals; null if any cancellation\",\"frequency_hz\":[");
-        for (int i=0; i<count; i++) { if (i>0) bld.Append(','); bld.Append(N(centers[i])); }
+        bld.Append("{\"schema_version\":1,\"method_version\":2,\"purpose\":\"Modeled data; public eligibility follows the review report\",\"units\":\"relative dB\",\"timing_validation\":\"See per-pair review basis and physical reference status\",\"assumptions\":\"Coherent mono, unchanged gain, polarity and shared timing, linear system\",\"normalization\":\"Subtract shared session reference after combining raw pressure\",\"aggregation\":\"Log-frequency weighted power mean in 180 display intervals from 150 Hz; zero-pressure samples contribute zero power\",\"frequency_hz\":[");
+        for (int i=0; i<count; i++) { if (i>0) bld.Append(','); bld.Append(N(bins.Centers[i])); }
         bld.Append("],\"session_reference_db\":{\"old\":"+N(reference)+"},\"session_coverage\":{\"old\":{\"pair_count\":10,\"samples_per_display_bin\":[");
         for (int bin=0; bin<count; bin++)
         {
             if (bin>0) bld.Append(',');
-            bld.Append(10*(edges[bin+1]-edges[bin]));
+            bld.Append(10*bins.SampleCounts[bin]);
         }
         bld.Append("]}},\"pairs\":[");
         int pairIndex = 0;
@@ -136,52 +127,56 @@ public static class CombinedDerived
             if (pairIndex++ > 0) bld.Append(',');
             bld.Append("{\"session\":\""+name+"\",\"location_id\":"+location+",\"left_id\":\""+left+"\",\"right_id\":\""+right+"\",\"timing_status\":\""+status+"\",\"public_prediction_allowed\":"+(status == "pass" ? "true" : "false"));
             double[][] l = records[left], r = records[right];
-            double[][] values = new double[][] { new double[count], new double[count], new double[count] };
-            double[][] powers = new double[][] { new double[count], new double[count], new double[count] };
-            int[] zeros = new int[count], coverage = new int[count];
-            for (int bin=0; bin<count; bin++)
+            double[][] responseDb = new double[][] {
+                new double[axis.Length], new double[axis.Length], new double[axis.Length]
+            };
+            int[] zeros = new int[count];
+            for (int j=0; j<axis.Length; j++)
             {
-                if (edges[bin+1] <= edges[bin]) throw new InvalidDataException("Empty display bin");
-                coverage[bin] = edges[bin+1]-edges[bin];
-                for (int j=edges[bin]; j<edges[bin+1]; j++)
+                double[] m = Magnitudes(l[0][j], l[1][j], r[0][j], r[1][j]);
+                double sampleLow = j == 0 ? axis[j] : Math.Sqrt(axis[j - 1] * axis[j]);
+                double sampleHigh = j == axis.Length - 1 ? axis[j] : Math.Sqrt(axis[j] * axis[j + 1]);
+                if (m[0] == 0)
                 {
-                    double[] m = Magnitudes(l[0][j], l[1][j], r[0][j], r[1][j]);
-                    for (int method=0; method<3; method++)
-                    {
-                        if (m[method] == 0) { if (method == 0) zeros[bin]++; continue; }
-                        double relative = m[3]+20*Math.Log10(m[method])-reference;
-                        values[method][bin] += relative;
-                        powers[method][bin] += Math.Pow(10, relative/10);
-                    }
+                    for (int bin=0; bin<count; bin++)
+                        if (Math.Min(sampleHigh, bins.UpperEdges[bin]) > Math.Max(sampleLow, bins.LowerEdges[bin]))
+                            zeros[bin]++;
                 }
+                for (int method=0; method<3; method++)
+                    responseDb[method][j] = m[method] == 0
+                        ? double.NegativeInfinity
+                        : m[3]+20*Math.Log10(m[method])-reference;
             }
             string[] powerMethods = { "predicted_sum_mean_relative_power", "rms_mean_relative_power", "vector_average_mean_relative_power" };
-            for (int method=0; method<3; method++)
-            {
-                bld.Append(",\""+powerMethods[method]+"\":[");
-                for (int bin=0; bin<count; bin++)
-                {
-                    if (bin>0) bld.Append(',');
-                    bld.Append(N(powers[method][bin]/coverage[bin]));
-                }
-                bld.Append(']');
-            }
             string[] methods = { "predicted_sum_relative_db", "rms_average_relative_db", "vector_average_relative_db" };
             for (int method=0; method<3; method++)
             {
+                bld.Append(",\""+powerMethods[method]+"\":[");
+                var meanDb = new double?[count];
+                for (int bin=0; bin<count; bin++)
+                {
+                    if (bin>0) bld.Append(',');
+                    meanDb[bin] = LogFrequencyAveraging.Mean(axis, responseDb[method],
+                        bins.LowerEdges[bin], bins.UpperEdges[bin], 0, minimumFrequencyHz);
+                    bld.Append(N(meanDb[bin].HasValue ? Math.Pow(10, meanDb[bin].Value / 10) : 0));
+                }
+                bld.Append(']');
                 bld.Append(",\""+methods[method]+"\":[");
                 for (int bin=0; bin<count; bin++)
                 {
                     if (bin>0) bld.Append(',');
-                    bld.Append(method == 0 || method == 2 ? (zeros[bin] > 0 ? "null" : N(values[method][bin]/coverage[bin])) : N(values[method][bin]/coverage[bin]));
+                    bld.Append(meanDb[bin].HasValue ? N(meanDb[bin].Value) : "null");
                 }
                 bld.Append(']');
             }
             foreach (string entry in new string[] { "sample_count", "zero_pressure_count" })
             {
-                int[] arr = entry == "sample_count" ? coverage : zeros;
                 bld.Append(",\""+entry+"\":[");
-                for (int i=0; i<count; i++) { if (i>0) bld.Append(','); bld.Append(arr[i]); }
+                for (int i=0; i<count; i++)
+                {
+                    if (i>0) bld.Append(',');
+                    bld.Append(entry == "sample_count" ? bins.SampleCounts[i] : zeros[i]);
+                }
                 bld.Append(']');
             }
             bld.Append('}');

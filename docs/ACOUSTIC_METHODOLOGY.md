@@ -39,13 +39,14 @@ How much responses differ among measurement locations at the same frequency or w
 Do not use one term, such as "consistency", without specifying which kind is being discussed.
 
 The website's optional within-sweep spread is the population standard deviation
-of the 180 equally weighted log-frequency bin levels for each individual sweep.
-Each bin is an arithmetic mean of exported dB samples. The display summarizes
-the ten resulting deviations with their mean, minimum and maximum for each
-speaker and session. It does not calculate spatial variability. A constant
-session offset leaves the deviation unchanged. Broad tonal tilt contributes to
-the result, and binning reduces fine detail. A smaller value alone does not
-establish better sound or speech intelligibility.
+of the 180 equally weighted log-frequency display-bin levels for each
+individual sweep. Each bin is a log-frequency weighted power mean, converted
+to dB. The display summarizes the ten resulting deviations with their mean,
+minimum and maximum for each speaker and session. It does not calculate
+spatial variability. A constant session offset leaves the deviation
+unchanged. Broad tonal tilt contributes to the result, and binning reduces
+fine detail. A smaller value alone does not establish better sound or speech
+intelligibility.
 
 ## 4. Clarity
 

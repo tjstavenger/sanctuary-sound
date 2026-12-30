@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-Add-Type -Path @((Join-Path $root 'processing/CombinedDerived.cs'), (Join-Path $root 'processing/FloorBands.cs'))
+Add-Type -Path @((Join-Path $root 'processing/CombinedDerived.cs'), (Join-Path $root 'processing/ComparisonBins.cs'), (Join-Path $root 'processing/FloorBands.cs'), (Join-Path $root 'processing/LogFrequencyAveraging.cs'))
 function Near([double]$Actual, [double]$Expected) {
     if ([math]::Abs($Actual - $Expected) -gt 1e-9) { throw "Expected $Expected, got $Actual" }
 }
@@ -14,14 +14,38 @@ Near ([FloorBands]::Mean($axis,$constant,100,800,60)) 10
 $db = [double[]]@(60, 70, 80)
 $low = 125.0; $high = 500.0
 $a = [math]::Sqrt(100*200); $b = [math]::Sqrt(200*800)
-$expected = 10*[math]::Log10(([math]::Log($a/$low)*1 + [math]::Log($b/$a)*10 + [math]::Log($high/$b)*100) / [math]::Log($high/$low))
+$expected = 10*[math]::Log10(([math]::Log($b/150)*10 + [math]::Log($high/$b)*100) / [math]::Log($high/150))
 Near ([FloorBands]::Mean($axis,$db,$low,$high,60)) $expected
 Near ([FloorBands]::Mean($axis,$db,$low,$high,0) - 60) $expected
+Near ([LogFrequencyAveraging]::Mean($axis,$db,$low,$high,60,0)) (10*[math]::Log10(([math]::Log($a/$low)*1 + [math]::Log($b/$a)*10 + [math]::Log($high/$b)*100) / [math]::Log($high/$low)))
 if ($null -ne [FloorBands]::Mean($axis,[double[]]@(60,[double]::NaN,80),100,800,0)) { throw 'Missing sample accepted.' }
 if ($null -ne [FloorBands]::Mean($axis,[double[]]@([double]::NegativeInfinity,[double]::NegativeInfinity,[double]::NegativeInfinity),100,800,0)) { throw 'All-zero band accepted.' }
-Near ([FloorBands]::Mean([double[]]@(100,400),[double[]]@(0,[double]::NegativeInfinity),100,400,0)) (10*[math]::Log10(0.5))
+Near ([FloorBands]::Mean([double[]]@(100,400),[double[]]@(0,[double]::NegativeInfinity),100,400,0)) (10*[math]::Log10([math]::Log(200/150)/[math]::Log(400/150)))
 Near ([FloorBands]::Mean($axis,$db,100,200,60)) ([FloorBands]::Mean($axis,$db,100,200,0)-60)
 if ($null -ne [FloorBands]::Mean($axis,$db,900,1000,0)) { throw 'Out-of-range band accepted.' }
+$sourcePath = Join-Path $root 'source-data/rew/exports/spl/new-speakers-2026-12-29/L+R 5 Dec 29.txt'
+$rows = @(Get-Content -LiteralPath $sourcePath | ForEach-Object {
+    if ($_ -match '^\s*([0-9]+(?:\.[0-9]+)?)\s+([-+]?[0-9]+(?:\.[0-9]+)?)') {
+        [pscustomobject]@{ hz=[double]$Matches[1]; db=[double]$Matches[2] }
+    }
+})
+$processed = Get-Content -Raw -Encoding UTF8 (Join-Path $root 'data/processed/measurements.json') | ConvertFrom-Json
+$lo = 1000 / [math]::Pow(2,1.0/12); $hi = 1000 * [math]::Pow(2,1.0/12)
+$power = 0.0; $width = 0.0
+for ($i=0; $i -lt $rows.Count; $i++) {
+    $left = if ($i -eq 0) { $rows[$i].hz } else { [math]::Sqrt($rows[$i-1].hz * $rows[$i].hz) }
+    $right = if ($i -eq $rows.Count-1) { $rows[$i].hz } else { [math]::Sqrt($rows[$i].hz * $rows[$i+1].hz) }
+    $left = [math]::Max($left,[math]::Max($lo,150))
+    $right = [math]::Min($right,$hi)
+    if ($right -le $left) { continue }
+    $weight = [math]::Log($right/$left)
+    $power += $weight * [math]::Pow(10,($rows[$i].db-$processed.session_reference_db.new)/10)
+    $width += $weight
+}
+$expectedExportMean = 10 * [math]::Log10($power/$width)
+$builtBands = Get-Content -Raw -Encoding UTF8 (Join-Path $root 'webapp/floor-bands.json') | ConvertFrom-Json
+$builtValue = ($builtBands.records | Where-Object { $_.session -eq 'new' -and $_.speaker -eq 'LR' -and $_.number -eq 5 }).smoothed.'1000'
+Near $builtValue $expectedExportMean
 $temp = Join-Path ([IO.Path]::GetTempPath()) ('floor-bands-' + [guid]::NewGuid().ToString('N') + '.json')
 try {
     & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root 'processing/Build-FloorBands.ps1') -OutputPath $temp

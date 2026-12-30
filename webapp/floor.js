@@ -24,7 +24,7 @@ function floorGuide(metric, speaker = 'L', session = 'old') {
 
 function floorValue(record, metric, hz) {
   if (!record) return null;
-  if (metric === 'spl') return record.spl[String(hz)] ?? null;
+  if (metric === 'spl') return null;
   return record.bands?.find(band => band.hz === Number(hz))?.[metric] ?? null;
 }
 

@@ -8,15 +8,19 @@ const plan = {
   physical_mapping: { status: 'unconfirmed', evidence: '', matches: [] }
 };
 const data = { records: [
-  { session: 'old', speaker: 'L', number: 1, spl: { '1000': 2 } },
-  { session: 'new', speaker: 'L', number: 2, spl: { '1000': 5 } }
+  { session: 'old', speaker: 'L', number: 1, bands: [{ hz: 1000, c50_db: 4, t20_s: 1 }] },
+  { session: 'new', speaker: 'L', number: 2, bands: [{ hz: 1000, c50_db: 5, t20_s: 2 }] }
+] };
+const displayBands = { bands: [], smoothing: { centers_hz: [1000] }, records: [
+  { session: 'old', speaker: 'L', number: 1, smoothed: { '1000': 2 } },
+  { session: 'new', speaker: 'L', number: 2, smoothed: { '1000': 5 } }
 ] };
 const combined = { frequency_hz: [500, 1000, 2000], pairs: [
   { session: 'old', location_id: 1, usable_range_hz: [500, 2000], values: [1, 3, null] },
   { session: 'new', location_id: 2, usable_range_hz: [500, 2000], values: [2, 7, 8] }
 ] };
 const value = (session, speaker, metric = 'spl', hz = 1000) =>
-  floorMapValue(plan, data, combined, 1, session, speaker, metric, hz);
+  floorMapValue(plan, data, combined, 1, session, speaker, metric, hz, speaker === 'LR' ? null : displayBands);
 assert.equal(value('old', 'L'), 2);
 assert.equal(value('old', 'LR'), 3);
 assert.equal(value('difference', 'L'), null);
@@ -61,7 +65,7 @@ let availableDifferences = 0;
 for (const { number } of actualPlan.points) {
   for (const speaker of ['L', 'R', 'LR']) {
     for (const metric of ['spl', 'c50_db', 'c80_db', 't20_s']) {
-      const at = session => floorMapValue(actualPlan, actualData, actualCombined, number, session, speaker, metric, 1000);
+      const at = session => floorMapValue(actualPlan, actualData, actualCombined, number, session, speaker, metric, 1000, actualBands);
       const old = at('old'), fresh = at('new');
       assert.equal(at('difference'), Number.isFinite(old) && Number.isFinite(fresh) ? fresh - old : null);
     }

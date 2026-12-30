@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-Add-Type -Path (Join-Path $root 'processing/CombinedDerived.cs')
+Add-Type -Path @((Join-Path $root 'processing/CombinedDerived.cs'), (Join-Path $root 'processing/ComparisonBins.cs'), (Join-Path $root 'processing/LogFrequencyAveraging.cs'))
 function Assert-Near([double]$Actual, [double]$Expected) {
     if ([math]::Abs($Actual-$Expected) -gt 1e-9) { throw "Expected $Expected, got $Actual" }
 }
@@ -39,6 +39,15 @@ try {
     $rebuilt = Get-Content -Raw $temp | ConvertFrom-Json
     if (@($rebuilt.pairs).Count -ne 10 -or @($rebuilt.pairs | Where-Object session -ne 'old').Count) {
         throw 'Rebuild reintroduced a prediction for the withdrawn session.'
+    }
+    $frequencyStep = $rebuilt.frequency_hz[1] / $rebuilt.frequency_hz[0]
+    if ($rebuilt.method_version -ne 2 -or $rebuilt.frequency_hz.Count -ne 180 -or
+        $rebuilt.frequency_hz[0] -le 150 -or
+        [math]::Abs($rebuilt.frequency_hz[0] / [math]::Sqrt($frequencyStep) - 150) -gt 1e-8) {
+        throw 'Combined display must use Stage 3 bins starting at 150 Hz.'
+    }
+    if ((Get-FileHash $temp).Hash -ne (Get-FileHash (Join-Path $root 'data/derived/combined-stage-2.json')).Hash) {
+        throw 'Combined derived rebuild differs.'
     }
     $historical = Get-Content -Raw (Join-Path $root 'data/derived/combined-stage-2.json') | ConvertFrom-Json
     if (@($historical.pairs | Where-Object session -eq 'old').Count -ne 10 -or

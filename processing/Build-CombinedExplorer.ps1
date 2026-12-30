@@ -33,8 +33,8 @@ $pairs = @(foreach ($pair in @($derived.pairs | Where-Object { $_.session -eq 'o
 })
 # New L+R is measured directly in REW. No vector sum or average is used.
 $data = Get-Content -Raw -Encoding UTF8 -LiteralPath $InputPath | ConvertFrom-Json
-Add-Type -Path (Join-Path $PSScriptRoot 'ComparisonBins.cs')
-$bins = [SanctuaryComparisonBins]::new([double[]]$data.frequency_hz, 180)
+Add-Type -Path @((Join-Path $PSScriptRoot 'ComparisonBins.cs'), (Join-Path $PSScriptRoot 'LogFrequencyAveraging.cs'))
+$bins = [SanctuaryComparisonBins]::new([double[]]$data.frequency_hz, 180, 150)
 if ([math]::Abs($bins.Centers[0] - $axis[0]) -gt 1e-8) { throw 'Display grids differ.' }
 $measured = @($data.measurements | Where-Object { $_.session -eq 'new' -and $_.speaker -eq 'LR' })
 if ($measured.Count -ne 10) { throw 'Expected ten measured L+R responses.' }

@@ -1,10 +1,16 @@
 $ErrorActionPreference = 'Stop'
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $source = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot '../data/processed/measurements.json') | ConvertFrom-Json
 $chart = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot '../webapp/comparison-data.json') | ConvertFrom-Json
-Add-Type -Path (Join-Path $PSScriptRoot '../processing/ComparisonBins.cs')
-$bins = [SanctuaryComparisonBins]::new([double[]]$source.frequency_hz, 180)
+Add-Type -Path @((Join-Path $PSScriptRoot '../processing/ComparisonBins.cs'), (Join-Path $PSScriptRoot '../processing/LogFrequencyAveraging.cs'))
+$bins = [SanctuaryComparisonBins]::new([double[]]$source.frequency_hz, 180, 150)
 if ($chart.schema_version -ne 1 -or $chart.frequency_hz.Count -ne 180) { throw 'Invalid chart schema.' }
-$low = [double]$source.frequency_hz[0]
+if ([math]::Abs($bins.LowHz - 150) -gt 1e-10 -or
+    [math]::Abs($chart.frequency_hz[0] - $bins.Centers[0]) -gt 1e-10 -or
+    [math]::Abs($chart.frequency_hz[179] - $bins.Centers[179]) -gt 1e-8 -or
+    $chart.frequency_hz[0] -le 150 -or
+    $chart.frequency_hz[179] -ge $source.frequency_hz[-1]) { throw 'Invalid chart frequency coverage.' }
+$low = [double]$bins.LowHz
 $high = [double]$source.frequency_hz[-1]
 foreach ($session in @('old', 'new')) {
     foreach ($speaker in $(if ($session -eq 'new') { @('L', 'R', 'LR') } else { @('L', 'R') })) {
@@ -23,17 +29,15 @@ foreach ($session in @('old', 'new')) {
             if ([math]::Abs($group.sweep_spread.($pair[0]) - $stats.($pair[1])) -gt 0.00051) { throw "Sweep spread mismatch: $session $speaker" }
         }
         foreach ($bin in @(0, 90, 179)) {
-            $start = $low * [math]::Pow($high / $low, $bin / 180.0)
-            $end = $low * [math]::Pow($high / $low, ($bin + 1) / 180.0)
-            $indices = @(for ($i = 0; $i -lt $source.frequency_hz.Count; $i++) {
-                $hz = $source.frequency_hz[$i]
-                if ($hz -ge $start -and ($hz -lt $end -or ($bin -eq 179 -and $hz -le $high))) { $i }
-            })
+            $start = $bins.LowerEdges[$bin]
+            $end = $bins.UpperEdges[$bin]
             $sum = 0.0
             foreach ($measurement in $measurements) {
-                $total = 0.0
-                foreach ($index in $indices) { $total += $measurement.spl_db[$index] }
-                $sum += $total / $indices.Count - $source.session_reference_db.$session
+                $mean = [LogFrequencyAveraging]::Mean([double[]]$source.frequency_hz,
+                    [double[]]$measurement.spl_db, $start, $end,
+                    [double]$source.session_reference_db.$session, $bins.LowHz)
+                if ($null -eq $mean) { throw "Missing weighted bin: $session $speaker $bin" }
+                $sum += $mean
             }
             if ([math]::Abs($group.spl[$bin] - $sum / 10) -gt 0.00051) { throw "SPL mismatch: $session $speaker $bin" }
         }
@@ -52,5 +56,14 @@ foreach ($session in @('old', 'new')) {
             }
         }
     }
+}
+$temp = Join-Path ([IO.Path]::GetTempPath()) ('comparison-data-' + [guid]::NewGuid().ToString('N') + '.json')
+try {
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root 'processing/Build-ComparisonData.ps1') -OutputPath $temp
+    if ($LASTEXITCODE -ne 0 -or (Get-FileHash $temp).Hash -ne (Get-FileHash (Join-Path $root 'webapp/comparison-data.json')).Hash) {
+        throw 'Comparison data rebuild differs.'
+    }
+} finally {
+    if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp -Force }
 }
 Write-Host 'Comparison data checks passed.'
