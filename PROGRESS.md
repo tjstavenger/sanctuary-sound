@@ -26,6 +26,152 @@ verified no source, processing, test, or webapp code files were modified.
 
 Next recommended task: review the PR findings and inspect the `new R` and
 `old R` impulse responses inside REW before deciding on implementation tasks.
+## Verify zero-centered Difference map colors
+
+Verified the reported issue against the current branch and live local page.
+Difference maps already use a zero-centered scale: the live C50 / Left /
+1,000 Hz view showed a symmetric -7.0 to +7.0 dB legend with 0.0 dB at
+yellow. The live dataset's point values do not match the values in the report,
+so the reported all-positive case could not be reproduced from the current
+data.
+
+Added a regression case using the reported all-positive values. It checks
+zero-centered bounds and labels, yellow at zero, and ensures no positive
+difference is assigned the negative endpoint color. No scale logic change was
+needed.
+
+Files changed: tests/Test-MedianScale.js and PROGRESS.md.
+
+Validation: the live browser's production scale functions were exercised with
+the reported all-positive values; they returned a -5.6 / 0.0 / +5.6 dB
+legend and warm-side colors for every positive value. The actual C50 / Left /
+1,000 Hz map showed a -7.0 / 0.0 / +7.0 dB legend and values including both
+negative and positive differences. `git diff --check` passed. The Node test
+command could not run because Node.js is not installed in this environment.
+
+Known limitations: the live checked-in data differs from the values quoted in
+the independent review.
+
+Next recommended task: compare the reported values against the data version
+and build used during that review.
+
+## Evaluate a narrower response color window
+
+Counted values beyond +/-2 dB in every available response selection. In the
+60 old/new response maps, 36 of 540 seating-point values exceed +/-2 dB, across
+24 maps; the affected seating locations are 1, 2, 3, 4, 5, 6 and 9. In the
+30 New-minus-Old maps, 90 of 270 seating-point differences exceed +/-2 dB,
+across 24 maps, and all nine seating locations exceed the limit in at least
+one selection. Point 10, outside the seating areas, also exceeds +/-2 dB in
+14 session maps and 13 Difference maps.
+
+Recommendation: keep +/-3 dB as the shared response and Difference window.
+Using +/-2 would clip one-third of seating-point New-minus-Old values; it is
+an option for stronger contrast only if that additional clipping is intended.
+
+Files changed: PROGRESS.md.
+
+Validation: counts calculated from all five response bands and five smoothed
+frequencies in webapp/floor-bands.json; exact out-of-range locations checked.
+
+Known limitations: point 10 is reported separately because it is visible but
+does not contribute to the seating color scale.
+
+Next recommended task: confirm whether to keep the shared +/-3 dB window.
+
+## Stabilize floor response color scale
+
+Relative-response maps now use a fixed +/-3 dB scale from the seating median,
+and response Difference maps use fixed +/-3 dB bounds around zero. Colors are
+comparable across response sessions, speakers and frequencies/ranges; values
+outside the range are clipped and identified in point readouts. Clarity and
+decay maps retain their existing selection-specific scales.
+
+Files changed: webapp/floor.js, tests/Test-MedianScale.js,
+docs/COMPARISON_WEBSITE.md, docs/EXPLORER_GUIDE.md and PROGRESS.md.
+
+The current data spans up to 7.0 dB between seating locations, with a maximum
+4.8 dB deviation from a selection median; the largest New-minus-Old response
+difference is 5.2 dB. Therefore some response points use clipped endpoint
+colors at the selected +/-3 dB window.
+
+Validation: the deterministic Pages build and link checks passed. Browser
+checks verified the +/-3 dB response and Difference legends and confirmed
+that out-of-range response and difference values are flagged in point labels.
+The Node-based JavaScript test could not run because Node.js is not installed
+in this environment.
+
+Known limitations: values outside the fixed response range are shown at an
+endpoint color; the interface labels this clipping and keeps numeric readouts.
+
+Next recommended task: review and merge this focused UI change.
+
+## Clarify floor-map hover values
+
+Heatmap hovers now show only the signed dB offset from the selected median,
+without displaying normalized dB values or color-range annotations. Non-dB
+hover values are unchanged. Selected-point readouts still show the measured
+value and its offset.
+
+Files changed: webapp/floor.js, tests/Test-MedianScale.js,
+docs/EXPLORER_GUIDE.md and PROGRESS.md.
+
+Validation: all JavaScript tests, reproducible Pages build and link checks,
+and Git whitespace checks passed.
+
+Known limitations: none specific to this change.
+
+Next recommended task: review and merge this focused UI change before starting
+other work.
+
+## Clarify floor-map point colors
+
+Point hovers, selected-point readouts and accessible labels now show dB values
+alongside their offset from the median used by the legend. Values beyond the
+displayed color range are explicitly labeled. For New / Left / Full range,
+locations 9 and 10 are both near the low end: 0.2 dB is about -1.6 and -1.5 dB
+from the seating median, respectively, so their blue shades are expected.
+
+Files changed: webapp/floor.js, tests/Test-MedianScale.js,
+docs/EXPLORER_GUIDE.md and PROGRESS.md.
+
+Validation: the Full-range values and marker fills for New / Left / points 9
+and 10 were verified in the local browser. The focused real-data regression,
+all JavaScript tests, reproducible Pages build and link checks, and Git
+whitespace check passed.
+
+## Zero-centered floor differences
+
+Corrected New − Old floor-map scaling so differences are centered on zero
+instead of the median difference. Zero is yellow, negative differences are
+blue and positive differences are red. Old, New and median-relative session
+views remain unchanged.
+
+Files changed: webapp/floor.js, tests/Test-MedianScale.js,
+docs/COMPARISON_WEBSITE.md and PROGRESS.md.
+
+Validation: focused median/difference scale test and complete JavaScript suite
+passed after the change.
+
+## Confirmed December 29 measurement locations
+
+Updated the floor-plan mapping so all ten December 29 measurement locations
+are confirmed as the exact same physical locations used in the previous
+session. The operator also confirmed use of the exact same equipment. New −
+Old is now enabled in the floor-map session selector, and the provisional
+December 29 location warning has been removed.
+
+Files changed: webapp/floor-locations.json, webapp/index.html,
+processing/RewDataBuilder.cs, tests/Test-FloorData.ps1,
+tests/Test-CombinedFloor.js, docs/COMPARISON_WEBSITE.md and PROGRESS.md.
+
+Validation: comparison data, floor data, floor bands, local site, Pages build,
+link checks, combined-floor JavaScript and all JavaScript test files passed.
+Git whitespace checks passed.
+
+Known limitation: location confirmation establishes that numbered measurements
+are from the same physical positions; it does not add survey precision or
+remove the established limits of interpolation and relative SPL normalization.
 
 ## Speech frequency response preset
 

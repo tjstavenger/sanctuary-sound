@@ -24,13 +24,13 @@ try {
     [IO.File]::WriteAllText($vp, ($report | ConvertTo-Json -Depth 12 -Compress))
     & $builder -DerivedPath $dp -ValidationPath $vp -OutputPath $output
     $public = Get-Content -Raw $output | ConvertFrom-Json
-    if ($public.pairs.Count -ne 1) { throw 'Expected one synthetic approved pair.' }
-    $values = $public.pairs[0].values
+    if (@($public.pairs | Where-Object session -eq 'old').Count -ne 1 -or @($public.pairs | Where-Object session -eq 'new').Count -ne 10) { throw 'Expected one synthetic approval and ten measured pairs.' }
+    $values = ($public.pairs | Where-Object session -eq 'old').values
     if ($null -ne $values[0] -or $null -ne $values[179] -or $null -eq $values[90]) { throw 'Range mask failed.' }
     $report.pairs[0].physical_reference = 'unconfirmed'
     [IO.File]::WriteAllText($vp, ($report | ConvertTo-Json -Depth 12 -Compress))
     & $builder -DerivedPath $dp -ValidationPath $vp -OutputPath $output
-    if ((Get-Content -Raw $output | ConvertFrom-Json).pairs.Count -ne 0) { throw 'Unconfirmed pair leaked.' }
+    if (@((Get-Content -Raw $output | ConvertFrom-Json).pairs | Where-Object session -eq 'old').Count -ne 0) { throw 'Unconfirmed pair leaked.' }
 } finally {
     Remove-Item -LiteralPath $temp -Recurse -Force
 }

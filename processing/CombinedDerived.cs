@@ -83,6 +83,8 @@ public static class CombinedDerived
     public static void Build(string input, string output, string[] statuses)
     {
         string json = File.ReadAllText(input);
+        if (json.Contains("\"id\":\"new-LR-"))
+            throw new InvalidDataException("The historical combined builder cannot rebuild the current measured L+R session. Use Build-CombinedExplorer.ps1.");
         double[] axis = Numbers(Field(json, "frequency_hz"));
         if (axis.Length < 180) throw new InvalidDataException("Short grid");
         for (int i=0; i<axis.Length; i++)

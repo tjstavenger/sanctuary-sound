@@ -69,8 +69,8 @@ public static class FloorBands
             ranges.Add(parts[0], new double[] { double.Parse(parts[1], Inv), double.Parse(parts[2], Inv) });
         }
         var records = new Dictionary<string, double[][]>();
-        MatchCollection starts = Regex.Matches(json, "\"id\":\"(?:old|new)-[LR]-[0-9]+\"");
-        if (starts.Count != 40) throw new InvalidDataException("Expected 40 measurements");
+        MatchCollection starts = Regex.Matches(json, "\"id\":\"(?:old|new)-(?:LR|L|R)-[0-9]+\"");
+        if (starts.Count != 50) throw new InvalidDataException("Expected 50 measurements");
         for (int i = 0; i < starts.Count; i++)
         {
             int end = i+1 < starts.Count ? starts[i+1].Index : json.IndexOf("],\"frequency_hz\"");
@@ -106,7 +106,12 @@ public static class FloorBands
                 if (count++ > 0) b.Append(',');
                 double[] db = speaker == "L" ? l[0] : r[0];
                 double[] range = null;
-                if (speaker == "LR")
+                if (speaker == "LR" && session == 1)
+                {
+                    db = records["new-LR-"+number][0];
+                    range = new double[] { axis[0], axis[axis.Length-1] };
+                }
+                else if (speaker == "LR")
                 {
                     ranges.TryGetValue(name+"-"+number, out range);
                     db = new double[axis.Length];

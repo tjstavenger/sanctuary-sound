@@ -3,7 +3,7 @@
   "placement_status": "confirmed",
   "physical_mapping": {
     "status": "confirmed",
-    "evidence": "Project operator confirmed the same numbered measurement locations were used in Old and New, to the accuracy needed for this application.",
+    "evidence": "The project operator confirmed that the ten numbered December 29 measurement locations are the exact same physical locations used for the previous measurements, measured with the exact same equipment.",
     "matches": [
       {"point":1,"old_number":1,"new_number":1},
       {"point":2,"old_number":2,"new_number":2},

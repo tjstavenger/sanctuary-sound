@@ -8,7 +8,7 @@ $ErrorActionPreference = 'Stop'
 $projection = Get-Content -Raw -Encoding UTF8 -LiteralPath $ProjectionPath | ConvertFrom-Json
 $validation = Get-Content -Raw -Encoding UTF8 -LiteralPath $ValidationPath | ConvertFrom-Json
 if ($projection.schema_version -ne 1) { throw 'Unsupported projection.' }
-$approvals = @(foreach ($pair in $projection.pairs) {
+$approvals = @(foreach ($pair in @($projection.pairs | Where-Object { $_.session -eq 'old' })) {
     $matches = @($validation.pairs | Where-Object { $_.session -eq $pair.session -and $_.location_id -eq $pair.location_id })
     if ($matches.Count -ne 1) { throw 'Missing or duplicate validation.' }
     $e = $matches[0]

@@ -17,7 +17,7 @@ for (const r of bands.records) for (const hz of bands.smoothing.centers_hz) {
   assert.ok(Number.isFinite(r.smoothed[String(hz)]), `Missing smoothed ${r.session} ${r.speaker} ${r.number} ${hz}`);
 }
 // Independently integrate the location 5 REW export over the 1 kHz band.
-const source = readSource('source-data/rew/exports/spl/new-speakers-2026-12-26/L 5 Dec 26.txt');
+const source = readSource('source-data/rew/exports/spl/new-speakers-2026-12-29/L+R 5 Dec 29.txt');
 function readSource(path) {
   return fs.readFileSync(path, 'utf8').split(/\r?\n/).filter(line => /^\d/.test(line))
     .map(line => line.trim().split(/\s+/).slice(0, 2).map(Number));
@@ -32,10 +32,13 @@ for (let i = 1; i < source.length - 1; i++) {
   power += w * 10 ** (source[i][1] / 10);
   weight += w;
 }
-const expected = 10 * Math.log10(power / weight) - 67.21884714355471;
-const location5 = bands.records.find(r => r.session === 'new' && r.speaker === 'L' && r.number === 5);
+const csv = fs.readFileSync('data/processed/measurements.csv', 'utf8').trim().split(/\r?\n/);
+const refs = csv.filter(line => /^"new-[LR]-\d+","new","[LR]",/.test(line)).map(line => Number(line.split(',')[5]));
+assert.equal(refs.length, 20);
+const expected = 10 * Math.log10(power / weight) - refs.reduce((a, b) => a + b, 0) / refs.length;
+const location5 = bands.records.find(r => r.session === 'new' && r.speaker === 'LR' && r.number === 5);
 assert.ok(Math.abs(location5.smoothed['1000'] - expected) < 1e-8);
-assert.equal(floorMapValue({}, {}, {}, 5, 'new', 'L', 'spl', 1000, bands), location5.smoothed['1000']);
+assert.equal(floorMapValue({}, {}, {}, 5, 'new', 'LR', 'spl', 1000, bands), location5.smoothed['1000']);
 for (const r of bands.records) {
   for (const b of bands.bands) {
     assert.ok(Number.isFinite(r.values[b.id]), `${r.session} ${r.speaker} ${r.number} ${b.id} missing`);

@@ -42,8 +42,8 @@ public static class ProcessedDataChecks
         string json = File.ReadAllText(path);
         string[] axis = Field(json, "frequency_hz").Split(',');
         Require(axis.Length == 54477, "Unexpected axis length");
-        MatchCollection starts = Regex.Matches(json, "\"id\":\"(?:old|new)-[LR]-[0-9]+\"");
-        Require(starts.Count == 40, "Expected 40 measurements");
+        MatchCollection starts = Regex.Matches(json, "\"id\":\"(?:old|new)-(?:LR|L|R)-[0-9]+\"");
+        Require(starts.Count == 50, "Expected 50 measurements");
         var ids = new HashSet<string>();
         double[] sums = new double[2]; int[] counts = new int[2];
         for (int i = 0; i < starts.Count; i++)
@@ -77,7 +77,7 @@ public static class ProcessedDataChecks
             Match mean = Regex.Match(record, "\"reference_mean_db\":([-0-9.Ee+]+)");
             Require(mean.Success && Math.Abs(Number(mean.Groups[1].Value) - sum / bandCount) < 1e-9, "Reference mean " + id);
             int session = id.StartsWith("old") ? 0 : 1;
-            sums[session] += sum / bandCount; counts[session]++;
+            if (!id.Contains("-LR-")) { sums[session] += sum / bandCount; counts[session]++; }
             string rt = File.ReadAllText(rtPath);
             Require(rt.Contains("Measurement: " + name), "RT name " + id);
             MatchCollection rtRows = Regex.Matches(rt, @"(?m)^(?:\d+|full) 1/[^\r\n]+");
@@ -104,8 +104,8 @@ public static class ProcessedDataChecks
             Match m = Regex.Match(json, "\"" + key + "\":([-0-9.Ee+]+)");
             Require(counts[s] == 20 && m.Success && Math.Abs(Number(m.Groups[1].Value) - sums[s] / 20) < 1e-9, "Session reference " + key);
         }
-        Require(File.ReadAllLines(Path.Combine(output, "measurements.csv")).Length == 41, "Measurement CSV rows");
-        Require(File.ReadAllLines(Path.Combine(output, "decay-bands.csv")).Length == 961, "Decay CSV rows");
-        Console.WriteLine("Passed JSON syntax, 40 identities, all SPL/phase samples, RT sample columns, references and CSV row counts.");
+        Require(File.ReadAllLines(Path.Combine(output, "measurements.csv")).Length == 51, "Measurement CSV rows");
+        Require(File.ReadAllLines(Path.Combine(output, "decay-bands.csv")).Length == 1201, "Decay CSV rows");
+        Console.WriteLine("Passed JSON syntax, 50 identities, all SPL/phase samples, RT sample columns, references and CSV row counts.");
     }
 }
