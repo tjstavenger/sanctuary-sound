@@ -1,5 +1,34 @@
 # Project Progress
 
+## Verify zero-centered Difference map colors
+
+Verified the reported issue against the current branch and live local page.
+Difference maps already use a zero-centered scale: the live C50 / Left /
+1,000 Hz view showed a symmetric -7.0 to +7.0 dB legend with 0.0 dB at
+yellow. The live dataset's point values do not match the values in the report,
+so the reported all-positive case could not be reproduced from the current
+data.
+
+Added a regression case using the reported all-positive values. It checks
+zero-centered bounds and labels, yellow at zero, and ensures no positive
+difference is assigned the negative endpoint color. No scale logic change was
+needed.
+
+Files changed: tests/Test-MedianScale.js and PROGRESS.md.
+
+Validation: the live browser's production scale functions were exercised with
+the reported all-positive values; they returned a -5.6 / 0.0 / +5.6 dB
+legend and warm-side colors for every positive value. The actual C50 / Left /
+1,000 Hz map showed a -7.0 / 0.0 / +7.0 dB legend and values including both
+negative and positive differences. `git diff --check` passed. The Node test
+command could not run because Node.js is not installed in this environment.
+
+Known limitations: the live checked-in data differs from the values quoted in
+the independent review.
+
+Next recommended task: compare the reported values against the data version
+and build used during that review.
+
 ## Evaluate a narrower response color window
 
 Counted values beyond +/-2 dB in every available response selection. In the

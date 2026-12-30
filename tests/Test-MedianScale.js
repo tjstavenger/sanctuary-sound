@@ -25,6 +25,16 @@ assert.deepEqual(floorDifferenceScale([-2, 0, 3], 3), { median: 0, low: -3, high
 assert.equal(floorColor(0, -3, 3, 0), 'rgb(255,224,115)');
 assert.equal(floorColor(-3, -3, 3, 0), 'rgb(36,89,166)');
 assert.equal(floorColor(3, -3, 3, 0), 'rgb(181,31,54)');
+const allPositiveDifferences = [0.4, 5.6, 5.6, 3.4, 2.5, 4.2, 2.1, 1.9, 0.2, 3.8];
+const positiveDifferenceScale = floorDifferenceScale(allPositiveDifferences);
+assert.deepEqual(positiveDifferenceScale, { median: 0, low: -5.6, high: 5.6 });
+assert.deepEqual(floorScaleLabels(positiveDifferenceScale, 'dB'),
+  { low: '-5.6 dB', mid: '0.0 dB', high: '+5.6 dB' });
+assert.equal(floorColor(0, positiveDifferenceScale.low, positiveDifferenceScale.high, 0), 'rgb(255,224,115)');
+for (const value of allPositiveDifferences) {
+  assert.notEqual(floorColor(value, positiveDifferenceScale.low, positiveDifferenceScale.high, 0),
+    floorColor(positiveDifferenceScale.low, positiveDifferenceScale.low, positiveDifferenceScale.high, 0));
+}
 const fixedScale = floorResponseScale([1, 1.2, 1.4]);
 assert.equal(floorColor(-10, fixedScale.low, fixedScale.high, fixedScale.median),
   floorColor(fixedScale.low, fixedScale.low, fixedScale.high, fixedScale.median));
