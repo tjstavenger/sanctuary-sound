@@ -18,6 +18,18 @@ Old and New show session summaries. Compare shows both, and Difference is New mi
 
 Frequency response shows tonal balance. Each session uses a shared reference based on 500–2,000 Hz. Chart and floor-map frequency summaries use log-frequency weighted power means and exclude frequencies below 150 Hz because the microphone channels use a 150 Hz high-pass filter. Playback levels may have differed, so these curves cannot establish which system was louder. See the [chart methodology](COMPARISON_WEBSITE.md) for averaging and display details.
 
+The optional 1/3-octave table gives a compact view of the selected response.
+It summarizes chart bins from 200 Hz through 16 kHz; unavailable bins are not
+filled in. Expand the technical-detail table to see the individual chart bins.
+These are display summaries, not additional measurements.
+
+Within-sweep spread describes how much the response changes from frequency to
+frequency inside an individual measurement sweep. Its table summarizes the
+ten locations for each speaker and session; it is not a seat-to-seat
+comparison. Broad tonal tilt affects spread, but this statistic does not say
+whether that tonal balance is desirable, so lower spread is not automatically
+better. The floor-plan seat-to-seat range is a separate spatial summary.
+
 ## Frequency ranges
 
 Bass contributes warmth and weight, midrange carries much of the body of voices and instruments, and treble adds brightness and detail. These broad listening categories depend on the source and room. Speech sounds span multiple frequencies and change over time. Individual letters do not map to single bands. See the [ASHA review of high-frequency speech energy](https://pubs.asha.org/doi/10.1044/2020_PERSP-20-00075).

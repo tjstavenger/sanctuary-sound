@@ -260,8 +260,47 @@ Validation:
 Known limitations: JavaScript unit tests were not run because Node.js is not
 installed. No measurement data or chart calculations were changed.
 
-Next recommended task: after this PR is merged and the user approves, Stage 8,
-`feature/readable-frequency-detail`.
+Next recommended task: Stage 8, `feature/readable-frequency-detail`.
+
+## Review-remediation Stage 8 — Make frequency detail approachable
+
+Added an optional 1/3-octave frequency-response table for the selected
+speaker, view, and range. It rolls up the existing chart bins with
+log-frequency weighted power means; Old/New Difference values are calculated
+from the separately summarized session curves. Bands are available only when
+their full frequency range is covered and every overlapping chart bin is
+available. The existing chart-bin table remains available in a separate
+technical-detail disclosure.
+
+Expanded the within-sweep explanation: it describes frequency variation
+within each sweep, how the ten locations are summarized by speaker and
+session, and why spread is not a seat-to-seat comparison or a sound-quality
+score. The sweep-spread detail is hidden for C50/T20 selections.
+
+Files changed: `webapp/comparison.js`, `webapp/index.html`,
+`webapp/styles.css`, `tests/Test-Comparison.js`,
+`docs/COMPARISON_WEBSITE.md`, `docs/EXPLORER_GUIDE.md`, and this file.
+
+Validation:
+
+- `tests/Test-ComparisonData.ps1`: passed; chart data remains reproducible.
+- `tests/Test-PagesBuild.ps1`: passed deterministic builds,
+  publication-link, and source-file checks.
+- Browser checks verified the 20-band table, a representative weighted-power
+  calculation, constant-valued bands, missing-bin behavior, range selection,
+  New-minus-Old band values, L+R source labels, and hiding frequency details
+  for C50. No browser errors or horizontal overflow at 375 px or 1280 px.
+- `git diff --check` passed.
+- `node tests/Test-Comparison.js` could not run because Node.js is unavailable;
+  its new calculation cases were also exercised in the browser.
+
+Known limitations: the compact values reaggregate the existing 180 chart
+display bins; they are not direct REW measurements or a fresh calculation
+from source samples. Only complete 1/3-octave bands from 200 Hz through 16 kHz
+are shown.
+
+Next recommended task: Stage 9 is optional and should begin only after this
+stage merges and the user approves its proposal.
 
 ## Current project context
 

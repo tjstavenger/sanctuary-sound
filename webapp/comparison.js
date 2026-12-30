@@ -54,6 +54,63 @@ const frequencyRanges = {
   treble: { min: 2000, max: Infinity },
   speech: { min: 250, max: 8000, includeMax: true }
 };
+const thirdOctaveLabels = [200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600,
+  2000, 2500, 3150, 4000, 5000, 6300, 8000, 10000, 12500, 16000];
+const thirdOctaveBands = thirdOctaveLabels.map((label, index) => {
+  const centerHz = 1000 * Math.pow(2, (index - 7) / 3);
+  const edgeRatio = Math.pow(2, 1 / 6);
+  return { label, centerHz, lowHz: centerHz / edgeRatio, highHz: centerHz * edgeRatio };
+});
+
+function frequencyBandBins(x, range) {
+  if (x.length < 2) return [];
+  const bounds = frequencyRanges[range] || frequencyRanges.all;
+  const binRatio = x[1] / x[0];
+  if (!(binRatio > 1)) return [];
+  const halfBinRatio = Math.sqrt(binRatio);
+  const edges = [x[0] / halfBinRatio, ...x.map(hz => hz * halfBinRatio)];
+  const frequencyTolerance = edges[0] * 1e-10;
+  const bands = thirdOctaveBands.filter(band =>
+    band.centerHz >= bounds.min &&
+    (band.centerHz < bounds.max || (bounds.includeMax && band.centerHz === bounds.max)) &&
+    band.lowHz >= edges[0] - frequencyTolerance &&
+    band.highHz <= edges.at(-1) + frequencyTolerance);
+  return bands.map(band => {
+    const overlaps = [];
+    for (let i = 0; i < x.length; i++) {
+      const lowHz = Math.max(edges[i], band.lowHz);
+      const highHz = Math.min(edges[i + 1], band.highHz);
+      if (highHz > lowHz) overlaps.push({ index: i, logWidth: Math.log(highHz / lowHz) });
+    }
+    return { label: formatFrequency(band.label), centerHz: band.centerHz, overlaps };
+  });
+}
+
+function frequencySummaryRows(x, series, range = 'all') {
+  return frequencyBandBins(x, range).map(band => {
+    const values = series.map(item => {
+      if (item.values.length !== x.length) return null;
+      let weightedPower = 0;
+      let totalLogWidth = 0;
+      for (const { index, logWidth } of band.overlaps) {
+        const value = item.values[index];
+        if (!Number.isFinite(value)) return null;
+        weightedPower += Math.pow(10, value / 10) * logWidth;
+        totalLogWidth += logWidth;
+      }
+      return totalLogWidth > 0 ? 10 * Math.log10(weightedPower / totalLogWidth) : null;
+    });
+    return { label: band.label, centerHz: band.centerHz, values };
+  });
+}
+
+function frequencyBandCoverage(x, series, range = 'all') {
+  return frequencyBandBins(x, range).map(band => ({
+    label: band.label,
+    available: series.every(item => item.values.length === x.length &&
+      band.overlaps.every(({ index }) => Number.isFinite(item.values[index])))
+  }));
+}
 
 // Select existing display bins by their center frequency. No values are interpolated.
 function restrictFrequencyRange(result, range) {
@@ -178,6 +235,29 @@ function renderSweepSummary(data) {
   }));
 }
 
+function renderFrequencySummary(rows, series, predicted) {
+  const table = document.querySelector('#frequency-summary-table');
+  const head = document.createElement('tr');
+  const labels = series.map(item => item.key === 'difference' ? 'New − Old' :
+    `${item.key === 'old' ? 'Old' : 'New'} · ${item.key === 'old' && predicted ? 'predicted' : 'measured'}`);
+  ['1/3-octave band', ...labels.map(label => `${label} (dB)`)].forEach(label => {
+    const cell = document.createElement('th'); cell.scope = 'col'; cell.textContent = label; head.append(cell);
+  });
+  table.tHead.replaceChildren(head);
+  const body = rows.map(row => {
+    const tr = document.createElement('tr');
+    [row.label, ...row.values.map(value => Number.isFinite(value) ? value.toFixed(1) : 'Unavailable')]
+      .forEach((value, index) => {
+        const cell = document.createElement(index === 0 ? 'th' : 'td');
+        if (index === 0) cell.scope = 'row';
+        cell.textContent = value;
+        tr.append(cell);
+      });
+    return tr;
+  });
+  table.tBodies[0].replaceChildren(...body);
+}
+
 function renderComparison(data, combined) {
   const chart = document.querySelector('#chart');
   const tooltip = createValueTooltip();
@@ -201,6 +281,12 @@ function renderComparison(data, combined) {
     const metric = metricControl.value;
     const range = metric === 'spl' ? rangeControl.value : 'all';
     document.querySelector('#range-control').hidden = metric !== 'spl';
+    const frequencySummary = document.querySelector('#frequency-summary-details');
+    frequencySummary.hidden = metric !== 'spl';
+    document.querySelector('#sweep-details').hidden = metric !== 'spl';
+    document.querySelector('#table-details summary').textContent = metric === 'spl'
+      ? 'View chart-bin values (technical detail)'
+      : 'View chart values as a table';
     const rangeSummary = document.querySelector('#range-summary');
     rangeSummary.hidden = metric !== 'spl';
     const predicted = speaker === 'LR';
@@ -214,6 +300,29 @@ function renderComparison(data, combined) {
     if (individual && locationControl.selectedOptions[0]?.disabled) locationControl.value = 'all';
     const result = predicted && metric === 'spl' ? combinedSeries(combined, view, locationControl.value) : chartSeries(data, speaker, view, metric);
     const { x, series } = restrictFrequencyRange(result, range);
+    if (metric === 'spl') {
+      let summaryRows;
+      if (view === 'difference') {
+        const oldResult = predicted
+          ? combinedSeries(combined, 'old')
+          : chartSeries(data, speaker, 'old', metric);
+        const newResult = predicted
+          ? combinedSeries(combined, 'new')
+          : chartSeries(data, speaker, 'new', metric);
+        const oldSummary = frequencySummaryRows(oldResult.x, oldResult.series, range);
+        const newSummary = frequencySummaryRows(newResult.x, newResult.series, range);
+        const availableDifference = frequencyBandCoverage(result.x, result.series, range);
+        summaryRows = oldSummary.map((row, i) => ({
+          ...row,
+          values: [row.values[0] == null || newSummary[i]?.values[0] == null ||
+            !availableDifference[i]?.available
+            ? null : newSummary[i].values[0] - row.values[0]]
+        }));
+      } else {
+        summaryRows = frequencySummaryRows(result.x, result.series, range);
+      }
+      renderFrequencySummary(summaryRows, series, predicted);
+    }
     rangeSummary.textContent = frequencyRangeDescription(x, range);
     const metricAvailability = document.querySelector('#metric-availability');
     metricAvailability.hidden = metric === 'spl';
@@ -227,7 +336,7 @@ function renderComparison(data, combined) {
     const sy = value => bottom - (value - low) / (high - low) * (bottom - top);
     const svg = element('svg', { viewBox: `0 0 ${width} ${height}`, role: 'group', 'aria-labelledby': 'svg-title svg-desc' });
     svg.append(element('title', { id: 'svg-title' }, `${metrics[metric].label}, ${predicted ? 'L+R' : speaker === 'L' ? 'left speaker' : 'right speaker'}`));
-    svg.append(element('desc', { id: 'svg-desc' }, `Session summaries by frequency. Values are also available in the table below. ${gapGuide(metric)}`));
+    svg.append(element('desc', { id: 'svg-desc' }, `Session summaries by frequency. Frequency-band summaries and chart-bin values are available in tables below. ${gapGuide(metric)}`));
     yTicks.forEach(value => {
       const y = sy(value);
       svg.append(element('line', { x1: left, x2: right, y1: y, y2: y, class: 'grid' }));
@@ -362,5 +471,5 @@ if (typeof document !== 'undefined') {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { chartSeries, chartScale, frequencyRanges, restrictFrequencyRange, frequencyTicks, sweepSummaryRows, chartGuide, differenceGuide, gapGuide, metricAvailabilityGuide, combinedMetricGuide, formatFrequency, frequencyRangeDescription, zeroReferenceLabel, nearestChartBin, chartHoverLines };
+    module.exports = { chartSeries, chartScale, frequencyRanges, restrictFrequencyRange, frequencyTicks, frequencySummaryRows, sweepSummaryRows, chartGuide, differenceGuide, gapGuide, metricAvailabilityGuide, combinedMetricGuide, formatFrequency, frequencyRangeDescription, zeroReferenceLabel, nearestChartBin, chartHoverLines };
 }

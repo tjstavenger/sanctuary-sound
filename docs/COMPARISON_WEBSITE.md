@@ -24,6 +24,25 @@ reference itself remains the equal-weight session mean of the individual
 500–2,000 Hz sample means from the processed dataset. Chart bins are display
 summaries, not raw measurements or a claim of equivalence to REW smoothing.
 
+## Compact frequency summary
+
+The optional 1/3-octave table is a compact roll-up of the chart's 180
+log-frequency bins for the selected speaker, view, and frequency range. It
+uses the nominal 1/3-octave centers from 200 Hz through 16 kHz; the chart's
+150 Hz lower analysis boundary and approximately 20 kHz upper boundary do not
+cover the complete bands centered at 160 Hz or 20 kHz. Each band is a
+log-frequency weighted power mean of the existing chart-bin levels, using the
+overlap width in natural-log frequency. This summarizes the displayed curve;
+it is not a new measurement, direct reprocessing of the original samples, or
+a claim of REW smoothing equivalence.
+
+A band is unavailable if any overlapping chart bin is unavailable; missing
+bins are not filled or omitted to create a partial-band result. Frequency
+presets select table rows by band center, as they do chart bins. Difference
+values are calculated by subtracting the separately summarized Old response
+from the New response. The full chart-bin values remain available in the
+technical-detail table.
+
 ## L+R frequency response
 
 The new session uses the directly measured December 29, 2026 L+R exports at all
@@ -88,9 +107,13 @@ same log-frequency weighted power mean as the chart, and bins receive equal weig
 For each speaker and session, the dataset stores the mean, minimum and maximum
 of the ten deviations in dB, rounded to three decimals. The table displays one
 decimal and the new-minus-old difference of the stored means. This describes
-frequency variation within sweeps, including broad tonal tilt. It does not
-measure differences between seats or establish sound quality. Constant offsets
-do not affect the deviation.
+how much response level varies from frequency to frequency within a sweep,
+including broad tonal tilt. It summarizes each of the ten measurement
+locations separately before reporting the mean, minimum and maximum; it does
+not measure differences between seats. A lower spread is not automatically
+better sound: broad tonal tilt affects the spread, but the statistic does not
+say whether that tonal balance is desirable. Constant offsets do not affect
+the deviation, and the statistic does not establish sound quality.
 
 ## Optional frequency exploration
 
