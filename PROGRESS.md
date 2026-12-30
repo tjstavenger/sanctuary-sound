@@ -1,5 +1,26 @@
 # Project Progress
 
+## Engineering and volunteer review remediation plan
+
+Added `docs/REVIEW_REMEDIATION_PLAN.md` with nine reviewable implementation
+stages, dependencies, and copy-ready prompts for separate chat sessions,
+branches, and pull requests. Stage 1 removes the December 26 session from the
+current repository tree and analysis outputs rather than screening its
+measurements; a regular PR will not erase the data from Git history. The plan
+keeps January 3 historical limitations and the measured-versus-predicted L+R
+distinction explicit.
+
+Files changed: `docs/REVIEW_REMEDIATION_PLAN.md`, `PROGRESS.md`.
+
+Validation: `git diff --check` passed. Documentation-only change; no
+application or data behavior was changed.
+
+Known limitation: implementation stages must wait for review and merge of PR
+#35, then each start from the latest merged `main`.
+
+Next recommended task: review the plan in PR #35; after approval and merge,
+start Stage 1 in a new session.
+
 ## Review findings disposition and reprioritized backlog
 
 ## December 29 P0 retake checks
