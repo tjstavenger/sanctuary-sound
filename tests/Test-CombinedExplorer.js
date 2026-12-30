@@ -7,10 +7,14 @@ const { combinedSeries, combinedBounds } = require('../webapp/combined.js');
 const html = fs.readFileSync('webapp/index.html', 'utf8');
 const speakerRadios = [...html.matchAll(/<input\b[^>]*name="speaker"[^>]*>/g)].map(m => m[0]);
 assert.equal(speakerRadios.filter(radio => /\bchecked\b/.test(radio)).length, 1);
-assert.match(speakerRadios.find(radio => /\bchecked\b/.test(radio)), /value="LR"/);
+assert.match(speakerRadios.find(radio => /\bchecked\b/.test(radio)), /value="L"/);
+assert.match(speakerRadios.find(radio => /value="LR"/.test(radio)), /L\+R \(Old predicted · New measured\)/);
 const select = id => html.match(new RegExp('<select id="' + id + '">([\\s\\S]*?)</select>'))[1];
 assert.match(select('range'), /<option value="all" selected>Full Spectrum<\/option>/);
-assert.match(select('floor-speaker'), /<option value="LR" selected>/);
+assert.match(select('floor-speaker'), /<option value="L" selected>Left<\/option>/);
+assert.match(select('floor-speaker'), /L\+R \(Old predicted · New measured\)/);
+assert.match(select('floor-session'), /Old \(Jan 3, 2026\)/);
+assert.match(select('floor-session'), /New \(Dec 29, 2026\)/);
 assert.ok(select('floor-frequency').includes('<option value="full" selected>Full range (150–20,000 Hz)</option>'));
 assert.match(select('floor-mode'), /<option value="estimated" selected>Estimated heatmap<\/option>/);
 assert.doesNotMatch(select('floor-mode'), /<option value="measured" selected>/);
@@ -29,6 +33,9 @@ for (const session of ['old', 'new']) {
   }
 }
 assert.deepEqual(combinedSeries(fixture, 'difference').series[0].values, [2, null, 0]);
+assert.equal(combinedSeries(fixture, 'old').series[0].label, 'Old · Jan 3, 2026 · predicted');
+assert.equal(combinedSeries(fixture, 'new').series[0].label, 'New · Dec 29, 2026 · measured');
+assert.match(combinedSeries(fixture, 'difference').series[0].label, /measured.*predicted/);
 assert.deepEqual(combinedSeries(fixture, 'old', '1').series[0].values, [1, null, -1]);
 assert.deepEqual(combinedSeries(fixture, 'compare', '1').counts.old, [10, 9, 10]);
 assert.deepEqual(combinedSeries(fixture, 'old').series[0].values, [5.5, 0, -5.5]);

@@ -2,13 +2,24 @@
 const FLOOR_RESPONSE_SCALE_DB = 3;
 
 function floorGuide(metric, speaker = 'L', session = 'old') {
-  if (speaker === 'LR') return 'New L+R is measured with both speakers playing. Old L+R response is predicted for identical mono input. Interference can change rapidly between seats.';
   const descriptions = {
     spl: 'Compare relative sound levels across locations.',
-    c50_db: 'Higher C50 means more early sound relative to late sound.',
+    c50_db: 'Higher C50 means more early sound relative to late sound. C50 alone does not establish speech intelligibility.',
     t20_s: 'Higher T20 means sound lingers longer.'
   };
-  return (descriptions[metric] ?? '') + (session === 'difference' ? ' Differences use matching locations.' : '');
+  const combined = speaker === 'LR'
+    ? 'New L+R is measured directly on Dec 29, 2026. Old L+R is predicted from Jan 3, 2026 Left and Right measurements for identical mono input. Interference can change rapidly between seats.'
+    : descriptions[metric] ?? '';
+  const historical = session !== 'new'
+    ? ' The Jan 3, 2026 Old session is historical and cannot be remeasured or corrected; playback/calibration may have differed, so cross-session values do not establish absolute loudness.'
+    : '';
+  const oldRight = speaker === 'R' && session !== 'new'
+    ? ' This includes Old Right.' : '';
+  const clarity = speaker === 'LR' && metric === 'c50_db'
+    ? ' C50 alone does not establish speech intelligibility.' : '';
+  const difference = session === 'difference'
+    ? ' Differences compare New (Dec 29, 2026) with Old (Jan 3, 2026) at confirmed matching locations.' : '';
+  return combined + historical + oldRight + clarity + difference;
 }
 
 function floorValue(record, metric, hz) {
@@ -229,11 +240,8 @@ function renderFloor(plan, data, combined, bands) {
     limits.hidden = !band;
     limits.textContent = band ? 'Effective range: ' + band.effective_hz.map(n => Number(n.toFixed(2))).join('–') +
       ' Hz. Legend: band-average relative level (dB).' : '';
-    get('floor-guide-text').textContent = band && speaker !== 'LR'
-      ? 'Compare the band-average relative level across measured locations. ' +
-        (session === 'difference' ? 'Differences use confirmed matching locations. ' : '') +
-        'Blue is lower and red is higher on the scale.'
-      : (band ? 'Compare the band-average relative level across measured locations. ' : '') + floorGuide(metric, speaker, session);
+    get('floor-guide-text').textContent = floorGuide(metric, speaker, session) +
+      (band ? ' Compare the band-average relative level across measured locations.' : '');
     const unit = metric === 't20_s' ? 's' : 'dB';
     const rawValueAt = (point, view, side = speaker) => floorMapValue(plan, data, combined, point, view, side, metric, hz, bands);
     const symmetryControl = get('floor-symmetry');

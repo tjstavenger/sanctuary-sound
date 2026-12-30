@@ -1,5 +1,28 @@
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+$html = Get-Content -Raw (Join-Path $root 'webapp/index.html')
+$combinedJs = Get-Content -Raw (Join-Path $root 'webapp/combined.js')
+$comparisonJs = Get-Content -Raw (Join-Path $root 'webapp/comparison.js')
+$floorJs = Get-Content -Raw (Join-Path $root 'webapp/floor.js')
+if ($html -notmatch 'name="speaker" value="L" checked' -or
+    $html -notmatch 'id="floor-speaker"[^>]*>[\s\S]*?<option value="L" selected>Left</option>') {
+    throw 'The chart and floor-plan defaults must use measured Left.'
+}
+if ($html -notmatch 'L\+R \(Old predicted.*New measured\)' -or
+    $html -notmatch 'Old \(Jan 3, 2026\)' -or $html -notmatch 'New \(Dec 29, 2026\)') {
+    throw 'Speaker labels must distinguish measured and predicted L+R and show session dates.'
+}
+if ($combinedJs -notmatch 'Old.*Jan 3, 2026.*predicted' -or
+    $combinedJs -notmatch 'New.*Dec 29, 2026.*measured' -or
+    $combinedJs -notmatch 'New \(Dec 29, 2026\) measured.*Old \(Jan 3, 2026\) predicted') {
+    throw 'Combined chart legends must distinguish dated Old predictions from New measurements.'
+}
+if ($comparisonJs -notmatch 'cannot be remeasured or corrected' -or
+    $comparisonJs -notmatch 'C50 alone does not establish speech intelligibility' -or
+    $floorJs -notmatch 'cannot be remeasured or corrected' -or
+    $floorJs -notmatch 'C50 alone does not establish speech intelligibility') {
+    throw 'Chart and floor-plan guidance must disclose the historical Old session and C50 limitation.'
+}
 $temp = Join-Path ([IO.Path]::GetTempPath()) ('sanctuary-explorer-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $temp | Out-Null
 try {

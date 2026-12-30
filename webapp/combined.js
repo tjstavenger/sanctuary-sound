@@ -13,10 +13,10 @@ function combinedSeries(data, view, location = 'all') {
   if (view !== 'old' && view !== 'new') location = 'all';
   const old = summary('old'), fresh = summary('new');
   const series = [];
-  if (view === 'compare' || view === 'old') series.push({ key: 'old', label: 'Old · predicted', values: old.values });
-  if (view === 'compare' || view === 'new') series.push({ key: 'new', label: 'New · measured', values: fresh.values });
+  if (view === 'compare' || view === 'old') series.push({ key: 'old', label: 'Old · Jan 3, 2026 · predicted', values: old.values });
+  if (view === 'compare' || view === 'new') series.push({ key: 'new', label: 'New · Dec 29, 2026 · measured', values: fresh.values });
   if (view === 'difference') series.push({
-    key: 'difference', label: 'New − old · measured vs predicted',
+    key: 'difference', label: 'New (Dec 29, 2026) measured − Old (Jan 3, 2026) predicted',
     values: fresh.values.map((value, i) => old.counts[i] === 10 && fresh.counts[i] === 10 ? value - old.values[i] : null)
   });
   return { x, series, counts: { old: old.counts, new: fresh.counts } };

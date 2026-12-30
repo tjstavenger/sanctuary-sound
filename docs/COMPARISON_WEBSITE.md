@@ -17,14 +17,15 @@ These display bins smooth fine detail and are not raw measurements.
 
 ## L+R frequency response
 
-The new session uses the directly measured December 29 L+R exports at all ten
-locations. Their display bins use the same arithmetic dB binning and session
-reference as L and R. New L+R clarity and T20 use REW export metrics with
-the same fit screening as other measurements. Old L+R clarity and decay
-measurements are unavailable. The old response remains a prediction as
-described below. L+R differences compare a measurement with a prediction.
+The new session uses the directly measured December 29, 2026 L+R exports at all
+ten locations. Their display bins use the same arithmetic dB binning and
+session reference as L and R. New L+R clarity and T20 use REW export metrics
+with the same fit screening as other measurements. Old L+R clarity and decay
+measurements are unavailable. The January 3, 2026 Old response remains a
+prediction as described below. Legends identify Old L+R as predicted and New
+L+R as measured; L+R differences compare a measurement with a prediction.
 
-The old L+R selection uses the Stage 2 vector sum of raw complex
+The Old L+R selection uses the historical Stage 2 vector sum of raw complex
 pressures for each within-session pair. The shared session reference is
 subtracted after summation. Each display bin averages the resulting dB
 samples, and each session summary gives available locations equal weight.
@@ -42,10 +43,12 @@ With operator confirmation, that calculation was applied to the ten old
 pairs. Other old pairs were not individually compared with REW. Difference
 requires all ten locations in both sessions.
 
-The prediction assumes identical mono input, shared timing, unchanged gain
-and polarity, and linear behavior. Routing and room conditions can change
-the result. Stereo program material can behave differently. Session
-normalization prevents conclusions about absolute loudness.
+The January 3 Old session is historical and cannot be remeasured or corrected.
+Playback/calibration may have differed between sessions, so comparisons do
+not establish absolute loudness. The prediction assumes identical mono input,
+shared timing, unchanged gain and polarity, and linear behavior. Routing and
+room conditions can change the result. Stereo program material can behave
+differently. Session normalization prevents conclusions about absolute loudness.
 
 Rebuild the public projection after rebuilding the processed data. The old
 prediction uses the checked-in historical Stage 2 data and validation record.
@@ -58,9 +61,9 @@ The projection requires matching passed Stage 1 and Stage 2 records,
 `physical_reference` set to `confirmed`, and `usable_range_hz` as a
 two-number inclusive interval. Evidence must be reviewed before those
 records are changed. The historical validation and derived files support the
-old prediction only in the current app. The historical combined builder is
-disabled for the new measured dataset. RMS and vector averages remain
-diagnostic only.
+Old prediction only in the current app. No New prediction is generated: New
+L+R remains sourced from the direct December 29, 2026 REW measurements. RMS
+and vector averages remain diagnostic only.
 
 The reference is shared by both speakers within a session and is based on
 500–2000 Hz. Playback and calibration levels may differ, so these curves
