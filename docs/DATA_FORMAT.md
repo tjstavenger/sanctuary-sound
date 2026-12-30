@@ -30,8 +30,10 @@ from the December 29 retake. The center session and REW averages are excluded.
 The raw and L+R December 29 MDAT files are recorded separately in session
 provenance. IDs combine session, speaker and the number
 in the original name, for example `old-L-1`. Numbers are identifiers, and
-do not establish physical locations or old/new pairing. Physical mapping
-requires confirmation against the user's notes and annotated plan.
+do not establish physical locations or old/new pairing by themselves. The
+project owner has confirmed that numbered points 1–10 are the same physical
+locations across the Old and New sessions; paired location differences rely
+on this confirmation.
 
 ## Files
 

@@ -72,6 +72,16 @@ for (const speaker of ['L', 'R']) {
   assert.deepEqual(labels, ['Old · Jan 3, 2026 · measured', 'New · Dec 29, 2026 · measured']);
   assert.equal(chartSeries(data, speaker, 'difference', 'spl').series[0].label,
     'New (Dec 29, 2026) − Old (Jan 3, 2026)');
+  for (const location of ['1', '10']) {
+    const old = chartSeries(data, speaker, 'old', 'spl', location);
+    const fresh = chartSeries(data, speaker, 'new', 'spl', location);
+    const difference = chartSeries(data, speaker, 'difference', 'spl', location);
+    assert.deepEqual(old.series[0].values, data.sessions.old[speaker].locations[Number(location) - 1].spl);
+    assert.deepEqual(fresh.series[0].values, data.sessions.new[speaker].locations[Number(location) - 1].spl);
+    assert.match(old.series[0].label, new RegExp(`Location ${location}$`));
+    assert.deepEqual(difference.series[0].values,
+      fresh.series[0].values.map((value, i) => value - old.series[0].values[i]));
+  }
   for (const view of ['compare', 'old', 'new', 'difference']) {
     const full = chartSeries(data, speaker, view, 'spl');
     assert.deepEqual(restrictFrequencyRange(full, 'all'), full);

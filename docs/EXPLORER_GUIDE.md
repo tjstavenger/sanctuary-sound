@@ -17,7 +17,18 @@ cross-session results do not establish absolute loudness. The Old calculation
 was checked against REW at location 1. Changed gain, polarity, timing or room
 conditions can change the prediction. Stereo content can behave differently.
 
-Old and New show session summaries. Compare shows both, and Difference is New minus Old. Above zero means the New value is higher; below zero means it is lower. These are relative-response differences, not absolute playback loudness. The lines summarize locations independently and can hide seat-to-seat variation. The L+R response selector can show one location in either session.
+The Location selector defaults to All locations (average). For frequency
+response, choose 1–10 to inspect an individual measurement. Compare shows the
+Old and New response at that same confirmed physical location; Difference is
+New minus Old there. All locations keeps the ten-measurement session summary.
+Left and Right summaries average their own ten measured responses. New L+R
+averages its ten direct measurements; Old L+R averages ten per-location
+predictions calculated from the Old Left and Right pressures and phases.
+Above zero in Difference means the New relative response is higher; below
+zero means it is lower. These are relative-response differences, not absolute
+playback loudness. Individual curves are binned directly from each raw REW
+export using the chart display method, not REW's own smoothing. C50 and T20
+remain ten-location summaries.
 
 Frequency response shows tonal balance. Each session uses a shared reference based on 500–2,000 Hz. Chart and floor-map frequency summaries use log-frequency weighted power means and exclude frequencies below 150 Hz because the microphone channels use a 150 Hz high-pass filter. Playback levels may have differed, so these curves cannot establish which system was louder. See the [chart methodology](COMPARISON_WEBSITE.md) for averaging and display details.
 

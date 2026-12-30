@@ -27,8 +27,9 @@ The processed set contains 50 numbered measurements:
 
 The center session, REW vector averages, and other non-spatial records are not
 included in the processed dataset. The left/right numbered positions are
-retained as separate traces; numbers alone do not prove physical matching
-between sessions.
+retained as separate traces. Numbers alone do not prove physical matching
+between sessions; the project owner has confirmed that numbered points 1–10
+are the same physical locations across the Old and New sessions.
 
 The SPL and RT60 export validators check the expected retained names and
 formats. Run them from the repository root:
@@ -53,5 +54,6 @@ The REW exports support the extracted values, but do not independently verify
 REW's calculations, acoustic conditions, or all binary MDAT contents. Playback
 and calibration levels may differ between sessions, so normalized comparisons
 describe relative frequency-response shape and do not establish absolute
-loudness. Physical location mapping remains based on the user's notes and
-requires confirmation where indicated by the app.
+loudness. Paired location comparisons rely on the project owner's confirmation
+that numbered points 1–10 represent the same physical locations in both
+sessions.

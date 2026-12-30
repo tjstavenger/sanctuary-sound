@@ -9,15 +9,15 @@ function combinedSeries(data, view, location = 'all') {
       sum + (Number.isFinite(pair.values[i]) ? pair.values[i] : 0), 0) / counts[i] : null);
     return { values, counts };
   }
-  // Locations from different sessions are never treated as matched seats.
-  if (view !== 'old' && view !== 'new') location = 'all';
   const old = summary('old'), fresh = summary('new');
+  const expectedCount = location === 'all' ? 10 : 1;
+  const locationLabel = location === 'all' ? '' : ` · Location ${location}`;
   const series = [];
-  if (view === 'compare' || view === 'old') series.push({ key: 'old', label: 'Old · Jan 3, 2026 · predicted', values: old.values });
-  if (view === 'compare' || view === 'new') series.push({ key: 'new', label: 'New · Dec 29, 2026 · measured', values: fresh.values });
+  if (view === 'compare' || view === 'old') series.push({ key: 'old', label: `Old · Jan 3, 2026 · predicted${locationLabel}`, values: old.values });
+  if (view === 'compare' || view === 'new') series.push({ key: 'new', label: `New · Dec 29, 2026 · measured${locationLabel}`, values: fresh.values });
   if (view === 'difference') series.push({
-    key: 'difference', label: 'New (Dec 29, 2026) measured − Old (Jan 3, 2026) predicted',
-    values: fresh.values.map((value, i) => old.counts[i] === 10 && fresh.counts[i] === 10 ? value - old.values[i] : null)
+    key: 'difference', label: `New (Dec 29, 2026) measured − Old (Jan 3, 2026) predicted${locationLabel}`,
+    values: fresh.values.map((value, i) => old.counts[i] === expectedCount && fresh.counts[i] === expectedCount ? value - old.values[i] : null)
   });
   return { x, series, counts: { old: old.counts, new: fresh.counts } };
 }

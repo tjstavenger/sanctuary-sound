@@ -21,9 +21,13 @@ foreach ($session in @('old', 'new')) {
         if ($sessions.old -and $session -eq 'new' -and $speaker -ne 'LR' -and ($bandGrid -join ',') -ne ($sessions.old[$speaker].bands.hz -join ',')) {
             throw 'Session band grids differ.'
         }
-        $curves = @($measurements | ForEach-Object {
-            ,($bins.Average([double[]]$_.spl_db, [double]$data.session_reference_db.$session))
+        $locations = @(foreach ($measurement in $measurements) {
+            [ordered]@{
+                number = [int]$measurement.number
+                spl = @($bins.Average([double[]]$measurement.spl_db, [double]$data.session_reference_db.$session))
+            }
         })
+        $curves = @($locations | ForEach-Object { ,([double[]]$_.spl) })
         $spl = @(for ($i = 0; $i -lt $bins.Centers.Length; $i++) {
             [math]::Round(($curves | ForEach-Object { $_[$i] } | Measure-Object -Average).Average, 3)
         })
@@ -54,7 +58,9 @@ foreach ($session in @('old', 'new')) {
             }
             [pscustomobject]$entry
         })
-        $sessions[$session][$speaker] = [ordered]@{ count = 10; spl = $spl; bands = $bands; sweep_spread = $sweepSpread }
+        $sessions[$session][$speaker] = [ordered]@{
+            count = 10; spl = $spl; locations = $locations; bands = $bands; sweep_spread = $sweepSpread
+        }
     }
 }
 # The old system has a predicted L+R response only, with no measured decay bands.
@@ -64,6 +70,6 @@ $sessions.old['LR'] = [ordered]@{
             c50_db_count=0; c80_db_count=0; t20_s_count=0 }
     }); sweep_spread = $null
 }
-$result = [ordered]@{ schema_version = 1; frequency_hz = @($bins.Centers); sessions = $sessions }
+$result = [ordered]@{ schema_version = 2; frequency_hz = @($bins.Centers); sessions = $sessions }
 $json = $result | ConvertTo-Json -Depth 12 -Compress
 [System.IO.File]::WriteAllText([System.IO.Path]::GetFullPath($OutputPath), $json + "`n", [System.Text.UTF8Encoding]::new($false))

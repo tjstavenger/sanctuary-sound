@@ -405,3 +405,39 @@ Validation for this confirmation:
 Residual limitation: standalone JavaScript unit suites remain unexecuted
 because Node.js is not installed in this environment. Their focused assertions
 were retained, and the equivalent browser and PowerShell checks passed.
+
+## Individual measurement chart selection
+
+Added a Location selector alongside the existing Left/Right/L+R speaker
+selection. All locations (average) preserves the ten-location summaries;
+locations 1–10 show individual frequency-response curves binned directly from
+each measurement's raw REW export. The same-location Difference view is
+available for Old and New based on the project owner's confirmation that the
+numbered points match physically. Old L+R remains a per-location prediction
+from the Old Left and Right pressures and phases; New L+R remains the average
+of its direct measurements. C50 and T20 continue to show ten-location
+summaries.
+
+Files changed: `webapp/index.html`, `webapp/comparison.js`,
+`webapp/combined.js`, regenerated `webapp/comparison-data.json`,
+`processing/Build-ComparisonData.ps1`, focused comparison/combined tests,
+`docs/COMPARISON_WEBSITE.md`, `docs/EXPLORER_GUIDE.md`,
+`docs/DATA_FORMAT.md`, `docs/DATA_AUDIT.md`, and this file.
+
+Validation:
+
+- Comparison data rebuilt successfully; `Test-ComparisonData.ps1` passed,
+  checking all 50 individual curves against raw exports and all averaged bins.
+- `Test-Comparison.js` and `Test-CombinedExplorer.js` passed.
+- `Test-CombinedExplorer.ps1` passed.
+- `Test-PagesBuild.ps1` passed deterministic-build, link and source checks.
+- Browser interaction verified the average default, per-location Left
+  Difference, per-location predicted/measured L+R Difference, and hiding the
+  location selector for C50.
+- `git diff --check` passed.
+
+Known limitations: individual display bins use the documented chart method,
+not REW's built-in smoothing. C50/T20 remain ten-location summaries. Curves
+show normalized relative response and do not establish absolute loudness.
+
+Next: review the feature PR before merge.
