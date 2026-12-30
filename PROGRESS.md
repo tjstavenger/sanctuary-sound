@@ -441,3 +441,27 @@ not REW's built-in smoothing. C50/T20 remain ten-location summaries. Curves
 show normalized relative response and do not establish absolute loudness.
 
 Next: review the feature PR before merge.
+
+## Align SPL chart frequency choices
+
+Aligned the SPL "Compare the measurements" chart's Frequency or range control
+with the floor plan. It now offers the same individual frequencies (500, 1,000,
+2,000, 4,000, and 8,000 Hz) and range bands (Bass, Midrange, Treble, Speech,
+and Full range). Individual selections use 1/6-octave bounds around each
+center; range selections retain the documented 150 Hz lower boundary and
+approximate 19,999.88 Hz upper boundary.
+
+Files changed: `webapp/index.html`, `webapp/comparison.js`,
+`tests/Test-Comparison.js`, `tests/Test-FloorBands.js`,
+`docs/COMPARISON_WEBSITE.md`, and this file.
+
+Validation:
+
+- `node tests/Test-Comparison.js`: passed.
+- `node tests/Test-FloorBands.js`: passed.
+- `node tests/Test-CombinedExplorer.js`: passed.
+- `git diff --check`: passed.
+
+Known limitations: the individual chart options restrict chart display bins
+to the documented 1/6-octave window; they do not replace direct floor-map
+1/6-octave power averages or add synthesized source samples.

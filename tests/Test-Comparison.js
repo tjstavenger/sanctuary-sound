@@ -1,12 +1,32 @@
 // Run with Node.js: node tests/Test-Comparison.js
 const assert = require('node:assert/strict');
 const data = require('../webapp/comparison-data.json');
+const fs = require('node:fs');
 const {
   chartSeries, chartScale, frequencyRanges, restrictFrequencyRange, frequencyTicks,
   frequencySummaryRows, sweepSummaryRows, chartGuide, differenceGuide, gapGuide, metricAvailabilityGuide,
   combinedMetricGuide, formatFrequency,
   frequencyRangeDescription, zeroReferenceLabel
 } = require('../webapp/comparison.js');
+
+const html = fs.readFileSync('webapp/index.html', 'utf8');
+const rangeSelect = html.match(/<select id="range">([\s\S]*?)<\/select>/)?.[1] ?? '';
+for (const option of [
+  '500', '1000', '2000', '4000', '8000',
+  'bass', 'mid', 'treble', 'speech', 'full'
+]) {
+  assert.match(rangeSelect, new RegExp(`value="${option}"`));
+}
+assert.match(rangeSelect, /Individual frequency/);
+assert.match(rangeSelect, /Relative response ranges/);
+assert.deepEqual(['500', '1000', '2000', '4000', '8000'].map(hz => Number(hz)), [500, 1000, 2000, 4000, 8000]);
+assert.equal(frequencyRanges.full.min, 150);
+assert.ok(frequencyRanges.full.max >= 19000);
+for (const hz of [500, 1000, 2000, 4000, 8000]) {
+  const bounds = frequencyRanges[String(hz)];
+  assert.ok(bounds.min < hz && bounds.max > hz);
+  assert.ok(Math.abs(bounds.max / bounds.min - Math.pow(2, 1 / 6)) < 1e-12);
+}
 
 const bandRatio = Math.pow(2, 1 / 6);
 const bandLow = 1000 / bandRatio;
