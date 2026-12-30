@@ -40,11 +40,11 @@ Room symmetry optionally adds mirrored estimates, shown as dashed diamonds. This
 Frequency-range maps summarize relative level across the selected range with equal weight per octave. The map excludes frequencies below 150 Hz because the microphone channels use a 150 Hz high-pass filter. The full range retains frequencies up to 20,000 Hz. They cannot predict the loudness of speech or music without a source spectrum and calibrated playback levels. See the [chart methodology](COMPARISON_WEBSITE.md) for calculation details.
 
 For dB maps, the legend shows offsets from the yellow median of 0.0 dB.
-Blue shows the lowest offset and red the highest. Point readouts retain the
-selected metric's values and show their offset from the median, so they can be
-compared directly with the legend. Values beyond the color range are labeled;
-their colors are clipped to the nearest endpoint. Decay maps use seconds in
-the legend.
+Blue shows the lowest offset and red the highest. Heatmap hovers show only
+the point's offset from the median, matching the legend. Selected-point
+readouts retain the selected metric's value and its offset. Values beyond the
+color range are labeled in selected-point readouts; their colors are clipped
+to the nearest endpoint. Decay maps use seconds in the legend.
 
 ## Explore the data
 

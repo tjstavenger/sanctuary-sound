@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const bands = require('../webapp/floor-bands.json');
-const { floorMedianScale, floorDifferenceScale, floorColor, floorScaleLabels, floorValueText } = require('../webapp/floor.js');
+const { floorMedianScale, floorDifferenceScale, floorColor, floorScaleLabels, floorValueText, floorHoverValueText } = require('../webapp/floor.js');
 
 assert.equal(floorMedianScale([null, NaN]), null);
 assert.deepEqual(floorMedianScale([1, 2, 9]), { median: 2, low: 1, high: 9 });
@@ -26,6 +26,12 @@ assert.equal(floorValueText(1, 'dB', 'new', 1.8, 1, 5.8), '1.0 dB (-0.8 dB from 
 assert.equal(floorValueText(0, 'dB', 'new', 1.8, 1, 5.8), '0.0 dB (-1.8 dB from median; below color range)');
 assert.equal(floorValueText(2, 'dB', 'difference', 0, -1.8, 1.8), '2.0 dB (above color range)');
 assert.equal(floorValueText(0.9, 's', 'new', 0.8, 0.5, 1.2), '0.9 s');
+assert.equal(floorHoverValueText(1, 'dB', 'new', 1.8, 1, 5.8), '-0.8 dB');
+assert.equal(floorHoverValueText(2.6, 'dB', 'new', 1.8, 1, 2), '+0.8 dB');
+assert.equal(floorHoverValueText(1.8, 'dB', 'new', 1.8, 1, 5.8), '0.0 dB');
+assert.equal(floorHoverValueText(2, 'dB', 'difference', 0, -1.8, 1.8), '+2.0 dB');
+assert.equal(floorHoverValueText(0.9, 's', 'new', 0.8, 0.5, 1.2), '0.9 s');
+assert.equal(floorHoverValueText(1, 'dB', 'new', null, 0, 2), 'Unavailable');
 const newLeft = bands.records.filter(record => record.session === 'new' && record.speaker === 'L');
 const fullRangeScale = floorMedianScale(newLeft.filter(record => record.number <= 9)
   .map(record => record.values.full));

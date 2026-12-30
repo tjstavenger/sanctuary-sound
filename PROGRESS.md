@@ -1,5 +1,23 @@
 # Project Progress
 
+## Clarify floor-map hover values
+
+Heatmap hovers now show only the signed dB offset from the selected median,
+without displaying normalized dB values or color-range annotations. Non-dB
+hover values are unchanged. Selected-point readouts still show the measured
+value and its offset.
+
+Files changed: webapp/floor.js, tests/Test-MedianScale.js,
+docs/EXPLORER_GUIDE.md and PROGRESS.md.
+
+Validation: all JavaScript tests, reproducible Pages build and link checks,
+and Git whitespace checks passed.
+
+Known limitations: none specific to this change.
+
+Next recommended task: review and merge this focused UI change before starting
+other work.
+
 ## Clarify floor-map point colors
 
 Point hovers, selected-point readouts and accessible labels now show dB values
