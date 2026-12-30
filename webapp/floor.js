@@ -1,4 +1,6 @@
 /* Measured values and optional spatial estimates at plan locations. */
+const FLOOR_RESPONSE_SCALE_DB = 3;
+
 function floorGuide(metric, speaker = 'L', session = 'old') {
   if (speaker === 'LR') return 'New L+R is measured with both speakers playing. Old L+R response is predicted for identical mono input. Interference can change rapidly between seats.';
   const descriptions = {
@@ -89,10 +91,15 @@ function floorMedianScale(values) {
   return { median, low: sorted[0], high: sorted[sorted.length - 1] };
 }
 
+function floorResponseScale(values) {
+  const scale = floorMedianScale(values);
+  return scale ? { ...scale, low: scale.median - FLOOR_RESPONSE_SCALE_DB, high: scale.median + FLOOR_RESPONSE_SCALE_DB } : null;
+}
+
 // Cross-session differences are centered on zero, not the median difference.
-function floorDifferenceScale(values) {
+function floorDifferenceScale(values, limit = null) {
   const bounds = floorBounds(values, true);
-  return bounds ? { median: 0, low: bounds[0], high: bounds[1] } : null;
+  return bounds ? { median: 0, low: limit === null ? bounds[0] : -limit, high: limit === null ? bounds[1] : limit } : null;
 }
 
 function floorScaleLabels({ low, median, high }, unit) {
@@ -243,9 +250,9 @@ function renderFloor(plan, data, combined, bands) {
     const seatingPoints = plan.points.filter(p => isSeating(p.x, p.y));
     // Only actual seating points for the current selection determine colors.
     const seatedValues = seatingPoints.map(p => rawValueAt(p.number, session));
-    const scale = session === 'difference'
-      ? floorDifferenceScale(seatedValues)
-      : floorMedianScale(seatedValues);
+    const scale = metric === 'spl'
+      ? session === 'difference' ? floorDifferenceScale(seatedValues, FLOOR_RESPONSE_SCALE_DB) : floorResponseScale(seatedValues)
+      : session === 'difference' ? floorDifferenceScale(seatedValues) : floorMedianScale(seatedValues);
     const valueAt = rawValueAt;
     const { low, high, median } = scale ?? { low: 0, high: 0, median: 0 };
     const hasScale = Boolean(scale);
@@ -259,9 +266,11 @@ function renderFloor(plan, data, combined, bands) {
     }
     get('floor-scale').textContent = hasScale
       ? session === 'difference'
-        ? unit === 'dB' ? 'Difference scale: negative dB is blue, 0 dB is yellow, positive dB is red.'
+        ? metric === 'spl' ? 'Response difference scale: fixed at +/-' + FLOOR_RESPONSE_SCALE_DB + ' dB; 0 dB is yellow, negative is blue and positive is red. Values outside this range are clipped.'
+          : unit === 'dB' ? 'Difference scale: negative dB is blue, 0 dB is yellow, positive dB is red.'
           : 'Difference scale: negative ' + unit + ' is blue, zero is yellow, positive ' + unit + ' is red.'
-        : unit === 'dB' ? 'Seating color scale: dB relative to the yellow median.'
+        : metric === 'spl' ? 'Response color scale: fixed at +/-' + FLOOR_RESPONSE_SCALE_DB + ' dB from the yellow median across response selections. Values outside this range are clipped.'
+          : unit === 'dB' ? 'Seating color scale: dB relative to the yellow median.'
           : 'Selected seating scale: ' + low.toFixed(1) + ' to ' + high.toFixed(1) + ' ' + unit + ' (blue to red).'
       : 'No values available for this selection.';
     if (scale) get('floor-guide-text').textContent += session === 'difference'
@@ -377,5 +386,5 @@ if (typeof document !== 'undefined') {
 }
 
 if (typeof module !== 'undefined' && module.exports) module.exports = {
-  floorValue, floorColor, floorGuide, floorMappingConfirmed, floorLocation, floorPrediction, floorMapValue, floorBounds, floorMedianScale, floorDifferenceScale, floorScaleLabels, floorValueText, floorHoverValueText, floorBandValue, floorSamples, floorSeatingSamples
+  floorValue, floorColor, floorGuide, floorMappingConfirmed, floorLocation, floorPrediction, floorMapValue, floorBounds, floorMedianScale, floorResponseScale, floorDifferenceScale, floorScaleLabels, floorValueText, floorHoverValueText, floorBandValue, floorSamples, floorSeatingSamples
 };
