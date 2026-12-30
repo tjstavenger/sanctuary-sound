@@ -157,6 +157,26 @@ axis. Compare shows both Old and New values, including unavailable values where
 appropriate. Other views show their displayed series. Focus the chart and use
 the arrow keys to move between bins, or Home and End to reach the endpoints.
 
+## Seat-to-seat range
+
+The floor-plan summary reports the minimum and maximum available values and
+their span (maximum minus minimum) across actual seating locations 1–9 for the
+selected speaker, session, metric and frequency or range. It reports the
+number of valid seating values out of nine; unavailable values are omitted and
+never treated as zero. Point 10, near the Tech alcove, is not a seating
+location and is excluded.
+
+The calculation reads the selected point values directly and does not include
+mirrored or interpolated estimates. Old L+R SPL is a calculated prediction;
+New L+R SPL is measured directly. L+R difference values compare the measured
+New response with the predicted Old response. Difference selections use New
+minus Old at confirmed matching locations. SPL range values are normalized
+relative-response dB, selected individual SPL frequencies use the documented
+1/6-octave power average, C50 values are in dB and T20 values are in seconds.
+Relative response is not absolute playback loudness. A small span does not
+establish sound quality or speech intelligibility; C50 and T20 also have the
+limitations described above.
+
 The floor plan shows the value at a numbered marker first. Over the seating
 areas, estimated mode reports the inverse-distance estimate at the pointer
 position. Outside the sample hull it is labeled extrapolated. Mirrored markers

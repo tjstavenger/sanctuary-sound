@@ -102,6 +102,23 @@ function floorMedianScale(values) {
   return { median, low: sorted[0], high: sorted[sorted.length - 1] };
 }
 
+function floorSeatingSummary(points, valueAt) {
+  const seatingNumbers = new Set(points
+    .filter(point => Number.isInteger(point.number) && point.number >= 1 && point.number <= 9)
+    .map(point => point.number));
+  const values = Array.from({ length: 9 }, (_, index) => {
+    const number = index + 1;
+    return seatingNumbers.has(number) ? valueAt(number) : null;
+  }).filter(Number.isFinite);
+  return {
+    minimum: values.length ? Math.min(...values) : null,
+    maximum: values.length ? Math.max(...values) : null,
+    span: values.length ? Math.max(...values) - Math.min(...values) : null,
+    availableCount: values.length,
+    totalCount: 9
+  };
+}
+
 function floorResponseScale(values) {
   const scale = floorMedianScale(values);
   return scale ? { ...scale, low: scale.median - FLOOR_RESPONSE_SCALE_DB, high: scale.median + FLOOR_RESPONSE_SCALE_DB } : null;
@@ -262,6 +279,22 @@ function renderFloor(plan, data, combined, bands) {
       ? session === 'difference' ? floorDifferenceScale(seatedValues, FLOOR_RESPONSE_SCALE_DB) : floorResponseScale(seatedValues)
       : session === 'difference' ? floorDifferenceScale(seatedValues) : floorMedianScale(seatedValues);
     const valueAt = rawValueAt;
+    const summary = floorSeatingSummary(plan.points, number => valueAt(number, session));
+    const summaryElement = get('floor-evenness-summary');
+    const format = value => value.toFixed(1) + ' ' + unit;
+    const summarySource = speaker === 'LR'
+      ? session === 'old' ? ' Old L+R is a calculated prediction, not a direct measurement.'
+        : session === 'new' ? ' New L+R is directly measured.'
+          : ' New L+R is measured; Old L+R is predicted.'
+      : '';
+    const summaryUnavailable = speaker === 'LR' && metric !== 'spl' && session !== 'new'
+      ? ' Old L+R C50 and T20 are unavailable because the SPL prediction does not calculate combined metrics.'
+      : '';
+    summaryElement.textContent = summary.availableCount
+      ? `Minimum ${format(summary.minimum)}; maximum ${format(summary.maximum)}; total span ${format(summary.span)} across ${summary.availableCount} of 9 seating locations.` +
+        (summary.availableCount < summary.totalCount ? ' Missing values are excluded, not treated as zero.' : '') +
+        summarySource
+      : 'No valid values are available for seating locations 1–9; missing values are not treated as zero.' + summaryUnavailable + summarySource;
     const { low, high, median } = scale ?? { low: 0, high: 0, median: 0 };
     const hasScale = Boolean(scale);
     const color = value => floorColor(value, low, high, median);
@@ -394,5 +427,5 @@ if (typeof document !== 'undefined') {
 }
 
 if (typeof module !== 'undefined' && module.exports) module.exports = {
-  floorValue, floorColor, floorGuide, floorMappingConfirmed, floorLocation, floorPrediction, floorMapValue, floorBounds, floorMedianScale, floorResponseScale, floorDifferenceScale, floorScaleLabels, floorValueText, floorHoverValueText, floorBandValue, floorSamples, floorSeatingSamples
+  floorValue, floorColor, floorGuide, floorMappingConfirmed, floorLocation, floorPrediction, floorMapValue, floorBounds, floorMedianScale, floorSeatingSummary, floorResponseScale, floorDifferenceScale, floorScaleLabels, floorValueText, floorHoverValueText, floorBandValue, floorSamples, floorSeatingSamples
 };
