@@ -1,5 +1,36 @@
 # Professional Audio Engineering Review — Sanctuary Sound Analysis
 
+## Review disposition and reprioritized backlog
+
+**Disposition review date:** 2026-12-29
+**Status definitions:** **Addressed** = implemented and checked; **Partial** = implemented on one view or with remaining work; **Open** = not yet implemented or not yet evidence-verified.
+
+| Finding | Status | Current disposition |
+|---|---|---|
+| Right-channel electrical bleed / crosstalk | **Addressed for Dec 29 / Partial for Jan 3 and Dec 26** | The operator confirmed the December 29 routing and all ten retake right-channel exports show normal peak variation and plausible T20 values. January 3, 2026 is the unre-measureable historical old-speaker session: retain its weaker right-channel/`C50` caveats and do not overstate old `R` conclusions. December 26 also retains the prior right-channel plateau/routing caveat. |
+| Ringing T20 artifacts | **Addressed for Dec 29 and Jan 3 / Open for Dec 26** | All ten December 29 left, right and L+R exports and the January 3 historical exports contain no T20 value below 0.2 s. December 26 retains 13 identified ring-outlier values and still requires physical screening before that historical new-speaker data can support stronger decay conclusions. |
+| Difference-map zero centering | **Addressed / P0** | Floor difference maps now use zero as yellow and fixed response differences use ±3 dB around zero. |
+| Relative-response floor scaling | **Addressed / P1** | Response maps now use fixed ±3 dB around the selected seating median; Difference maps use fixed ±3 dB around zero. Clipping is identified in readouts. |
+| Arithmetic dB vs. power averaging | **Partial / P1** | Floor individual frequencies and bands use log-frequency weighted power averaging. Frequency-chart and normalization definitions still need one consistent, documented smoothing policy. |
+| Chart/map range mismatch and HPF handling | **Partial / P1** | The floor map excludes samples below 150 Hz from Bass and Full range summaries. The chart still needs one explicit policy for its 50–20,000 Hz and sub-150 Hz data, and Bass/Full/HPF boundaries should remain visibly consistent. |
+| `L+R` prediction and localized phase discrepancies | **Partial / P0-P1** | Pair-review authorization and data exports are implemented, but the complex sum remains method-dependent and the remeasured right-channel evidence has not yet been verified. Do not present it as a measured both-speakers-playing result for Old. |
+| Point 10 inclusion mismatch | **Partial / P1** | Seating-only heatmap scales and estimates exclude Point 10, and it remains visible in the map/table. It needs a stronger plain-language "Tech alcove / outside seating scale" label. |
+| Contradictory methodology and stale output labels | **Open / P1** | Reconcile remaining contradictions in methodology documents, especially current `combined-stage-2` wording, chart fixed-scale claims, and source/output labels. |
+| Spatial consistency metric | **Open / P1-P2** | Add a clear min-to-max or standard-deviation summary for seating locations 1–9, with plain-language units and limitations. This directly answers the project's room-evenness question. |
+| Unused stale floor-data single-bin SPL | **Open / P2** | Remove or clearly quarantine single-bin fields that can drift from the 1/6-octave display data. |
+| Chart zero reference for SPL and T20 Difference views | **Open / P1** | C50 has a dashed 0 line; SPL and T20 Difference views still need an unmistakable, bold reference line and consistent single-line copy. |
+| `ResizeObserver` loop notification | **Open / P1** | The browser console issue remains; move observer-driven sizing so the callback does not mutate the observed chart synchronously. |
+| Smoothing and chart binning | **Open / P1-P2** | The chart remains rawer than the floor map. Add one selectable/clearly labeled summary smoothing mode, but retain raw values behind expandable technical detail. |
+
+### Reprioritized work
+
+1. **P0 - Contain historical January 3 uncertainty:** treat January 3 old-right/`C50` and old-system comparisons as historically limited. Do not spend implementation effort trying to remeasure or correct the source that is no longer available.
+2. **P0 - Screen December 26 T20 artifacts:** reject or visibly flag ring-outlier values such as `T20 < 0.1 s`, document the rule, and preserve `n/10` availability counts rather than silently producing gaps or zeroes.
+3. **P1 - Finish chart/map consistency:** align range and smoothing language, fix chart Difference zero lines, reconcile methodology contradictions, and add the seat-to-seat evenness summary.
+4. **P1 - Finish accessibility/comprehension quick wins:** fixed chevrons, Hz labels, endpoints, shape legend, Point 10 explanation, and plain C50/T20 direction hints.
+5. **P2 - Present advanced detail safely:** remove stale fields, add a smoothing choice only after the averaging policy is validated, and add optional spatial/coverage detail without changing measured-point honesty.
+
+
 **Review date:** 2026-12-29  
 **Reviewed commit:** `ea71cf3` (`main`)  
 **Scope:** Raw REW exports (`source-data/rew/exports/`), processing pipeline (`processing/`), derived/public JSON datasets (`data/`, `webapp/*.json`), web UI rendering (`webapp/`), and methodology docs (`docs/`).  
@@ -28,6 +59,36 @@ The codebase is clean, reproducible, well-tested against its own invariants, and
 ---
 
 ## 1. Critical Finding: Evidence of Right-Channel Electrical Bleed / Crosstalk
+
+### December 29 retake check
+
+The operator documented the December 29 routing:
+
+- REW input: **Qu 5&6**;
+- the measurement microphone was the only mono signal sent to both input
+  channels;
+- REW playback: **Qu 1&2**;
+- the room microphone that remained active in the earlier measurement was muted.
+
+The December 29 exports do not reproduce the severe December 26 right-channel
+signature. Across 10 `R` measurements:
+
+- impulse peak values range from `0.000944` to `0.004243` (13.050 dB peak
+  span), rather than the approximately `0.016175–0.016182` plateau seen in
+  December 26;
+- peak indices are `48000` in 9 of 10 files, with `R 2` at `48003`;
+- estimated IR start times remain within approximately `-1.000068` to
+  `-0.999948` seconds;
+- high-frequency 12–20 kHz SPL averages vary normally by location and channel,
+  with `R-L` differences from `-17.60 dB` to `+14.85 dB`;
+- no T20 value is below `0.2 s`; the minimum right-channel T20 is `0.370 s`.
+
+This evidence strongly indicates that the retake is free of the previously
+observed right-channel plateau and ring-outlier pattern. It is not a direct
+waveform review of the three `.mdat` containers and does not prove an absence of
+all routing or grounding defects. The checked-in RT60/SPL exports are
+authoritative for the website data only to the extent their REW values are
+trusted.
 
 ### 1.1 Forensic Evidence in Raw REW Exports
 

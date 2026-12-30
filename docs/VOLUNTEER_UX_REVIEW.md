@@ -1,5 +1,40 @@
 # Volunteer Sound Tech UX & Comprehension Review
 
+## Review disposition and reprioritized backlog
+
+**Disposition review date:** 2026-12-29
+**Status definitions:** **Addressed** = implemented and verified; **Partial** = some of the problem is fixed but a volunteer-facing issue remains; **Open** = not yet implemented.
+
+| Finding or recommendation | Status | Disposition |
+|---|---|---|
+| Floor Difference maps use median instead of zero | **Addressed** | SPL differences are now fixed ±3 dB around yellow zero; old/new and median-relative sessions remain separate. |
+| Tiny response spreads look like dramatic coverage holes | **Addressed** | Relative-response maps use a fixed ±3 dB window, with clipped values clearly identified. |
+| C50 0 dB / chart anchoring | **Addressed** | C50 charts show the equal-energy reference line and guide text. |
+| Speech range preset | **Addressed** | Speech (250 Hz–8 kHz) exists in chart and floor controls. Endpoint-label polish remains open. |
+| Date labels on combined response legends | **Partial** | Single-speaker legends distinguish sessions; combined-prediction legend/date consistency still needs final verification. |
+| Default chart opens on L+R predicted | **Open** | Keep as P1 review: the default may switch to measured Left or use a two-panel L/R view once right-channel data integrity is confirmed. Do not publish misleading combined conclusions first. |
+| `0 dB` line on SPL and T20 Difference charts | **Open** | C50 is complete; add bold dashed zero to every Difference chart and simplify single-line copy. |
+| C50/T20 plain-language direction and disabled options | **Partial** | Floor guide text has basic direction hints; chart copy and disabled prediction/range explanations are still not fully volunteer-clear. |
+| T20 0.0 s point and gaps | **Addressed for Dec 29 and Jan 3 / Open for Dec 26** | December 29 and January 3 have no T20 values below 0.2 s. December 26 retains ring-artifact screening needs, and gaps or missing fits should still be explained. |
+| Frequency dropdown needs Hz units | **Open** | Add `Hz` and friendly 1,000-style labels; round effective range to 20,000 Hz. |
+| 141–180-row raw table | **Open** | Add a concise 1/3-octave or 1/6-octave table/view and leave raw bin rows expandable for technical users. |
+| Within-sweep spread explanation | **Partial** | Data is shown, but the table still lacks an explicit plain-language definition, averaging scope, and "lower is flatter" explanation. |
+| Seat-to-seat evenness summary | **Open** | P1: add a simple seating min/max or standard-deviation summary for 1–9 locations. |
+| Point 10 / Tech alcove label | **Partial** | Point 10 remains visible and is excluded from seating scales; add an explicit inline or legend label. |
+| Mirrored-diamond clarity | **Open** | Improve dashed borders/halo and clarify that `(speaker)` means the opposite speaker. |
+| `<select>` chevron wrapping | **Open** | Fix native select layout with inline chevrons and a stable control height on desktop and mobile. |
+| `ResizeObserver` console error | **Open** | Fix as part of chart sizing cleanup. |
+| Floor map shape legend | **Open** | Add inline `Measured / calculated / mirrored` symbols next to the map. |
+| Semantic C50/T20 color palette | **Open** | P2: if added, keep separate metric direction cues and preserve colorblind-safe semantics. |
+| Range-preset endpoints on chart axis | **Partial** | Speech is implemented, but exact 250 Hz and 8 kHz endpoint labels remain not clearly guaranteed on the chart. |
+
+### Reprioritized work
+
+1. **P0 - Label historical limits plainly:** January 3 cannot be remeasured, and December 26 right/T20 artifacts remain historical. Do not use those data as strong evidence of current system performance or as clean defaults.
+2. **P1 - Make remaining conclusions unambiguous:** evenness summary, chart zero lines, plain C50/T20 hints, combined-prediction labels, Point 10/shape labels, and invalid-data explanations.
+3. **P1 - Fix controls and layout:** dropdown chevrons, Hz units, friendly range numbers, exact Speech endpoints, and the chart ResizeObserver issue.
+4. **P2 - Reduce raw complexity:** one clear smoothed-frequency table, clearer spread copy, stronger map semantics, and optional color-direction refinements.
+
 **Review date:** 2026-12-29  
 **Reviewed commit:** `ea71cf3` (`main`)  
 **Perspective:** Volunteer church sound tech team member — comfortable running a Sunday mixer and basic EQ, **not** an acoustic engineer.  

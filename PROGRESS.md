@@ -1,5 +1,64 @@
 # Project Progress
 
+## Review findings disposition and reprioritized backlog
+
+## December 29 P0 retake checks
+
+The operator confirmed the December 29 routing used to eliminate the earlier
+contamination: REW input on Qu 5&6, the measurement microphone as the only mono
+signal sent to both, REW playback on Qu 1&2, and the earlier room microphone
+muted. This confirmed routing, together with the retake export checks, is
+adequate to address the December 29 crosstalk concern in this repository. Direct
+`.mdat` waveform review is optional corroboration rather than a current blocker.
+
+Checked the remeasured December 29 data against the engineering-review P0
+questions.
+
+Right-channel evidence: all ten December 29 `R` RT60 exports showed a peak
+value range of `0.000944–0.004243` (13.050 dB peak span), with 9 of 10 peaks at
+index `48000`; peak amplitude did not reproduce the December 26
+`0.016175–0.016182` plateau. Twelve-to-20 kHz SPL location averages showed
+normal, meaningful location variation (`R-L` ranged from `-17.60 dB` to
+`+14.85 dB` across the ten points).
+
+T20 evidence: no December 29 left, right or L+R RT60 export contained a T20
+value below `0.2 s`. The minimum T20 across the ten December 29 right-channel
+locations was `0.370 s`. This addresses the ring-outlier concern for the
+retake, while December 26 retains the historical 13-value ring-artifact caveat.
+
+No impulse-response `.mdat` waveform review was possible from the text exports
+alone. The December 29 conclusion is therefore an export-based quantitative
+check, not a replacement for direct REW waveform or mixer-routing inspection.
+
+Validation: rebuilt and checked comparison data with
+`processing\Build-ComparisonData.ps1`; `tests\Test-ComparisonData.ps1` passed.
+The December 29 right-channel and T20 analysis was a read-only export check.
+No source `.mdat` or export file was changed.
+
+Marked the engineering and volunteer review findings in
+`docs/ENGINEER_ANALYSIS_REVIEW.md` and `docs/VOLUNTEER_UX_REVIEW.md` as
+Addressed, Partial, or Open.
+
+Addressed findings include zero-centered/fixed ±3 dB response Difference maps,
+fixed relative-response scales, seating-only map calculations, the 150 Hz floor
+high-pass boundary, C50 0 dB chart line, and the Speech range preset. Partial
+items include right-channel and `L+R` evidence, chart/map averaging consistency,
+HPF/range alignment, Point 10 labeling and spread explanations.
+
+The remaining P0 work is now defined more precisely: contain January 3
+historical old-speaker limitations and physically screen the December 26
+ring-artifact values. January 3 cannot be remeasured; December 29 is addressed
+for right-channel crosstalk and T20 quality. Next is P1 chart/map consistency
+and comprehension (zero lines, evenness summary, plain guidance, dropdown/Hz/
+layout fixes), followed by P2 smoothing/table and semantic color refinements.
+
+Files changed: `docs/ENGINEER_ANALYSIS_REVIEW.md`,
+`docs/VOLUNTEER_UX_REVIEW.md`, `PROGRESS.md`.
+
+Validation: read-only code/data cross-check of scale, averaging, T20,
+prediction, layout and copy implementations; `git diff --check` passed.
+No product behavior or source measurements were changed.
+
 ## Engineering and volunteer UX review (docs only)
 
 Completed an independent audio-engineering audit and volunteer sound-tech
