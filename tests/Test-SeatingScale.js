@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const { floorSeatingSamples, floorMedianScale } = require('../webapp/floor.js');
+const { floorSeatingSamples, floorMedianScale, floorSeatingSummary } = require('../webapp/floor.js');
 const read = path => JSON.parse(fs.readFileSync(path, 'utf8').replace(/^\uFEFF/, ''));
 const plan = read('webapp/floor-locations.json');
 const html = fs.readFileSync('webapp/index.html', 'utf8');
@@ -31,4 +31,12 @@ assert.equal(scale.high, 0);
 const mirrored = floorSeatingSamples(plan, 'L', values, true, isSeating);
 assert.ok(mirrored.every(p => p.number !== 10 && isSeating(p.x, p.y)));
 assert.equal(floorSeatingSamples(plan, 'L', values, false, () => false).length, 0);
+
+const seatingPoints = [...Array.from({ length: 9 }, (_, index) => ({ number: index + 1 })), { number: 10 }];
+const summary = floorSeatingSummary(seatingPoints, number => number === 10 ? -1000 : number * 2);
+assert.deepEqual(summary, { minimum: 2, maximum: 18, span: 16, availableCount: 9, totalCount: 9 });
+const partial = floorSeatingSummary(seatingPoints, number => number === 10 ? 1000 : number === 2 ? null : number === 3 ? NaN : number);
+assert.deepEqual(partial, { minimum: 1, maximum: 9, span: 8, availableCount: 7, totalCount: 9 });
+const unavailable = floorSeatingSummary(seatingPoints, () => null);
+assert.deepEqual(unavailable, { minimum: null, maximum: null, span: null, availableCount: 0, totalCount: 9 });
 console.log('Seating scale and interpolation checks passed.');

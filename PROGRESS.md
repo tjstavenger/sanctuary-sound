@@ -159,8 +159,46 @@ Known limitations: JavaScript unit assertions were not run without Node.js.
 The chart changes affect presentation only; measurement data and calculations
 are unchanged.
 
-Next recommended task: after this PR is reviewed/merged and the user approves,
-consider Stage 5, `feature/seating-evenness-summary`.
+## Review-remediation Stage 5 — Add a seating evenness summary
+
+Added a floor-plan seat-to-seat range summary for the current speaker, session,
+measurement, and frequency or range. It reports the minimum, maximum, and
+max-minus-min span across valid values at actual seating locations 1–9, with
+the number of available values out of nine. Missing values are excluded, not
+zero-filled. The summary uses direct point values only; it excludes
+interpolated and mirrored estimates. Point 10 is identified separately as a
+measurement near the Tech alcove. Old L+R predictions are labeled, and
+unsupported Old L+R C50/T20 selections explain why values are unavailable.
+The UI, explorer guide, and methodology document units, normalization,
+limitations, and the difference calculation.
+
+Files changed: `webapp/floor.js`, `webapp/index.html`,
+`tests/Test-SeatingScale.js`, `docs/COMPARISON_WEBSITE.md`,
+`docs/EXPLORER_GUIDE.md`, and this file.
+
+Validation:
+
+- `tests/Test-FloorData.ps1`: passed.
+- `tests/Test-FloorBands.ps1`: passed, including REW export integration and
+  reproducible band data.
+- `tests/Test-PagesBuild.ps1`: passed deterministic builds, publication link,
+  and source-file checks.
+- Browser smoke checks covered Old and New Right, Difference, Old predicted
+  L+R, directly measured New L+R, and unavailable Old L+R C50. Old Left's
+  displayed range matched a manual calculation from the nine table values.
+- Browser-executed calculation cases passed for a hand-checkable full set,
+  missing values, and no available values; the synthetic Point 10 extreme was
+  excluded.
+- `git diff --check`: passed.
+- The standalone JavaScript test could not run because Node.js is unavailable.
+
+Known limitations: values and spans use the selected floor-map frequency/range
+method and remain subject to the documented normalization, measurement, and
+metric limitations. A span summarizes the selected sample only; it does not
+establish sound quality or intelligibility.
+
+Next recommended task: after this PR is merged and the user approves, consider
+Stage 6, `ux/clarify-floor-map-semantics`.
 
 ## Current project context
 

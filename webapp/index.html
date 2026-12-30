@@ -126,6 +126,12 @@
         </div>
         <p id="floor-estimate-note" class="range-explanation" hidden>Estimated heatmap across the marked seating areas. Beyond the outermost measurements, estimates are less reliable.</p>
       <p id="floor-selection" aria-live="polite">Select a numbered point.</p>
+        <h3>Seat-to-seat range</h3>
+        <p id="floor-evenness-summary" class="range-explanation" aria-live="polite"></p>
+        <p class="range-explanation">This summary uses locations 1–9 only. Point 10 is a separate measurement near the Tech alcove, not a seating location. It excludes interpolated and mirrored estimates. Relative response is not absolute loudness, and this range alone does not establish sound quality or speech intelligibility.</p>
+        <details><summary>How this summary is calculated</summary>
+          <p>For the current speaker, session, measurement and frequency or range, the summary reports the minimum and maximum available values at seating locations 1–9; span is maximum minus minimum. The count shows how many of the nine locations had valid values. Missing values are omitted, never filled with zero. Relative-response values are in normalized dB, C50 is in dB, and T20 is in seconds. Difference values are New minus Old at confirmed matching locations. The calculation uses measured point values, except that historical Old L+R is an explicitly labeled prediction; it never includes mirrored or interpolated values.</p>
+        </details>
         <details><summary>Values as a table</summary><div class="table-wrap"><table id="floor-table"><caption>Location values and optional mirrored estimates</caption><thead><tr><th>Point</th><th>Value</th></tr></thead><tbody></tbody></table></div></details>
 
     </div>
