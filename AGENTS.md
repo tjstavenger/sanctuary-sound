@@ -19,7 +19,7 @@ Build the Lord of Life Sanctuary Sound Explorer: a simple, public, static websit
 - Treat original `.mdat` files in `source-data/rew/` as immutable source data.
 - Do not claim the REW file contents have been fully parsed until extraction has been implemented and validated against REW or a trustworthy export.
 - First investigate the actual `.mdat` structure and determine what can be extracted reliably.
-- Exclude the measurement named `R Far Field Dec 26` from spatial comparisons.
+- Keep excluded averages and non-spatial measurements out of analysis datasets.
 - Keep left and right speaker measurements separate.
 - Never synthesize a both-speakers-playing response by averaging separate left/right SPL magnitudes.
 - A separately labeled L+R prediction may use complex pressure summation only for pairs and ranges with confirmed timing and level evidence. See the combined speaker plan.

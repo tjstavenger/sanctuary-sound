@@ -42,7 +42,7 @@ The intended audience is the church sound team and interested congregation membe
 
 ## Source files
 
-1. Copy the two original REW `.mdat` files into `source-data/rew/`.
+1. Keep the retained original REW `.mdat` files in `source-data/rew/`.
 2. Copy the original, unannotated sanctuary blueprint into `source-data/floorplan/`.
 3. Add your annotated working copy of the floor plan to the same folder.
 4. Keep the original files unchanged. Do not overwrite or edit the source measurements.
@@ -57,7 +57,8 @@ Suggested filenames (rename if needed, then update the project configuration/doc
 
 ## Important data rules
 
-- December 26 source files are retained in the repository and excluded from app views.
+- The analysis uses the January 3 Old session and the December 29 New retake.
+- A prior New session was intentionally discarded and is not retained or used.
 - Use the numbered left/right measurements as the intended spatial dataset.
 - Keep left- and right-speaker measurements separate.
 - Do not fabricate a combined L+R response by averaging SPL curves.

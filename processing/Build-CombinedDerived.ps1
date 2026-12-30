@@ -5,7 +5,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $report = Get-Content -Raw -Encoding UTF8 -LiteralPath $ValidationPath | ConvertFrom-Json
-$statuses = @(foreach ($session in @('old','new')) {
+$statuses = @(foreach ($session in @('old')) {
     foreach ($number in 1..10) {
         $matches = @($report.pairs | Where-Object { $_.session -eq $session -and $_.location_id -eq $number })
         if ($matches.Count -ne 1 -or $matches[0].L.id -ne "$session-L-$number" -or $matches[0].R.id -ne "$session-R-$number") {

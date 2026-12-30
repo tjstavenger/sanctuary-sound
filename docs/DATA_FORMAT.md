@@ -25,8 +25,8 @@ recalculate REW's acoustic metrics. See [the audit](DATA_AUDIT.md) for
 sample values and validation limits.
 
 The current dataset contains 50 numbered measurements. Old has ten each for
-L and R. New has ten each for L, R and directly measured L+R from December 29.
-The center session, far-field measurement and REW averages are excluded.
+L and R from January 3. New has ten each for L, R and directly measured L+R
+from the December 29 retake. The center session and REW averages are excluded.
 The raw and L+R December 29 MDAT files are recorded separately in session
 provenance. IDs combine session, speaker and the number
 in the original name, for example `old-L-1`. Numbers are identifiers, and

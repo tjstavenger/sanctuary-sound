@@ -3,30 +3,26 @@
 ## Reviewed change to validation scope
 
 The operator confirmed the measurement conditions and authorized using the
-location-1 REW sums from each session to check the calculation for all
-within-session pairs. The observed 1.821 dB and 1.806 dB peaks were accepted
-for this audience. Other pairs receive modeled predictions after source
-identity and grid checks, with their lack of individual REW comparison
-recorded explicitly. This decision supersedes the per-pair REW comparison
-requirement below for this dataset. Physical old/new floor matching remains
-unconfirmed.
+January 3 Old location-1 REW sum to check the calculation for the Old
+within-session pairs. The Old result was accepted for this audience. Other
+Old pairs receive modeled predictions after source identity and grid checks,
+with their lack of individual REW comparison recorded explicitly. New L+R is
+directly measured on December 29 and is not synthesized from separate
+Left/Right measurements. Physical old/new floor matching remains unconfirmed.
 
 ## Goal and scope
 
-Add L, R and L+R selection for frequency response in the static explorer. L and
-R remain measured traces. L+R is a calculated prediction for the same mono signal
-feeding both speakers at the measured drive levels. It is never labeled as a
-direct measurement. The user confirmed the left/right sweeps at each location
-were taken at the same microphone placement, consecutively, with equal amp
-settings and evenly distributed mono signal. Pair only within a session and
-location. Do not assume old and new locations match across sessions.
+The explorer keeps L and R as measured traces. The New L+R view uses direct
+December 29 measurements. Only the historical Old L+R view is calculated from
+the Old Left and Right traces. Label these origins separately; do not generate
+New predictions or assume old and new locations match across sessions.
 
 This document proposes future work. Each stage requires review before work
 begins. No calculated data or UI is added by this plan.
 
 ## Calculation choices
 
-For each shared frequency bin, let `L` and `R` be exported SPL in dB, and
+For each Old shared frequency bin, let `L` and `R` be exported SPL in dB, and
 `phiL` and `phiR` be phase converted from degrees to radians. Use relative
 pressure units consistently and retain unnormalized source levels for combining.
 
@@ -50,15 +46,16 @@ all three. Do not silently present an average as the predicted sum.
 
 ## Stage 1 — Verify pairing and timing
 
-- Map the 20 within-session L/R pairs by original names and location IDs.
-  Record the user's same-microphone confirmation and verify the mapping against
-  the source exports. Continue excluding `R Far Field Dec 26`.
+- Map the ten retained January 3 Old within-session L/R pairs by original names
+  and location IDs. Record the user's same-microphone confirmation and verify
+  the mapping against the source exports. The New L+R dataset is measured
+  directly.
 - Audit each pair's reference source, IR shifts, delay, gain, polarity and
   window settings. Verify that the reference speaker and its geometry were
   unchanged between sweeps. Equal amp settings alone cannot prove phase
   alignment. Do not align each speaker's impulse peak independently because
   that can remove real travel-time differences.
-- Compare one old and one new pair with REW Trace Arithmetic A+B using the
+- Compare the Old reference pair with REW Trace Arithmetic A+B using the
   original measurements and matching windows and levels. Export unsmoothed
   results with phase where available. Check representative additional pairs
   with different timing settings. Record source IDs, settings, frequency grids,
@@ -81,7 +78,7 @@ all three. Do not silently present an average as the predicted sum.
   results may be used only for explicitly validated pairs and ranges, with
   coverage shown. Fail or missing evidence withholds the vector prediction.
   Start with one example per session, then collect additional REW comparisons
-  as needed for each pair or range before marking it passed.
+  as needed for each Old pair or range before marking it passed.
   Phase-independent diagnostics can remain available as diagnostics only.
 - Confirm floor-map placement separately. Within-session L/R pairing does not
   establish old/new physical pairing. Record mapping evidence and keep spatial
@@ -89,15 +86,16 @@ all three. Do not silently present an average as the predicted sum.
 
 ## Stage 2 — Generate and test derived data
 
-- Add a deterministic local processing step using the existing shared frequency
-  grid and `spl_db` / `phase_degrees` arrays in `measurements.json`. Keep original
-  data immutable. Store derived results separately with source IDs, method,
+- Add a deterministic local processing step for Old using the existing shared
+  frequency grid and `spl_db` / `phase_degrees` arrays in `measurements.json`.
+  Keep original data immutable. Store derived results separately with source IDs, method,
   units, timing validation status, assumptions and version.
-- Test equal in-phase signals (sum +6.02 dB), equal opposite-phase signals
+- Keep New L+R as a direct REW measurement; do not synthesize or replace it.
+  Test Old equal in-phase signals (sum +6.02 dB), equal opposite-phase signals
   (cancellation), unequal levels, RMS and vector average conventions, finite
   output, missing pairs and frequency-grid mismatches. Verify results against
   the REW examples from Stage 1 and document tolerances. Check reproducible
-  builds and exclude the far-field trace.
+  builds and exclude non-spatial source records.
 - Combine raw levels before applying session normalization. Use the existing
   shared `session_reference_db` (the mean of the 20 individual 500–2000 Hz
   reference means) for L, R and predicted L+R. This retains combined gain
@@ -112,11 +110,13 @@ all three. Do not silently present an average as the predicted sum.
 
 ## Stage 3 — Add L+R to the frequency explorer
 
-- Add L, R and L+R selections while preserving current L/R behavior. Default
-  L+R to the validated vector sum. If diagnostics are enabled, label each
-  method explicitly and keep their units and level conventions visible.
-- Provide Old, New and Difference views where valid. Use the same method,
-  frequency range and normalization on both sessions. Show coverage and use
+- Keep L, R and L+R selections while preserving current L/R behavior. Show
+  New L+R as measured and Old L+R as the validated vector prediction. If
+  diagnostics are enabled, label each method explicitly and keep its units
+  and level conventions visible.
+- Provide Old, New and Difference views where valid. Use the same frequency
+  range and normalization; label the Old prediction and New measurement
+  distinctly. Show coverage and use
   equal-weight summaries over validated locations. If coverage differs,
   restrict both summaries to a documented comparable population or suppress the
   difference. Never assume numbered old/new seats are paired. Check chart bins,
@@ -130,9 +130,10 @@ all three. Do not silently present an average as the predicted sum.
 
 ## Stage 4 — Extend spatial views and document limits
 
-- Add the validated prediction to measured-location map views, clearly marking
-  calculated points. Keep any interpolated surface separately labeled as an
-  estimate. Confirm physical mapping before enabling spatial differences.
+- Add the Old prediction and directly measured New L+R to measured-location
+  map views, clearly marking calculated versus measured points. Keep any
+  interpolated surface separately labeled as an estimate. Confirm physical
+  mapping before enabling spatial differences.
   Interference can change rapidly between seats, so warn that interpolated
   L+R is particularly uncertain. Test map values and existing bounds.
 - Keep C50, C80 and T20 unavailable for L+R until a separately validated
@@ -201,8 +202,8 @@ merged before starting Stage 1.
 Read AGENTS.md, README.md, PROGRESS.md, and docs/COMBINED_SPEAKER_PLAN.md.
 Implement Stage 1 only, Verify pairing and timing. Start from the latest
 merged main on a new feature branch and open a PR targeting main.
-Verify the 20 within-session L/R pairs, audit timing and level metadata,
-and compare one old and one new pair against REW A+B when possible.
+Verify the ten retained January 3 Old within-session L/R pairs, audit timing
+and level metadata, and compare the Old reference pair against REW A+B.
 Record pass, partial or fail by pair and range using the approved 95% / 0.5 dB
 target. Treat the 0.03 normalized magnitude error as a diagnostic flag, review
 outliers for systematic discrepancies, and require separate physical-reference
@@ -219,8 +220,9 @@ in the PR. Wait for my review before merging or starting Stage 2.
 Read AGENTS.md, README.md, PROGRESS.md, and docs/COMBINED_SPEAKER_PLAN.md.
 Implement Stage 2 only, Generate and test derived data. Start from the latest
 merged main on a new feature branch and open a PR targeting main.
-Use the Stage 1 validation results. Generate deterministic derived data for
-the vector sum, RMS average and vector average as supported by the evidence.
+Use the Stage 1 validation results. Generate deterministic Old-only derived
+data for the vector sum, RMS average and vector average as supported by the
+evidence. Retain the directly measured New L+R data without synthesizing it.
 Use the shared session reference after summation. Test formulas, edge cases,
 source pairing, normalization, coverage and REW agreement.
 Preserve raw data and document any unvalidated outputs. Do not add UI yet.

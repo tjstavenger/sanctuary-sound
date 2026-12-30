@@ -1,10 +1,9 @@
 # Combined speaker Stage 2 derived data
 
-The subsequent operator review authorized the checked calculation for all
-20 pairs. Location 1 in each session was compared directly with REW.
-Other pairs are modeled using the same method and checked source grids.
-The original Stage 2 record below describes the earlier diagnostic-only state.
-See [Stage 1 validation](COMBINED_STAGE_1_VALIDATION.md) for the current decision.
+The derived dataset contains predictions only for the historical January 3 Old
+session. The New L+R view uses direct December 29 REW measurements. See
+[Stage 1 validation](COMBINED_STAGE_1_VALIDATION.md) for the Old prediction
+evidence.
 
 Run from the repository root in PowerShell
 
@@ -13,17 +12,17 @@ Run from the repository root in PowerShell
 
 The builder reads `data/processed/measurements.json` and the Stage 1 pairing
 report. It writes `data/derived/combined-stage-2.json` without changing source
-measurements. The output is for diagnostics. All current pairs have unconfirmed
-physical timing and `public_prediction_allowed` is false. A future review must
-approve frequency ranges before publishing predictions. The builder refuses a
-pass status until range handling has been reviewed.
+measurements. The output preserves each Old pair's review status and usable
+frequency range. The builder refuses a pass status until the review report has
+approved the range and physical reference. It does not derive New predictions.
 
 For each shared frequency, the vector sum adds complex pressures from raw SPL
 and phase. RMS average is the square root of mean input power. Vector average
 is half the vector sum magnitude. These averages are diagnostics and do not
 represent both speakers playing at their original levels. The calculation
 assumes coherent mono input, shared timing, unchanged gain and polarity, and a
-linear system. Stage 1 REW agreement does not establish those conditions.
+linear system. Old Stage 1 REW agreement does not establish those conditions
+by itself.
 
 The shared session reference is subtracted after combining. This preserves
 combined gain relative to the single-speaker reference. Session levels may
@@ -35,7 +34,7 @@ is also retained for each method, with zero pressure contributing zero power.
 An exact cancellation, or a magnitude within 1e-12 of the summed input
 pressure, is flagged as zero. A bin containing any such sample has null vector
 sum and vector average dB values. Counts describe original samples, including
-zeros. Session coverage counts all ten pairs without pairing old and new seats.
+zeros. Old coverage counts its ten pairs without pairing Old and New seats.
 The common input grid and matching array lengths are required. Missing values
 or pairs fail the build. No interpolation is performed.
 

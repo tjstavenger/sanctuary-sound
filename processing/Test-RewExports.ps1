@@ -2,7 +2,24 @@ param([string]$ExportDirectory = (Join-Path $PSScriptRoot '../source-data/rew/ex
 
 $ErrorActionPreference = 'Stop'
 $culture = [Globalization.CultureInfo]::InvariantCulture
-$results = foreach ($file in Get-ChildItem -LiteralPath $ExportDirectory -Recurse -Filter '*.txt' | Sort-Object FullName) {
+$expected = @()
+foreach ($number in 1..10) {
+    foreach ($side in @('L', 'R')) {
+        $expected += "$number $side Jan 3"
+    }
+}
+foreach ($number in 1..10) {
+    foreach ($speaker in @('L', 'R', 'L+R')) {
+        $expected += "$speaker $number Dec 29"
+    }
+}
+$knownNonSpatial = @('L+R Vector average Dec 29')
+$files = @(Get-ChildItem -LiteralPath $ExportDirectory -Recurse -Filter '*.txt' | Sort-Object FullName)
+$actualNames = @($files | ForEach-Object BaseName)
+if (@(Compare-Object (@($expected) + @($knownNonSpatial)) $actualNames).Count -ne 0) {
+    throw 'SPL export inventory differs from the retained measurements and known non-spatial average'
+}
+$results = foreach ($file in $files | Where-Object { $knownNonSpatial -notcontains $_.BaseName }) {
     $reader = [IO.File]::OpenText($file.FullName)
     $name = $null
     $columns = $false
@@ -43,16 +60,5 @@ $results = foreach ($file in Get-ChildItem -LiteralPath $ExportDirectory -Recurs
     [pscustomobject]@{ Name = $name; Rows = $count; FirstHz = $first; LastHz = $previous }
 }
 if (@($results).Count -eq 0) { throw 'No exports found' }
-$expected = @('R Far Field Dec 26')
-foreach ($number in 1..10) {
-    foreach ($side in @('L', 'R')) {
-        $expected += "$number $side Jan 3"
-        $expected += "$side $number Dec 26"
-    }
-}
-$actual = @($results | ForEach-Object Name)
-if ($actual.Count -ne $expected.Count -or @(Compare-Object $expected $actual).Count -ne 0) {
-    throw 'Export names differ from the expected measurement inventory'
-}
 $results | Group-Object Rows, FirstHz, LastHz | Select-Object Name, Count
-Write-Output "Validated $(@($results).Count) text exports."
+Write-Output "Validated $(@($results).Count) retained SPL exports; excluded the known non-spatial vector average from the measurement set."

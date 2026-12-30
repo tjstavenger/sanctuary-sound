@@ -8,6 +8,10 @@ $ErrorActionPreference = 'Stop'
 $derived = Get-Content -Raw -Encoding UTF8 -LiteralPath $DerivedPath | ConvertFrom-Json
 $validation = Get-Content -Raw -Encoding UTF8 -LiteralPath $ValidationPath | ConvertFrom-Json
 if ($derived.schema_version -ne 1 -or $derived.frequency_hz.Count -ne 180) { throw 'Unsupported derived data.' }
+$derivedPairs = @($derived.pairs)
+if ($derivedPairs.Count -ne 10 -or @($derivedPairs | Where-Object session -ne 'old').Count) {
+    throw 'Historical predictions must contain only the retained Old session.'
+}
 $axis = @($derived.frequency_hz)
 $ratio = $axis[1] / $axis[0]
 $pairs = @(foreach ($pair in @($derived.pairs | Where-Object { $_.session -eq 'old' })) {
@@ -25,7 +29,7 @@ $pairs = @(foreach ($pair in @($derived.pairs | Where-Object { $_.session -eq 'o
             $pair.predicted_sum_relative_db[$i]
         } else { $null }
     })
-    [ordered]@{ session = $pair.session; location_id = $pair.location_id; usable_range_hz = $range; values = $values }
+    [ordered]@{ session = $pair.session; location_id = $pair.location_id; source='predicted'; usable_range_hz = $range; values = $values }
 })
 # New L+R is measured directly in REW. No vector sum or average is used.
 $data = Get-Content -Raw -Encoding UTF8 -LiteralPath $InputPath | ConvertFrom-Json

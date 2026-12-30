@@ -38,12 +38,16 @@ Suggested introductory wording:
 ## 4. Measurement sessions and source data
 
 Known sessions:
-- Old speakers: January 3, 2026 (`sanctuary-avg.mdat` was the original uploaded filename).
-- New speakers: December 26, 2026 (`sanctuary-2026-avg.mdat` was the original uploaded filename).
+- Old speakers: January 3, 2026.
+- New speakers: December 29, 2026 retake, including separate Left, Right and
+  directly measured L+R responses.
 
-The project should retain the original `.mdat` files as immutable source data.
+The project retains its selected original `.mdat` files as immutable source
+data. The center measurement file is not part of the numbered spatial dataset.
 
-The intended spatial data consists of the numbered left/right measurements at 10 distributed physical locations. Exclude the new-session measurement named `R Far Field Dec 26` from spatial comparisons. REW RMS/vector averages may be useful as references, but they are not additional physical locations.
+The intended spatial data consists of numbered left/right measurements at 10
+distributed physical locations. REW RMS/vector averages are not additional
+physical locations and are excluded from the processed dataset.
 
 The user has written descriptions of exact chair locations and will add an annotated floor plan. The original blueprint's chair layout is outdated and must not be treated as the current seating plan.
 
@@ -97,7 +101,10 @@ Keep left and right speaker measurements separate.
 
 Provide Old, New, and Difference views where the data supports valid comparisons. Difference plots must state what is being subtracted and what normalization was applied.
 
-Do not create a synthetic combined L+R response by averaging separate SPL magnitude curves. If the user later measures both speakers playing together, that can be added as a distinct measurement type/session.
+Do not create a synthetic combined L+R response by averaging separate SPL
+magnitude curves. December 29 New L+R is directly measured. Any Old L+R
+prediction must remain separately labeled and use only validated complex
+pressure summation evidence.
 
 ## 8. Floor plan and spatial visualization
 

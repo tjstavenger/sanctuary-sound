@@ -1,237 +1,127 @@
 {
-    "schema_version":  1,
-    "pairs":  [
-                  {
-                      "session":  "old",
-                      "location_id":  1,
-                      "left_id":  "old-L-1",
-                      "right_id":  "old-R-1",
-                      "physical_reference":  "confirmed",
-                      "usable_range_hz":  [
-                                              50.170898,
-                                              19999.87793
-                                          ],
-                      "accepted_max_db_error":  1.8211242833409689,
-                      "accepted_max_normalized_error":  0.075923456654764854,
-                      "sha256":  [
-                                     "9539B034B1D4A0D25A084F243E77CD39190918603B113F3548BC704E40020F51",
-                                     "74D996C2A7FB36F0DC98E98253237CF62A44C1EC6A92CDAB9B69F34A46E8FB83",
-                                     "41F12DC81915BDD21171929E0FFAF1195BC43332A2A7B46D5C5F2BE74B88C5FD"
-                                 ],
-                      "rationale":  "Operator confirmed measurement conditions and accepted the observed localized peaks for this audience and modeling purpose. Cause of local discrepancies remains unresolved."
-                  },
-                  {
-                      "session":  "new",
-                      "location_id":  1,
-                      "left_id":  "new-L-1",
-                      "right_id":  "new-R-1",
-                      "physical_reference":  "confirmed",
-                      "usable_range_hz":  [
-                                              50.170898,
-                                              19999.87793
-                                          ],
-                      "accepted_max_db_error":  1.806386137069633,
-                      "accepted_max_normalized_error":  0.08226844523737542,
-                      "sha256":  [
-                                     "F259A49E1D8232A6F76B0895AC87C1A2728BFFC2E8083AA90CDD3E8BDB8B89B7",
-                                     "6D5113C6F5F8F039AFFD92F8D04B25057932141882154E6A12F5283B07AE3E1D",
-                                     "73F40F1023FA65E1760A5296D725A81D829E8097389A4B929EEE5234B877A36B"
-                                 ],
-                      "rationale":  "Operator confirmed measurement conditions and accepted the observed localized peaks for this audience and modeling purpose. Cause of local discrepancies remains unresolved."
-                  }
-              ],
-    "method_review":  {
-                          "authorization":  "Operator requested applying the calculation to all pairs using the representative REW sums as method checks.",
-                          "reference_pairs":  [
-                                                  "old-L-1/R-1",
-                                                  "new-L-1/R-1"
-                                              ],
-                          "usable_range_hz":  [
-                                                  50.170898,
-                                                  19999.87793
-                                              ],
-                          "physical_reference":  "confirmed",
-                          "modeled_pairs":  [
-                                                {
-                                                    "session":  "old",
-                                                    "location_id":  2,
-                                                    "left_id":  "old-L-2",
-                                                    "right_id":  "old-R-2",
-                                                    "sha256":  [
-                                                                   "F9B7C86F316B0A6CCBA3DA6C1F70AFE6128E27B7F378C754B767A80B554A7A3E",
-                                                                   "80DD1B31FF3AEEAEE8535D2B23099A7AF5C9EC829D70A4688FF7712C184A66BE"
-                                                               ]
-                                                },
-                                                {
-                                                    "session":  "old",
-                                                    "location_id":  3,
-                                                    "left_id":  "old-L-3",
-                                                    "right_id":  "old-R-3",
-                                                    "sha256":  [
-                                                                   "4A078AF48EA6CF0F2E139EB09EFD38176DC90348CA883352F583F0A89154FE91",
-                                                                   "6515D4E43A3363F4C3189B27ADC43E5CF56BC682F754E75F8667A6D984AA6F30"
-                                                               ]
-                                                },
-                                                {
-                                                    "session":  "old",
-                                                    "location_id":  4,
-                                                    "left_id":  "old-L-4",
-                                                    "right_id":  "old-R-4",
-                                                    "sha256":  [
-                                                                   "4512A727EB67369738220387AA1B5E9BEEFFE67E12446E443B0B671600749B41",
-                                                                   "3251E4F08CD7F03D17804BD96C9F653109D2629A0C28CBD599290E997454C978"
-                                                               ]
-                                                },
-                                                {
-                                                    "session":  "old",
-                                                    "location_id":  5,
-                                                    "left_id":  "old-L-5",
-                                                    "right_id":  "old-R-5",
-                                                    "sha256":  [
-                                                                   "A2CD267F9EC1DD2740FCD110D58784094937E4EA3301FA8AEA0B0104EC18B3BC",
-                                                                   "F2F6409C2B1922BDCA9CACE55FE741FF1F65CC17F2B379B0A882B2A77EC0DECD"
-                                                               ]
-                                                },
-                                                {
-                                                    "session":  "old",
-                                                    "location_id":  6,
-                                                    "left_id":  "old-L-6",
-                                                    "right_id":  "old-R-6",
-                                                    "sha256":  [
-                                                                   "E766AC68AFD1C123902ED8BB1A047F0E143AE98E4A49EBDFFAF87BE28ABC2AE4",
-                                                                   "B0D667DA9A8D077F529FAE73CC5D7A6944C67F62963CDCE047F69B8EE95EED77"
-                                                               ]
-                                                },
-                                                {
-                                                    "session":  "old",
-                                                    "location_id":  7,
-                                                    "left_id":  "old-L-7",
-                                                    "right_id":  "old-R-7",
-                                                    "sha256":  [
-                                                                   "06797E00561FF00CFF94FE6E0C3A6482F06AFDC893E57AC50F1C88CC09121CA8",
-                                                                   "6AB331A87A121FCA842C21829CC0D1786F952A032D2018CFE1677A1A67E793C3"
-                                                               ]
-                                                },
-                                                {
-                                                    "session":  "old",
-                                                    "location_id":  8,
-                                                    "left_id":  "old-L-8",
-                                                    "right_id":  "old-R-8",
-                                                    "sha256":  [
-                                                                   "7808DA747577B0AD5B7C412E2F95E219E7567677B909AFB3FF931F87A091B67F",
-                                                                   "A5D970D4A690A296D6071C06E145753B09B85361744800718137FDA1875ABC7D"
-                                                               ]
-                                                },
-                                                {
-                                                    "session":  "old",
-                                                    "location_id":  9,
-                                                    "left_id":  "old-L-9",
-                                                    "right_id":  "old-R-9",
-                                                    "sha256":  [
-                                                                   "94168A17D476C7CD2D1DDDB919AE36683BD4DBAAB5D3B81B7754CE631E398C4C",
-                                                                   "2AF94D1B02BDF01022F314A768AA834B4CC6DF0203A81E041696ADBEA4EB4EE5"
-                                                               ]
-                                                },
-                                                {
-                                                    "session":  "old",
-                                                    "location_id":  10,
-                                                    "left_id":  "old-L-10",
-                                                    "right_id":  "old-R-10",
-                                                    "sha256":  [
-                                                                   "2F6FCB9D22F6168E16846813AFFE9974A00231572630B1BA8A6C5E16B51A2E09",
-                                                                   "C4FBEF536DAB1FCC4FC0B2AB73777FEE6A6666CF74779368BDB39D14D0427B9E"
-                                                               ]
-                                                },
-                                                {
-                                                    "session":  "new",
-                                                    "location_id":  2,
-                                                    "left_id":  "new-L-2",
-                                                    "right_id":  "new-R-2",
-                                                    "sha256":  [
-                                                                   "A66A5ADFEBD9F5E4488773388CACBE87A768BC91158C57CA1CCBA68B9DED8DD0",
-                                                                   "9DEAA24559F80E411093497C5D03B7A62637560115286B6BD94BFDCF817D5BBF"
-                                                               ]
-                                                },
-                                                {
-                                                    "session":  "new",
-                                                    "location_id":  3,
-                                                    "left_id":  "new-L-3",
-                                                    "right_id":  "new-R-3",
-                                                    "sha256":  [
-                                                                   "4A0C755B0A50F49AD62FF6C197881A5007BBE9197DBC62547C004E8569C6B0AF",
-                                                                   "EED27ED4618A4CC7DFB725A05FF6FB4F6257974E3F0D3A18227C4B19C5649C45"
-                                                               ]
-                                                },
-                                                {
-                                                    "session":  "new",
-                                                    "location_id":  4,
-                                                    "left_id":  "new-L-4",
-                                                    "right_id":  "new-R-4",
-                                                    "sha256":  [
-                                                                   "CB557D1F16C070670470B86B7896430A4D0D77FE90C2C61FD94FB40DD9F1DF65",
-                                                                   "B81B76004A4CBB74DA5B7F62E4792E9DD3C2F4F5403774E8BFD60AE5947889FA"
-                                                               ]
-                                                },
-                                                {
-                                                    "session":  "new",
-                                                    "location_id":  5,
-                                                    "left_id":  "new-L-5",
-                                                    "right_id":  "new-R-5",
-                                                    "sha256":  [
-                                                                   "8027DD50762B87EACA717958BEC309749C683A752EC054F43942B076BB918ED9",
-                                                                   "C3A1FA786ADAB330824CF1B77D3C969F556B97511BD3039984710781E206C090"
-                                                               ]
-                                                },
-                                                {
-                                                    "session":  "new",
-                                                    "location_id":  6,
-                                                    "left_id":  "new-L-6",
-                                                    "right_id":  "new-R-6",
-                                                    "sha256":  [
-                                                                   "0B7A50E260B59C1FFFB00601CE5B82E22D2872C2EC5D56D65F7A3957B19AA684",
-                                                                   "6A6698909737F7C916EF2F3D6AB65CEFE4D3B52E81C6E00E738740E6B365D0B5"
-                                                               ]
-                                                },
-                                                {
-                                                    "session":  "new",
-                                                    "location_id":  7,
-                                                    "left_id":  "new-L-7",
-                                                    "right_id":  "new-R-7",
-                                                    "sha256":  [
-                                                                   "75531084A5BA4F2F07C86C6D6F566BBAD3E07D4975691581ACBCDA4B2D096233",
-                                                                   "283CFE4878B2A1AB5C683EA836E6094A6E28C92A4C228A0116E0AFC29D05E75F"
-                                                               ]
-                                                },
-                                                {
-                                                    "session":  "new",
-                                                    "location_id":  8,
-                                                    "left_id":  "new-L-8",
-                                                    "right_id":  "new-R-8",
-                                                    "sha256":  [
-                                                                   "E390D8B96786F15416EFE83306DEDD2345812957FEEDCF233CD2DD8C636E52C2",
-                                                                   "5E3AE7F1940C13E747BCC4B614ADC6853324C8A722D27903169CACC92038C521"
-                                                               ]
-                                                },
-                                                {
-                                                    "session":  "new",
-                                                    "location_id":  9,
-                                                    "left_id":  "new-L-9",
-                                                    "right_id":  "new-R-9",
-                                                    "sha256":  [
-                                                                   "97038CA46147B5E49E2BCFAC9F464E5B1C12EC85682C62BC7D3370670CC2CC2D",
-                                                                   "E1D725A9514B15249A767B04885DB7E3580AEF01123E62304159C05CAD841685"
-                                                               ]
-                                                },
-                                                {
-                                                    "session":  "new",
-                                                    "location_id":  10,
-                                                    "left_id":  "new-L-10",
-                                                    "right_id":  "new-R-10",
-                                                    "sha256":  [
-                                                                   "CF43B4271722E0099DBEBEACBEA99B53BDE7B7AE10DF01D8150A1D5DCB1280CA",
-                                                                   "7F21DEBF16B24C0BA92706A45D96A67A7F1ECF49793BFFA40CADEEBA93297EA8"
-                                                               ]
-                                                }
-                                            ]
-                      }
+  "schema_version": 1,
+  "pairs": [
+    {
+      "session": "old",
+      "location_id": 1,
+      "left_id": "old-L-1",
+      "right_id": "old-R-1",
+      "physical_reference": "confirmed",
+      "usable_range_hz": [
+        50.170898,
+        19999.87793
+      ],
+      "accepted_max_db_error": 1.8211242833409689,
+      "accepted_max_normalized_error": 0.07592345665476485,
+      "sha256": [
+        "9539B034B1D4A0D25A084F243E77CD39190918603B113F3548BC704E40020F51",
+        "74D996C2A7FB36F0DC98E98253237CF62A44C1EC6A92CDAB9B69F34A46E8FB83",
+        "41F12DC81915BDD21171929E0FFAF1195BC43332A2A7B46D5C5F2BE74B88C5FD"
+      ],
+      "rationale": "Operator confirmed measurement conditions and accepted the observed localized peaks for this audience and modeling purpose. Cause of local discrepancies remains unresolved."
+    }
+  ],
+  "method_review": {
+    "authorization": "Operator requested applying the calculation to all Old pairs using the representative REW sum as a method check.",
+    "reference_pairs": [
+      "old-L-1/R-1"
+    ],
+    "usable_range_hz": [
+      50.170898,
+      19999.87793
+    ],
+    "physical_reference": "confirmed",
+    "modeled_pairs": [
+      {
+        "session": "old",
+        "location_id": 2,
+        "left_id": "old-L-2",
+        "right_id": "old-R-2",
+        "sha256": [
+          "F9B7C86F316B0A6CCBA3DA6C1F70AFE6128E27B7F378C754B767A80B554A7A3E",
+          "80DD1B31FF3AEEAEE8535D2B23099A7AF5C9EC829D70A4688FF7712C184A66BE"
+        ]
+      },
+      {
+        "session": "old",
+        "location_id": 3,
+        "left_id": "old-L-3",
+        "right_id": "old-R-3",
+        "sha256": [
+          "4A078AF48EA6CF0F2E139EB09EFD38176DC90348CA883352F583F0A89154FE91",
+          "6515D4E43A3363F4C3189B27ADC43E5CF56BC682F754E75F8667A6D984AA6F30"
+        ]
+      },
+      {
+        "session": "old",
+        "location_id": 4,
+        "left_id": "old-L-4",
+        "right_id": "old-R-4",
+        "sha256": [
+          "4512A727EB67369738220387AA1B5E9BEEFFE67E12446E443B0B671600749B41",
+          "3251E4F08CD7F03D17804BD96C9F653109D2629A0C28CBD599290E997454C978"
+        ]
+      },
+      {
+        "session": "old",
+        "location_id": 5,
+        "left_id": "old-L-5",
+        "right_id": "old-R-5",
+        "sha256": [
+          "A2CD267F9EC1DD2740FCD110D58784094937E4EA3301FA8AEA0B0104EC18B3BC",
+          "F2F6409C2B1922BDCA9CACE55FE741FF1F65CC17F2B379B0A882B2A77EC0DECD"
+        ]
+      },
+      {
+        "session": "old",
+        "location_id": 6,
+        "left_id": "old-L-6",
+        "right_id": "old-R-6",
+        "sha256": [
+          "E766AC68AFD1C123902ED8BB1A047F0E143AE98E4A49EBDFFAF87BE28ABC2AE4",
+          "B0D667DA9A8D077F529FAE73CC5D7A6944C67F62963CDCE047F69B8EE95EED77"
+        ]
+      },
+      {
+        "session": "old",
+        "location_id": 7,
+        "left_id": "old-L-7",
+        "right_id": "old-R-7",
+        "sha256": [
+          "06797E00561FF00CFF94FE6E0C3A6482F06AFDC893E57AC50F1C88CC09121CA8",
+          "6AB331A87A121FCA842C21829CC0D1786F952A032D2018CFE1677A1A67E793C3"
+        ]
+      },
+      {
+        "session": "old",
+        "location_id": 8,
+        "left_id": "old-L-8",
+        "right_id": "old-R-8",
+        "sha256": [
+          "7808DA747577B0AD5B7C412E2F95E219E7567677B909AFB3FF931F87A091B67F",
+          "A5D970D4A690A296D6071C06E145753B09B85361744800718137FDA1875ABC7D"
+        ]
+      },
+      {
+        "session": "old",
+        "location_id": 9,
+        "left_id": "old-L-9",
+        "right_id": "old-R-9",
+        "sha256": [
+          "94168A17D476C7CD2D1DDDB919AE36683BD4DBAAB5D3B81B7754CE631E398C4C",
+          "2AF94D1B02BDF01022F314A768AA834B4CC6DF0203A81E041696ADBEA4EB4EE5"
+        ]
+      },
+      {
+        "session": "old",
+        "location_id": 10,
+        "left_id": "old-L-10",
+        "right_id": "old-R-10",
+        "sha256": [
+          "2F6FCB9D22F6168E16846813AFFE9974A00231572630B1BA8A6C5E16B51A2E09",
+          "C4FBEF536DAB1FCC4FC0B2AB73777FEE6A6666CF74779368BDB39D14D0427B9E"
+        ]
+      }
+    ]
+  }
 }

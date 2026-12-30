@@ -117,7 +117,7 @@ public static class RewDataBuilder
             json.Write("\"reference_band_hz\":[500,2000],\"smoothing\":\"none\",");
             json.Write("\"weighting\":\"Arithmetic mean of linear-grid SPL bins per curve, then equal mean of 20 curves\",");
             json.Write("\"caution\":\"Playback levels may differ; normalized values describe relative shape only\"},");
-            json.Write("\"location_mapping\":\"Number maps to the operator-confirmed physical measurement location used across both sessions\",");
+            json.Write("\"location_mapping\":\"Number is a name identifier only; physical mapping unconfirmed\",");
             json.Write("\"missing\":\"T60M unavailable; null. Full-band rows have null band_hz.\",");
             json.Write("\"sessions\":[");
             for (int s = 0; s < 2; s++)

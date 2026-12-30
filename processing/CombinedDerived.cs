@@ -83,17 +83,15 @@ public static class CombinedDerived
     public static void Build(string input, string output, string[] statuses)
     {
         string json = File.ReadAllText(input);
-        if (json.Contains("\"id\":\"new-LR-"))
-            throw new InvalidDataException("The historical combined builder cannot rebuild the current measured L+R session. Use Build-CombinedExplorer.ps1.");
         double[] axis = Numbers(Field(json, "frequency_hz"));
         if (axis.Length < 180) throw new InvalidDataException("Short grid");
         for (int i=0; i<axis.Length; i++)
             if (axis[i] <= 0 || (i > 0 && axis[i] <= axis[i-1])) throw new InvalidDataException("Invalid grid");
-        Match refs = Regex.Match(json, "\"session_reference_db\":\\{\"old\":([-0-9.Ee+]+),\"new\":([-0-9.Ee+]+)\\}");
+        Match refs = Regex.Match(json, "\"session_reference_db\":\\{\"old\":([-0-9.Ee+]+),\"new\":[-0-9.Ee+]+\\}");
         if (!refs.Success) throw new InvalidDataException("Missing session references");
-        double[] reference = { Number(refs.Groups[1].Value), Number(refs.Groups[2].Value) };
-        MatchCollection starts = Regex.Matches(json, "\"id\":\"(?:old|new)-[LR]-[0-9]+\"");
-        if (starts.Count != 40 || statuses.Length != 20) throw new InvalidDataException("Expected 40 measurements and 20 statuses");
+        double reference = Number(refs.Groups[1].Value);
+        MatchCollection starts = Regex.Matches(json, "\"id\":\"old-[LR]-[0-9]+\"");
+        if (starts.Count != 20 || statuses.Length != 10) throw new InvalidDataException("Expected 20 retained Old measurements and 10 statuses");
         var records = new Dictionary<string, double[][]>();
         for (int i=0; i<starts.Count; i++)
         {
@@ -120,19 +118,17 @@ public static class CombinedDerived
         var bld = new StringBuilder();
         bld.Append("{\"schema_version\":1,\"method_version\":1,\"purpose\":\"Modeled data; public eligibility follows the review report\",\"units\":\"relative dB\",\"timing_validation\":\"See per-pair review basis and physical reference status\",\"assumptions\":\"Coherent mono, unchanged gain, polarity and shared timing, linear system\",\"normalization\":\"Subtract shared session reference after combining raw pressure\",\"aggregation\":\"Arithmetic mean of relative dB on 180 log display intervals; null if any cancellation\",\"frequency_hz\":[");
         for (int i=0; i<count; i++) { if (i>0) bld.Append(','); bld.Append(N(centers[i])); }
-        bld.Append("],\"session_reference_db\":{\"old\":"+N(reference[0])+",\"new\":"+N(reference[1])+"},\"session_coverage\":{");
-        for (int session=0; session<2; session++)
+        bld.Append("],\"session_reference_db\":{\"old\":"+N(reference)+"},\"session_coverage\":{\"old\":{\"pair_count\":10,\"samples_per_display_bin\":[");
+        for (int bin=0; bin<count; bin++)
         {
-            if (session>0) bld.Append(',');
-            bld.Append("\""+(session == 0 ? "old" : "new")+"\":{\"pair_count\":10,\"samples_per_display_bin\":[");
-            for (int bin=0; bin<count; bin++) { if (bin>0) bld.Append(','); bld.Append(10*(edges[bin+1]-edges[bin])); }
-            bld.Append("]}");
+            if (bin>0) bld.Append(',');
+            bld.Append(10*(edges[bin+1]-edges[bin]));
         }
-        bld.Append("},\"pairs\":[");
+        bld.Append("]}},\"pairs\":[");
         int pairIndex = 0;
-        for (int session=0; session<2; session++) for (int location=1; location<=10; location++)
+        for (int location=1; location<=10; location++)
         {
-            string name = session == 0 ? "old" : "new";
+            string name = "old";
             string left = name+"-L-"+location, right = name+"-R-"+location;
             if (!records.ContainsKey(left) || !records.ContainsKey(right)) throw new InvalidDataException("Missing pair " + name+location);
             string status = statuses[pairIndex];
@@ -153,7 +149,7 @@ public static class CombinedDerived
                     for (int method=0; method<3; method++)
                     {
                         if (m[method] == 0) { if (method == 0) zeros[bin]++; continue; }
-                        double relative = m[3]+20*Math.Log10(m[method])-reference[session];
+                        double relative = m[3]+20*Math.Log10(m[method])-reference;
                         values[method][bin] += relative;
                         powers[method][bin] += Math.Pow(10, relative/10);
                     }

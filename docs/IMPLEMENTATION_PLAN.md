@@ -47,7 +47,8 @@ Tasks:
 - Inspect the actual `.mdat` structure using safe, reproducible methods.
 - Determine whether a maintained parser/library exists and whether it supports the file versions.
 - Identify measurements by exact REW name.
-- Confirm the numbered left/right measurements and exclude `R Far Field Dec 26`.
+- Confirm retained numbered measurements and exclude REW averages and
+  non-spatial measurements.
 - Identify which SPL/frequency-response, impulse-response, Clarity, RT/decay, calibration, and metadata fields are available.
 - Determine whether values are directly stored, derived by REW, or would need calculation.
 - If parser support is incomplete, investigate REW-supported text exports or other reliable export paths. Do not reverse-engineer blindly.
@@ -64,7 +65,7 @@ Acceptance criteria:
 
 ### AI Coding Agent prompt — Milestone 0
 
-> Read AGENTS.md, README.md, PROGRESS.md, docs/PROJECT_SPEC.md, and docs/ACOUSTIC_METHODOLOGY.md. Work only on Milestone 0 in docs/IMPLEMENTATION_PLAN.md. Audit the actual REW MDAT files in source-data/rew. Do not build the website. Determine what data can be extracted reliably, identify measurements by name, exclude `R Far Field Dec 26` from the spatial set, and document any limitations. Do not assume a parser works without validating it against REW or a trustworthy export. Create docs/DATA_AUDIT.md and only the minimal scripts needed for the audit. Update PROGRESS.md with results, checks, limitations, and the next step. Keep the task bounded; if the audit cannot be completed safely in one task, stop at a useful checkpoint and document what remains.
+> Read AGENTS.md, README.md, PROGRESS.md, docs/PROJECT_SPEC.md, and docs/ACOUSTIC_METHODOLOGY.md. Work only on Milestone 0 in docs/IMPLEMENTATION_PLAN.md. Audit the retained REW MDAT files in source-data/rew. Do not build the website. Determine what data can be extracted reliably, identify measurements by name, exclude REW averages and non-spatial measurements from the spatial set, and document any limitations. Do not assume a parser works without validating it against REW or a trustworthy export. Create docs/DATA_AUDIT.md and only the minimal scripts needed for the audit. Update PROGRESS.md with results, checks, limitations, and the next step. Keep the task bounded; if the audit cannot be completed safely in one task, stop at a useful checkpoint and document what remains.
 
 ## Milestone 1 — Validated data extraction and processing
 

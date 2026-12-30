@@ -24,9 +24,9 @@ For every stage:
 - Do not merge the PR, start a later stage, or publish the site without user
   approval.
 
-The findings and this plan are being documented in PR #35. Resolve that PR
-before starting Stage 1, then branch each implementation stage from the latest
-merged `main`.
+The findings and this plan were merged in PR #35. Stage 1 can proceed from
+the latest merged `main`; each later stage still starts from the latest merged
+`main` after its prerequisites and user approval.
 
 ## Stage overview and dependencies
 
