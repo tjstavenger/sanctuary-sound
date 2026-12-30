@@ -5,3 +5,4 @@ data/derived/*.json text eol=lf
 data/validation/*.json text eol=lf
 webapp/combined-data.json text eol=lf
 webapp/floor-bands.json text eol=lf
+webapp/floor-data.json text eol=lf

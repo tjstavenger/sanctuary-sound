@@ -94,7 +94,8 @@ claim equivalence to REW smoothing.
 Files changed: `processing/LogFrequencyAveraging.cs`,
 `processing/ComparisonBins.cs`, `processing/FloorBands.cs`,
 `processing/CombinedDerived.cs`, their build scripts, floor-data generation
-and `webapp/floor.js`; focused calculation, projection, floor-data, and
+and `webapp/floor.js`; `.gitattributes` for deterministic floor-data line
+endings; focused calculation, projection, floor-data, and
 interpolation tests; `webapp/comparison-data.json`,
 `webapp/combined-data.json`, `webapp/floor-data.json`,
 `data/derived/combined-stage-2.json`; `docs/COMPARISON_WEBSITE.md`,
