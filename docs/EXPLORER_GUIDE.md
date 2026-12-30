@@ -53,8 +53,11 @@ diamonds show mirrored estimates. A mirrored estimate uses the opposite
 speaker's value from the same numbered measurement point, reflected across
 the plan centerline; it does not represent a measurement from the opposite
 side of the room. Blue is lower and red is higher on the selected scale.
-Yellow is the median of the available seating locations for the selected
-session, speaker, measurement and frequency. Individual relative-response
+For relative response, yellow is the median of available seating locations
+for the selected session, speaker and frequency. C50 and T20 maps use a
+blue-neutral-red scale with text labels for lower/higher C50 or shorter/longer
+decay estimates; the neutral center is the selection median. Neither
+direction is inherently better or worse. Individual relative-response
 frequencies use 1/6-octave power averaging.
 
 The seat-to-seat range summarizes the selected values at seating locations
@@ -74,12 +77,17 @@ Room symmetry optionally adds mirrored estimates, shown as dashed diamonds. This
 Frequency-range maps summarize relative level across the selected range with equal weight per octave. The map excludes frequencies below 150 Hz because the microphone channels use a 150 Hz high-pass filter. The full range extends to the highest available sample, approximately 19,999.88 Hz (nominally 20 kHz). They cannot predict the loudness of speech or music without a source spectrum and calibrated playback levels. See the [chart methodology](COMPARISON_WEBSITE.md) for calculation details.
 
 Relative-response maps use the same fixed color range for every session,
-speaker and frequency/range: -3 to +3 dB from the yellow median. Difference
-maps use fixed -3 to +3 dB around zero, with yellow marking no difference.
-Values outside these limits use the nearest endpoint color. Selected-point
-readouts flag values beyond the color range. Heatmap hovers show the point's
-offset from the median, or from zero in Difference mode. Clarity and decay
-maps retain selection-specific scales; decay uses seconds in the legend.
+speaker and frequency/range: -3 to +3 dB from the yellow median. SPL
+Difference maps use fixed -3 to +3 dB around zero, with yellow marking no
+difference. C50 and T20 Difference maps use a neutral center for zero, with
+blue and red showing opposite directions; labels identify lower/higher C50
+or shorter/longer T20 estimates relative to Old. Their session maps retain
+selection-specific scales centered on the median. Colors describe direction,
+not whether a result is better or worse. Numeric values and marker shapes
+remain available, so color is not the only cue. Values outside scale limits
+use the nearest endpoint color. Selected-point readouts flag values beyond the
+color range. Heatmap hovers show the point's offset from the median, or from
+zero in Difference mode.
 
 ## Explore the data
 

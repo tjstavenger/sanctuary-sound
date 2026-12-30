@@ -79,7 +79,14 @@ caption { text-align: left; padding: 8px; }
 .marker-mirrored { width: 15px; height: 15px; margin: 0 2px; border: 3px dashed #203e43; transform: rotate(45deg); }
 .floor-color-legend { max-width: 300px; }
 .floor-color-key { height: 14px; border: 1px solid #805548; border-radius: 4px; background: linear-gradient(to right, #2459a6, #31b8c6 25%, #ffe073 50%, #f28a38 75%, #b51f36); }
+.floor-color-legend.metric-direction .floor-color-key { background: linear-gradient(to right, #2166ac, #f7f7f7 50%, #b2182b); }
 .floor-color-labels { display: flex; justify-content: space-between; gap: 4px; font-size: .8rem; color: #344c49; }
+.floor-color-labels > span { flex: 1 1 0; min-width: 0; }
+.floor-color-labels > span:nth-child(2) { text-align: center; }
+.floor-color-labels > span:last-child { text-align: right; }
+.floor-color-labels > span > span { display: block; }
+.floor-color-labels > span > span:first-child { font-weight: 650; }
+.floor-color-meaning { max-width: 42rem; font-size: .85rem; }
 #floor-selection { padding: 12px; background: #edf4ef; border-radius: 6px; }
 @media (max-width: 650px) { .floor-layout { grid-template-columns: 1fr; gap: 14px; } }
 @media (max-width: 520px) {
