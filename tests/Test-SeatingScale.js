@@ -4,6 +4,7 @@ const { floorSeatingSamples, floorMedianScale, floorSeatingSummary } = require('
 const read = path => JSON.parse(fs.readFileSync(path, 'utf8').replace(/^\uFEFF/, ''));
 const plan = read('webapp/floor-locations.json');
 const html = fs.readFileSync('webapp/index.html', 'utf8');
+assert.match(html, /Point 10 is a separate measurement near the Tech alcove, not a seating location; it is excluded from seating-area colors and this summary/);
 // The seating paths currently consist of straight polygon edges.
 const polygons = ['seat-left', 'seat-left-center', 'seat-right-center', 'seat-right'].map(id => {
   const path = html.match(new RegExp('id="' + id + '" d="([^"]+)"'))[1];

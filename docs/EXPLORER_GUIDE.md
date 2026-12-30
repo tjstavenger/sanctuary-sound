@@ -34,12 +34,22 @@ See the REW [SPL and phase guide](https://www.roomeqwizard.com/betahelp/help/htm
 
 ## Floor plan
 
-The front is at the top. Numbered markers identify measurement locations; select one to see its value. The plan is simplified. Circles show measured values and squares show calculated values or differences. Blue is lower and red is higher on the selected scale. Yellow is the median of the available seating locations for the selected session, speaker, measurement and frequency. Individual relative-response frequencies use 1/6-octave power averaging.
+The front is at the top. Numbered markers identify measurement locations;
+select one to see its value. The plan is simplified. Circles show measured
+values, squares show calculated values or differences, and outlined dashed
+diamonds show mirrored estimates. A mirrored estimate uses the opposite
+speaker's value from the same numbered measurement point, reflected across
+the plan centerline; it does not represent a measurement from the opposite
+side of the room. Blue is lower and red is higher on the selected scale.
+Yellow is the median of the available seating locations for the selected
+session, speaker, measurement and frequency. Individual relative-response
+frequencies use 1/6-octave power averaging.
 
 The seat-to-seat range summarizes the selected values at seating locations
 1–9 as a minimum, maximum and total span. It shows how many of the nine
 locations have valid values; missing data is not filled with zero. Point 10 is
-a separate measurement near the Tech alcove and is excluded. The summary uses
+a separate measurement near the Tech alcove, not a seating location, and is
+excluded from seating-area colors and the seat-to-seat range. The summary uses
 measured point values, never mirrored or interpolated estimates; historical
 Old L+R is explicitly labeled as a prediction. Relative-response values are
 normalized, not absolute loudness, and a small range alone does not establish

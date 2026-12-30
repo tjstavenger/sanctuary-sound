@@ -76,7 +76,12 @@
     <label class="metric">Map display <select id="floor-mode"><option value="measured">Measured points</option><option value="estimated" selected>Estimated heatmap</option></select></label>
       <label class="metric"><span><input type="checkbox" id="floor-symmetry"> Use room symmetry</span></label>
   </div>
-    <p class="range-explanation" id="floor-symmetry-note" hidden>Dashed diamonds are mirrored estimates.</p>
+    <p class="range-explanation" id="floor-symmetry-note" hidden>Dashed diamonds use the opposite speaker's value from the same numbered measurement point, reflected across the plan centerline. They do not represent measurements from the opposite side of the room.</p>
+  <ul class="floor-marker-key" aria-label="Floor-plan point marker key">
+    <li><span class="marker-symbol marker-measured" aria-hidden="true"></span>Measured value (circle)</li>
+    <li><span class="marker-symbol marker-calculated" aria-hidden="true"></span>Calculated value or difference (square)</li>
+    <li><span class="marker-symbol marker-mirrored" aria-hidden="true"></span>Mirrored estimate (outlined dashed diamond)</li>
+  </ul>
   <div class="floor-layout">
     <svg id="floor-map" viewBox="120 120 1250 1450" role="group" aria-label="Sanctuary floor plan, front at top">
       <defs>
@@ -128,7 +133,7 @@
       <p id="floor-selection" aria-live="polite">Select a numbered point.</p>
         <h3>Seat-to-seat range</h3>
         <p id="floor-evenness-summary" class="range-explanation" aria-live="polite"></p>
-        <p class="range-explanation">This summary uses locations 1–9 only. Point 10 is a separate measurement near the Tech alcove, not a seating location. It excludes interpolated and mirrored estimates. Relative response is not absolute loudness, and this range alone does not establish sound quality or speech intelligibility.</p>
+        <p class="range-explanation">This summary uses locations 1–9 only. Point 10 is a separate measurement near the Tech alcove, not a seating location; it is excluded from seating-area colors and this summary. The summary excludes interpolated and mirrored estimates. Relative response is not absolute loudness, and this range alone does not establish sound quality or speech intelligibility.</p>
         <details><summary>How this summary is calculated</summary>
           <p>For the current speaker, session, measurement and frequency or range, the summary reports the minimum and maximum available values at seating locations 1–9; span is maximum minus minimum. The count shows how many of the nine locations had valid values. Missing values are omitted, never filled with zero. Relative-response values are in normalized dB, C50 is in dB, and T20 is in seconds. Difference values are New minus Old at confirmed matching locations. The calculation uses measured point values, except that historical Old L+R is an explicitly labeled prediction; it never includes mirrored or interpolated values.</p>
         </details>

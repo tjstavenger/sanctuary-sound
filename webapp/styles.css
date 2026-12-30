@@ -66,6 +66,13 @@ caption { text-align: left; padding: 8px; }
 .floor-point text, #floor-speakers text { text-anchor: middle; dominant-baseline: central; font-size: 29px; font-weight: 700; pointer-events: none; }
 .floor-point:focus circle, .floor-point.selected circle,
 .floor-point:focus rect, .floor-point.selected rect { stroke: #b45309; stroke-width: 10; }
+.floor-point .floor-point-label { text-anchor: end; font-size: 17px; font-weight: 650; fill: #203e43; stroke: #f5f7f3; stroke-width: 5px; paint-order: stroke; }
+.floor-marker-key { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 16px; padding: 0; list-style: none; font-size: .9rem; }
+.floor-marker-key li { display: inline-flex; align-items: center; gap: 8px; }
+.marker-symbol { display: inline-block; flex: 0 0 18px; width: 18px; height: 18px; border: 2px solid #203e43; background: #fff; }
+.marker-measured { border-radius: 50%; }
+.marker-calculated { border-radius: 2px; }
+.marker-mirrored { width: 15px; height: 15px; margin: 0 2px; border: 3px dashed #203e43; transform: rotate(45deg); }
 .floor-color-legend { max-width: 300px; }
 .floor-color-key { height: 14px; border: 1px solid #805548; border-radius: 4px; background: linear-gradient(to right, #2459a6, #31b8c6 25%, #ffe073 50%, #f28a38 75%, #b51f36); }
 .floor-color-labels { display: flex; justify-content: space-between; gap: 4px; font-size: .8rem; color: #344c49; }
