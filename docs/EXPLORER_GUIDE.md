@@ -31,7 +31,7 @@ See the REW [SPL and phase guide](https://www.roomeqwizard.com/betahelp/help/htm
 
 ## Floor plan
 
-The front is at the top. Numbered markers identify measurement locations; select one to see its value. The plan is simplified. Circles show measured values and squares show calculated values or differences. Blue is lower and red is higher on the selected scale. Yellow is the median of the available seating locations for the selected session, speaker, measurement and frequency. Each selection has its own scale, so compare patterns of variation and read the legend for numeric values. Individual relative-response frequencies use 1/6-octave power averaging.
+The front is at the top. Numbered markers identify measurement locations; select one to see its value. The plan is simplified. Circles show measured values and squares show calculated values or differences. Blue is lower and red is higher on the selected scale. Yellow is the median of the available seating locations for the selected session, speaker, measurement and frequency. Individual relative-response frequencies use 1/6-octave power averaging.
 
 The estimated heatmap uses nearby points to estimate values across the marked seating sections. Estimates beyond the outermost points are especially uncertain. L+R interference can change rapidly between seats, making its heatmap particularly uncertain.
 
@@ -39,12 +39,13 @@ Room symmetry optionally adds mirrored estimates, shown as dashed diamonds. This
 
 Frequency-range maps summarize relative level across the selected range with equal weight per octave. The map excludes frequencies below 150 Hz because the microphone channels use a 150 Hz high-pass filter. The full range retains frequencies up to 20,000 Hz. They cannot predict the loudness of speech or music without a source spectrum and calibrated playback levels. See the [chart methodology](COMPARISON_WEBSITE.md) for calculation details.
 
-For dB maps, the legend shows offsets from the yellow median of 0.0 dB.
-Blue shows the lowest offset and red the highest. Heatmap hovers show only
-the point's offset from the median, matching the legend. Selected-point
-readouts retain the selected metric's value and its offset. Values beyond the
-color range are labeled in selected-point readouts; their colors are clipped
-to the nearest endpoint. Decay maps use seconds in the legend.
+Relative-response maps use the same fixed color range for every session,
+speaker and frequency/range: -3 to +3 dB from the yellow median. Difference
+maps use fixed -3 to +3 dB around zero, with yellow marking no difference.
+Values outside these limits use the nearest endpoint color. Selected-point
+readouts flag values beyond the color range. Heatmap hovers show the point's
+offset from the median, or from zero in Difference mode. Clarity and decay
+maps retain selection-specific scales; decay uses seconds in the legend.
 
 ## Explore the data
 

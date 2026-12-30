@@ -256,25 +256,29 @@ coverage of those samples.
 L+R sums complex pressures on the original grid first and requires approval
 over the entire effective band. The same modeled-pair approval applies.
 
-Each map uses its own color scale for the selected session, speaker, metric
-and frequency or range. The lowest and highest available seating-area values
-define the endpoints. Yellow marks the median of those values. The scale
-is linear on each side of the median, so the endpoints can be asymmetric.
-Colors show variation within a selection. The same color can represent
-different numeric values in another selection. Interpolated and mirrored values do not
-contribute to the median or bounds. L+R uses only available approved predictions.
-Locations outside the four outlined seating areas remain available as markers
-and in the values table. They do not contribute to scale calculations or
-interpolation. Mirrored estimates must originate from a seating-area point and
-land within a seating area. The outlines are approximate plan annotations.
-Difference maps retain New minus Old in the metric's units and require
-confirmed physical matches. Point labels and the table show the selected
-metric's values without subtracting the color-scale median. Relative response
-still uses the session reference described above.
+Relative-response maps use a fixed color window of +/-3 dB from the median
+of available seating-area measurements. New-minus-Old response maps use fixed
+-3 to +3 dB bounds around zero. These scales are consistent across response
+sessions, speakers and frequencies/ranges. Values outside the window are
+clipped to the nearest endpoint color and identified in point readouts.
+Interpolated and mirrored values do not contribute to the median. L+R uses
+only available approved predictions. Locations outside the four outlined
+seating areas remain available as markers and in the values table, but do not
+contribute to scale calculations or interpolation. Mirrored estimates must
+originate from a seating-area point and land within a seating area. The
+outlines are approximate plan annotations.
 
-For dB maps, legend labels show offsets from the seating median. Yellow is
-0.0 dB, with blue and red showing the minimum and maximum offsets. The point
-readouts retain the selected metric's values. Decay legends remain in seconds.
+Other metric maps retain selection-specific scales: the lowest and highest
+available seating-area values define the endpoints, with the median at yellow.
+Difference maps for those metrics remain centered on zero with bounds based on
+the available differences. Difference maps retain New minus Old and require
+confirmed physical matches. Point labels and the table show selected metric
+values. Relative response still uses the session reference described above.
+
+For relative-response dB maps, the legend labels show -3.0 dB, 0.0 dB and
++3.0 dB. Yellow is the seating median; blue and red are the fixed low and high
+limits. The point readouts retain the selected metric's values and flag values
+outside the color window. Decay legends remain in seconds.
 
 The underlying band values are relative levels, not calibrated playback SPL.
 These summaries describe coverage across a frequency range. Predicting speech

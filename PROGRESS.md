@@ -1,5 +1,56 @@
 # Project Progress
 
+## Evaluate a narrower response color window
+
+Counted values beyond +/-2 dB in every available response selection. In the
+60 old/new response maps, 36 of 540 seating-point values exceed +/-2 dB, across
+24 maps; the affected seating locations are 1, 2, 3, 4, 5, 6 and 9. In the
+30 New-minus-Old maps, 90 of 270 seating-point differences exceed +/-2 dB,
+across 24 maps, and all nine seating locations exceed the limit in at least
+one selection. Point 10, outside the seating areas, also exceeds +/-2 dB in
+14 session maps and 13 Difference maps.
+
+Recommendation: keep +/-3 dB as the shared response and Difference window.
+Using +/-2 would clip one-third of seating-point New-minus-Old values; it is
+an option for stronger contrast only if that additional clipping is intended.
+
+Files changed: PROGRESS.md.
+
+Validation: counts calculated from all five response bands and five smoothed
+frequencies in webapp/floor-bands.json; exact out-of-range locations checked.
+
+Known limitations: point 10 is reported separately because it is visible but
+does not contribute to the seating color scale.
+
+Next recommended task: confirm whether to keep the shared +/-3 dB window.
+
+## Stabilize floor response color scale
+
+Relative-response maps now use a fixed +/-3 dB scale from the seating median,
+and response Difference maps use fixed +/-3 dB bounds around zero. Colors are
+comparable across response sessions, speakers and frequencies/ranges; values
+outside the range are clipped and identified in point readouts. Clarity and
+decay maps retain their existing selection-specific scales.
+
+Files changed: webapp/floor.js, tests/Test-MedianScale.js,
+docs/COMPARISON_WEBSITE.md, docs/EXPLORER_GUIDE.md and PROGRESS.md.
+
+The current data spans up to 7.0 dB between seating locations, with a maximum
+4.8 dB deviation from a selection median; the largest New-minus-Old response
+difference is 5.2 dB. Therefore some response points use clipped endpoint
+colors at the selected +/-3 dB window.
+
+Validation: the deterministic Pages build and link checks passed. Browser
+checks verified the +/-3 dB response and Difference legends and confirmed
+that out-of-range response and difference values are flagged in point labels.
+The Node-based JavaScript test could not run because Node.js is not installed
+in this environment.
+
+Known limitations: values outside the fixed response range are shown at an
+endpoint color; the interface labels this clipping and keeps numeric readouts.
+
+Next recommended task: review and merge this focused UI change.
+
 ## Clarify floor-map hover values
 
 Heatmap hovers now show only the signed dB offset from the selected median,
