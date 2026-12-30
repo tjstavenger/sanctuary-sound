@@ -22,10 +22,10 @@ If Node.js is installed, also run `node tests/Test-Comparison.js` to check
 the comparison calculations. See [chart methodology](docs/COMPARISON_WEBSITE.md)
 for the display calculations and limitations.
 
-The L+R frequency explorer uses an evidence-gated public projection. Rebuild
-it with `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\processing\Build-CombinedExplorer.ps1`.
-See the chart methodology for validation requirements. All 20 pairs use the
-calculation checked against location 1 in each session.
+The L+R explorer uses measured December 29 responses for New and historical
+predictions for Old. Rebuild it with
+`powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\processing\Build-CombinedExplorer.ps1`.
+See the chart methodology for the historical prediction limitations.
 
 ## Build for GitHub Pages
 
@@ -50,13 +50,14 @@ The intended audience is the church sound team and interested congregation membe
 
 Suggested filenames (rename if needed, then update the project configuration/documentation):
 - `source-data/rew/old-speakers-2026-01-03.mdat`
-- `source-data/rew/new-speakers-2026-12-26.mdat`
+- `source-data/rew/sanctuary-2026-12-29-raw.mdat`
+- `source-data/rew/sanctuary-2026-12-29-lr.mdat`
 - `source-data/floorplan/sanctuary-original.png`
 - `source-data/floorplan/sanctuary-annotated.png`
 
 ## Important data rules
 
-- Exclude the new-session measurement named `R Far Field Dec 26` from the spatial comparison.
+- December 26 source files are retained in the repository and excluded from app views.
 - Use the numbered left/right measurements as the intended spatial dataset.
 - Keep left- and right-speaker measurements separate.
 - Do not fabricate a combined L+R response by averaging SPL curves.

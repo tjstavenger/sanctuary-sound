@@ -74,8 +74,8 @@ function chartSeries(data, speaker, view, metric) {
   const x = metric === 'spl' ? data.frequency_hz : data.sessions.old[speaker].bands.map(band => band.hz);
   const old = values('old'), fresh = values('new');
   const series = [];
-  if (view === 'compare' || view === 'old') series.push({ key: 'old', label: 'Old · Jan 2026', values: old });
-  if (view === 'compare' || view === 'new') series.push({ key: 'new', label: 'New · Dec 2026', values: fresh });
+  if (view === 'compare' || view === 'old') series.push({ key: 'old', label: 'Old · Jan 3, 2026', values: old });
+  if (view === 'compare' || view === 'new') series.push({ key: 'new', label: 'New · Dec 29, 2026', values: fresh });
   if (view === 'difference') series.push({
     key: 'difference', label: 'New − old',
     values: fresh.map((value, i) => value == null || old[i] == null ? null : value - old[i])
@@ -139,7 +139,7 @@ function renderComparison(data, combined) {
   function draw() {
     tooltip.hide();
     const combinedRadio = document.querySelector('input[name="speaker"][value="LR"]');
-    combinedRadio.disabled = metricControl.value !== 'spl';
+    combinedRadio.disabled = false;
     if (combinedRadio.disabled && combinedRadio.checked) document.querySelector('input[name="speaker"][value="L"]').checked = true;
     const speaker = document.querySelector('input[name="speaker"]:checked').value;
     const view = document.querySelector('input[name="view"]:checked').value;
@@ -147,7 +147,7 @@ function renderComparison(data, combined) {
     const range = metric === 'spl' ? rangeControl.value : 'all';
     document.querySelector('#range-control').hidden = metric !== 'spl';
     const predicted = speaker === 'LR';
-    const individual = predicted && (view === 'old' || view === 'new');
+    const individual = predicted && metric === 'spl' && (view === 'old' || view === 'new');
     document.querySelector('#location-control').hidden = !individual;
     if (!individual) locationControl.value = 'all';
     for (const option of locationControl.options) {
@@ -155,7 +155,7 @@ function renderComparison(data, combined) {
         pair.session === view && String(pair.location_id) === option.value);
     }
     if (individual && locationControl.selectedOptions[0]?.disabled) locationControl.value = 'all';
-    const result = predicted ? combinedSeries(combined, view, locationControl.value) : chartSeries(data, speaker, view, metric);
+    const result = predicted && metric === 'spl' ? combinedSeries(combined, view, locationControl.value) : chartSeries(data, speaker, view, metric);
     const { x, series } = restrictFrequencyRange(result, range);
     const width = Math.max(260, Math.round(chart.clientWidth));
     const height = width < 520 ? 310 : 370;
@@ -165,7 +165,7 @@ function renderComparison(data, combined) {
     const sx = value => left + Math.log(value / xMin) / Math.log(xMax / xMin) * (right - left);
     const sy = value => bottom - (value - low) / (high - low) * (bottom - top);
     const svg = element('svg', { viewBox: `0 0 ${width} ${height}`, role: 'group', 'aria-labelledby': 'svg-title svg-desc' });
-    svg.append(element('title', { id: 'svg-title' }, `${metrics[metric].label}, ${predicted ? 'L+R predicted' : speaker === 'L' ? 'left speaker' : 'right speaker'}`));
+    svg.append(element('title', { id: 'svg-title' }, `${metrics[metric].label}, ${predicted ? 'L+R' : speaker === 'L' ? 'left speaker' : 'right speaker'}`));
     svg.append(element('desc', { id: 'svg-desc' }, 'Session summaries by frequency. Values are also available in the table below. Gaps indicate unavailable values.'));
     yTicks.forEach(value => {
       const y = sy(value);
@@ -238,7 +238,10 @@ function renderComparison(data, combined) {
       svg.append(cursor, hit);
     }
     chart.replaceChildren(svg);
-    document.querySelector('#chart-guide-text').textContent = predicted ? 'Predicted response for both speakers receiving identical mono input.' + (view === 'difference' ? ' Difference is New minus Old.' : '') : chartGuide(metric, view);
+    document.querySelector('#chart-guide-text').textContent = predicted ? (metric === 'spl'
+      ? 'New L+R was measured with both speakers playing. Old L+R is a calculated prediction for identical mono input.'
+      : 'New L+R clarity and decay come from REW measurements. Old L+R metrics are unavailable.') +
+      (view === 'difference' ? ' Difference is New minus Old where both values are available.' : '') : chartGuide(metric, view);
     const legend = document.querySelector('#legend');
     legend.replaceChildren(...series.map(item => {
       const label = document.createElement('span');

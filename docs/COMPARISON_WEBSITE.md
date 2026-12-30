@@ -15,33 +15,40 @@ and session with equal weight. The x coordinate is the geometric center
 of the interval. The final interval includes the last frequency sample.
 These display bins smooth fine detail and are not raw measurements.
 
-## Predicted L+R frequency response
+## L+R frequency response
 
-The optional L+R selection uses the Stage 2 vector sum of raw complex
+The new session uses the directly measured December 29 L+R exports at all ten
+locations. Their display bins use the same arithmetic dB binning and session
+reference as L and R. New L+R clarity and T20 use REW export metrics with
+the same fit screening as other measurements. Old L+R clarity and decay
+measurements are unavailable. The old response remains a prediction as
+described below. L+R differences compare a measurement with a prediction.
+
+The old L+R selection uses the Stage 2 vector sum of raw complex
 pressures for each within-session pair. The shared session reference is
 subtracted after summation. Each display bin averages the resulting dB
 samples, and each session summary gives available locations equal weight.
 Cancellation bins are unavailable in dB. Old and New can also show one
-approved location within that session. Location numbers do not establish
+location within that session. Location numbers do not establish
 physical matches across sessions.
 
-The public projection includes only pairs marked passed with confirmed
+For the historical old prediction, the public projection includes only pairs marked passed with confirmed
 physical reference evidence and an approved frequency range. Only complete
 display intervals inside that range are included. Difference requires ten
 available locations in each session at the bin. This keeps the two summaries
 equally weighted over complete session populations. Coverage is shown in the
-chart controls area. Location 1 in each session was checked directly against
-REW. With operator confirmation, the validated calculation is applied to all
-20 pairs over the shared comparison range. Other pairs have not been
-individually compared with REW. Difference requires all ten locations in both sessions.
+chart data. Historical location 1 was checked directly against REW.
+With operator confirmation, that calculation was applied to the ten old
+pairs. Other old pairs were not individually compared with REW. Difference
+requires all ten locations in both sessions.
 
 The prediction assumes identical mono input, shared timing, unchanged gain
 and polarity, and linear behavior. Routing and room conditions can change
 the result. Stereo program material can behave differently. Session
 normalization prevents conclusions about absolute loudness.
 
-Rebuild the public projection in PowerShell after rebuilding the derived data
-and reviewing the validation evidence
+Rebuild the public projection after rebuilding the processed data. The old
+prediction uses the checked-in historical Stage 2 data and validation record.
 
     powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\processing\Build-CombinedExplorer.ps1
     powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\Test-CombinedExplorer.ps1
@@ -50,10 +57,10 @@ and reviewing the validation evidence
 The projection requires matching passed Stage 1 and Stage 2 records,
 `physical_reference` set to `confirmed`, and `usable_range_hz` as a
 two-number inclusive interval. Evidence must be reviewed before those
-records are changed. The Stage 1 audit currently records unconfirmed
-references and requires a reviewed update to support an approval. RMS and
-vector averages remain diagnostic only. Spatial predictions use this same
-approved public projection.
+records are changed. The historical validation and derived files support the
+old prediction only in the current app. The historical combined builder is
+disabled for the new measured dataset. RMS and vector averages remain
+diagnostic only.
 
 The reference is shared by both speakers within a session and is based on
 500–2000 Hz. Playback and calibration levels may differ, so these curves
@@ -145,9 +152,16 @@ outdated seating. Coordinates in webapp/floor-locations.json use the annotated
 image's pixel coordinates, measured from its top left. The numbered locations
 follow source-data/floorplan/locations.txt and the annotated image. Left and
 right labels show the annotated speaker positions. The numbered points mark
-actual measurement locations. The project operator confirmed that the same
-numbered locations match across sessions to the accuracy needed for this
-application. The difference option is enabled when the complete mapping loads.
+actual measurement locations. The project operator confirmed that the ten numbered December 29 locations
+are the exact same physical locations used for the previous measurements and
+that the exact same equipment was used. The numbered matches are therefore
+confirmed for cross-session floor-map differences. Difference maps are enabled
+when the complete mapping loads.
+
+Floor-map Difference views use a symmetric scale centered on zero. Yellow
+marks no difference, blue marks negative differences and red marks positive
+differences. Session and individual-frequency maps retain their selection-
+specific median-relative scales.
 
 For a reviewed mapping, set `placement_status` and
 `physical_mapping.status` to `confirmed` in floor-locations.json, record

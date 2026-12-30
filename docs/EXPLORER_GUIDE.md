@@ -4,9 +4,14 @@ The explorer compares measurements from the old and new sanctuary systems. Start
 
 ## Reading the chart
 
-Left and Right show each speaker separately. L+R is a prediction for both speakers receiving identical mono input. It adds the measured complex pressures using their phases. The calculation was checked against REW at location 1 in each session and applied to all pairs with operator-confirmed measurement conditions. Other locations were not individually checked against REW. Changed gain, polarity, timing or room conditions can change the result. Stereo content can behave differently.
+Left and Right show each speaker separately. New L+R uses measurements made
+with both speakers playing on December 29. Old L+R is a prediction for
+identical mono input, calculated from the separate speakers’ pressures and
+phases. The old calculation was checked against REW at location 1. Changed
+gain, polarity, timing or room conditions can change the result. Stereo
+content can behave differently.
 
-Old and New show session summaries. Compare shows both, and Difference subtracts Old from New. A positive difference means New is higher. The lines summarize locations independently and can hide seat-to-seat variation. The L+R location selector can show one prediction in either session.
+Old and New show session summaries. Compare shows both, and Difference subtracts Old from New. A positive difference means New is higher. The lines summarize locations independently and can hide seat-to-seat variation. The L+R response selector can show one location in either session.
 
 Frequency response shows tonal balance. Each session uses a shared reference based on 500–2,000 Hz. Playback levels may have differed, so these curves cannot establish which system was louder. See the [chart methodology](COMPARISON_WEBSITE.md) for averaging and display details.
 
@@ -20,7 +25,7 @@ Speech (250 Hz–8 kHz) focuses on voice body and consonant detail above the mic
 
 C50 compares energy in the first 50 milliseconds with later energy. Early sound includes direct sound and early reflections. At 0 dB the two are equal. Speech understanding also depends on noise, hearing and the voice, so C50 alone cannot establish intelligibility.
 
-T20 estimates reverberation time from part of the decay. The chart shows a band only when all ten measurements have positive T20 and an absolute fit correlation of at least 0.95. This screening does not guarantee an accurate fit. L+R clarity and decay are unavailable.
+T20 estimates reverberation time from part of the decay. The chart shows a band only when all ten measurements have positive T20 and an absolute fit correlation of at least 0.95. This screening does not guarantee an accurate fit. New L+R clarity and decay use REW measurements. Old L+R clarity and decay are unavailable.
 
 See the REW [SPL and phase guide](https://www.roomeqwizard.com/betahelp/help/html/graph_splphase.html) and [filtered impulse response guide](https://www.roomeqwizard.com/betahelp/help/html/graph_filteredir.html).
 
@@ -36,7 +41,10 @@ Frequency-range maps summarize relative level across the selected range with equ
 
 For dB maps, the legend shows offsets from the yellow median of 0.0 dB.
 Blue shows the lowest offset and red the highest. Point readouts retain the
-selected metric's values. Decay maps use seconds in the legend.
+selected metric's values and show their offset from the median, so they can be
+compared directly with the legend. Values beyond the color range are labeled;
+their colors are clipped to the nearest endpoint. Decay maps use seconds in
+the legend.
 
 ## Explore the data
 

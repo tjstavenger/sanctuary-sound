@@ -10,7 +10,7 @@ $bins = [SanctuaryComparisonBins]::new($frequency, 180)
 $sessions = [ordered]@{}
 foreach ($session in @('old', 'new')) {
     $sessions[$session] = [ordered]@{}
-    foreach ($speaker in @('L', 'R')) {
+    foreach ($speaker in $(if ($session -eq 'new') { @('L', 'R', 'LR') } else { @('L', 'R') })) {
         $measurements = @($data.measurements | Where-Object { $_.session -eq $session -and $_.speaker -eq $speaker })
         if ($measurements.Count -ne 10) { throw "Expected 10 measurements for $session $speaker." }
         $bandGrid = @($measurements[0].rew_metrics | Where-Object { $null -ne $_.band_hz } | ForEach-Object { $_.band_hz })
@@ -18,7 +18,7 @@ foreach ($session in @('old', 'new')) {
             $currentGrid = @($measurement.rew_metrics | Where-Object { $null -ne $_.band_hz } | ForEach-Object { $_.band_hz })
             if (($currentGrid -join ',') -ne ($bandGrid -join ',')) { throw 'Inconsistent metric bands.' }
         }
-        if ($sessions.old -and $session -eq 'new' -and ($bandGrid -join ',') -ne ($sessions.old[$speaker].bands.hz -join ',')) {
+        if ($sessions.old -and $session -eq 'new' -and $speaker -ne 'LR' -and ($bandGrid -join ',') -ne ($sessions.old[$speaker].bands.hz -join ',')) {
             throw 'Session band grids differ.'
         }
         $curves = @($measurements | ForEach-Object {
@@ -56,6 +56,13 @@ foreach ($session in @('old', 'new')) {
         })
         $sessions[$session][$speaker] = [ordered]@{ count = 10; spl = $spl; bands = $bands; sweep_spread = $sweepSpread }
     }
+}
+# The old system has a predicted L+R response only, with no measured decay bands.
+$sessions.old['LR'] = [ordered]@{
+    count = 0; spl = @(); bands = @(foreach ($band in $sessions.old.L.bands) {
+        [ordered]@{ hz=$band.hz; c50_db=$null; c80_db=$null; t20_s=$null;
+            c50_db_count=0; c80_db_count=0; t20_s_count=0 }
+    }); sweep_spread = $null
 }
 $result = [ordered]@{ schema_version = 1; frequency_hz = @($bins.Centers); sessions = $sessions }
 $json = $result | ConvertTo-Json -Depth 12 -Compress

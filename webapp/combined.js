@@ -1,4 +1,4 @@
-/* Predicted curves use only the approved public projection. */
+/* Old L+R is predicted. New L+R is measured directly. */
 function combinedSeries(data, view, location = 'all') {
   const x = data.frequency_hz;
   function summary(session) {
@@ -14,9 +14,9 @@ function combinedSeries(data, view, location = 'all') {
   const old = summary('old'), fresh = summary('new');
   const series = [];
   if (view === 'compare' || view === 'old') series.push({ key: 'old', label: 'Old · predicted', values: old.values });
-  if (view === 'compare' || view === 'new') series.push({ key: 'new', label: 'New · predicted', values: fresh.values });
+  if (view === 'compare' || view === 'new') series.push({ key: 'new', label: 'New · measured', values: fresh.values });
   if (view === 'difference') series.push({
-    key: 'difference', label: 'New − old · predicted',
+    key: 'difference', label: 'New − old · measured vs predicted',
     values: fresh.values.map((value, i) => old.counts[i] === 10 && fresh.counts[i] === 10 ? value - old.values[i] : null)
   });
   return { x, series, counts: { old: old.counts, new: fresh.counts } };

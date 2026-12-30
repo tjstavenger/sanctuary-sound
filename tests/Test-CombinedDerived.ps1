@@ -35,34 +35,11 @@ foreach ($session in @('old','new')) {
         }
     }
 }
-$temp = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
-New-Item -ItemType Directory -Path $temp | Out-Null
-try {
-    $output = Join-Path $temp 'derived.json'
-    $inputFile = Join-Path $root 'data/processed/measurements.json'
-    [CombinedDerived]::Build($inputFile,$output,[string[]]$statuses)
-    $checked = Join-Path $root 'data/derived/combined-stage-2.json'
-    if ((Get-FileHash $output).Hash -ne (Get-FileHash $checked).Hash) { throw 'Build differs from checked-in output' }
-    $data = Get-Content -Raw $output | ConvertFrom-Json
-    if ($data.pairs.Count -ne 20 -or $data.frequency_hz.Count -ne 180) { throw 'Unexpected dimensions' }
-    foreach ($pair in $data.pairs) {
-        if (!$pair.public_prediction_allowed -or $pair.left_id -ne "$($pair.session)-L-$($pair.location_id)" -or $pair.right_id -ne "$($pair.session)-R-$($pair.location_id)") { throw 'Invalid pair' }
-        if ($pair.sample_count.Count -ne 180 -or $pair.predicted_sum_relative_db.Count -ne 180) { throw 'Invalid bins' }
-        if (($pair.sample_count | Measure-Object -Sum).Sum -ne 54477) { throw 'Incomplete coverage' }
-        foreach ($v in $pair.sample_count) { if ($v -le 0) { throw 'Empty bin' } }
-    }
-    $rejected = $false
-    try { [CombinedDerived]::Build($inputFile,$output,[string[]]@('fail')) } catch { $rejected = $true }
-    if (!$rejected) { throw 'Missing pair status accepted' }
-    $broken = Join-Path $temp 'broken.json'
-    $raw = [IO.File]::ReadAllText($inputFile)
-    [IO.File]::WriteAllText($broken, $raw.Replace('"id":"old-L-1"','"id":"missing"'))
-    $rejected = $false
-    try { [CombinedDerived]::Build($broken,$output,[string[]]$statuses) } catch { $rejected = $true }
-    if (!$rejected) { throw 'Missing pair accepted' }
-    [IO.File]::WriteAllText($broken, [regex]::Replace($raw, '"spl_db":\[[^,]+,', '"spl_db":[', 1))
-    $rejected = $false
-    try { [CombinedDerived]::Build($broken,$output,[string[]]$statuses) } catch { $rejected = $true }
-    if (!$rejected) { throw 'Mismatched grid accepted' }
-} finally { Remove-Item -LiteralPath $temp -Recurse -Force }
-Write-Output 'Combined derived checks passed.'
+# The historical output remains available for the old prediction.
+$historical = Get-Content -Raw (Join-Path $root 'data/derived/combined-stage-2.json') | ConvertFrom-Json
+if (@($historical.pairs | Where-Object session -eq 'old').Count -ne 10) { throw 'Missing historical old pairs' }
+$rejected = $false
+try { [CombinedDerived]::Build((Join-Path $root 'data/processed/measurements.json'), (Join-Path ([IO.Path]::GetTempPath()) 'unused-derived.json'), [string[]]$statuses) }
+catch { $rejected = $_.Exception.ToString().Contains('historical combined builder') }
+if (!$rejected) { throw 'Current measured session must not be modeled' }
+Write-Output 'Combined derived history and guard checks passed.'

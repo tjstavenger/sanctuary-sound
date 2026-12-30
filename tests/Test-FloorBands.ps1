@@ -29,7 +29,8 @@ try {
     if ((Get-FileHash $temp).Hash -ne (Get-FileHash (Join-Path $root 'webapp/floor-bands.json')).Hash) { throw 'Band build differs.' }
     [FloorBands]::Build((Join-Path $root 'data/processed/measurements.json'),$temp,[string[]]@())
     $unapproved = Get-Content -Raw $temp | ConvertFrom-Json
-    if (@($unapproved.records | Where-Object { $_.speaker -eq 'LR' -and $null -ne $_.values.full }).Count -ne 0) { throw 'Unapproved prediction exposed.' }
+    if (@($unapproved.records | Where-Object { $_.session -eq 'old' -and $_.speaker -eq 'LR' -and $null -ne $_.values.full }).Count -ne 0) { throw 'Unapproved prediction exposed.' }
+    if (@($unapproved.records | Where-Object { $_.session -eq 'new' -and $_.speaker -eq 'LR' -and $null -ne $_.values.full }).Count -ne 10) { throw 'Measured L+R missing.' }
     # Exercise the calculation with an explicitly synthetic approval.
     [FloorBands]::Build((Join-Path $root 'data/processed/measurements.json'),$temp,[string[]]@('old-1:50:20000'))
     $data = Get-Content -Raw $temp | ConvertFrom-Json
@@ -38,7 +39,7 @@ try {
     if ($null -eq $approved.values.speech) { throw 'Approved speech band missing.' }
     if ($null -eq $approved.smoothed.'1000') { throw 'Approved smoothed value missing.' }
     $other = $data.records | Where-Object { $_.session -eq 'new' -and $_.number -eq 1 -and $_.speaker -eq 'LR' }
-    if ($null -ne $other.values.full) { throw 'Unapproved prediction exposed.' }
+    if ($null -eq $other.values.full) { throw 'Measured L+R missing.' }
     [FloorBands]::Build((Join-Path $root 'data/processed/measurements.json'),$temp,[string[]]@('old-1:250:2000'))
     $data = Get-Content -Raw $temp | ConvertFrom-Json
     $approved = $data.records | Where-Object { $_.session -eq 'old' -and $_.number -eq 1 -and $_.speaker -eq 'LR' }

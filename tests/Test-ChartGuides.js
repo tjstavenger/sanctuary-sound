@@ -11,7 +11,7 @@ for (const metric of ['spl', 'c50_db', 't20_s']) {
 }
 assert.match(chartGuide('c50_db', 'old'), /0 dB.*equal/);
 assert.match(chartGuide('t20_s', 'new'), /longer fade/);
-assert.match(floorGuide('spl', 'LR'), /predictions.*mono input/);
+assert.match(floorGuide('spl', 'LR'), /measured.*predicted.*mono input/);
 
 const html = fs.readFileSync('webapp/index.html', 'utf8');
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);

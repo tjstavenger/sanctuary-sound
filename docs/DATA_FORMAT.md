@@ -24,8 +24,11 @@ hashes use the original file bytes. The pipeline does not decode MDAT numeric da
 recalculate REW's acoustic metrics. See [the audit](DATA_AUDIT.md) for
 sample values and validation limits.
 
-Only the 40 numbered measurements are included. The far-field measurement
-and REW averages are excluded. IDs combine session, speaker and the number
+The current dataset contains 50 numbered measurements. Old has ten each for
+L and R. New has ten each for L, R and directly measured L+R from December 29.
+The center session, far-field measurement and REW averages are excluded.
+The raw and L+R December 29 MDAT files are recorded separately in session
+provenance. IDs combine session, speaker and the number
 in the original name, for example `old-L-1`. Numbers are identifiers, and
 do not establish physical locations or old/new pairing. Physical mapping
 requires confirmation against the user's notes and annotated plan.
@@ -62,7 +65,8 @@ The dense curves are available in JSON and the original SPL text exports.
 For each curve, `reference_mean_db` is the arithmetic mean of unsmoothed
 SPL samples from 500 through 2000 Hz inclusive. Each session's
 `session_reference_db` is the equal-weight mean of its 20 curve reference
-means, including both sides. Subtract that one session reference from every
+means, including both sides. The new L+R measurements use the same reference
+and do not contribute to it. Subtract that one session reference from every
 SPL sample in that session to obtain a relative curve. The raw arrays remain
 unchanged. The linear frequency grid gives equal weight to each Hz sample,
 not each octave. No smoothing or band averaging is applied to the curves.
@@ -71,7 +75,8 @@ This removes a common constant offset while preserving differences among
 locations and sides. Playback/calibration levels may differ between sessions,
 so normalized differences describe relative response shape and cannot
 establish absolute loudness. Keep left and right separate in comparisons.
-No combined-speaker response is generated.
+New L+R responses come directly from REW exports. The historical old L+R
+prediction is kept separately in the combined projection.
 
 ## Validation
 

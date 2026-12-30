@@ -1,6 +1,6 @@
 /* Measured values and optional spatial estimates at plan locations. */
 function floorGuide(metric, speaker = 'L', session = 'old') {
-  if (speaker === 'LR') return 'Squares show calculated predictions for identical mono input. Interference can change rapidly between seats.';
+  if (speaker === 'LR') return 'New L+R is measured with both speakers playing. Old L+R response is predicted for identical mono input. Interference can change rapidly between seats.';
   const descriptions = {
     spl: 'Compare relative sound levels across locations.',
     c50_db: 'Higher C50 means more early sound relative to late sound.',
@@ -68,7 +68,7 @@ function floorMapValue(plan, data, combined, point, session, speaker, metric, hz
     const value = bands.records.find(r => r.session === session && r.speaker === speaker && r.number === number)?.smoothed?.[String(hz)];
     return Number.isFinite(value) ? value : null;
   }
-  if (speaker === 'LR') return metric === 'spl' ? floorPrediction(combined, session, number, hz) : null;
+  if (speaker === 'LR' && metric === 'spl') return floorPrediction(combined, session, number, hz);
   const record = data.records.find(r => r.session === session && r.speaker === speaker && r.number === number);
   return floorValue(record, metric, hz);
 }
@@ -89,6 +89,12 @@ function floorMedianScale(values) {
   return { median, low: sorted[0], high: sorted[sorted.length - 1] };
 }
 
+// Cross-session differences are centered on zero, not the median difference.
+function floorDifferenceScale(values) {
+  const bounds = floorBounds(values, true);
+  return bounds ? { median: 0, low: bounds[0], high: bounds[1] } : null;
+}
+
 function floorScaleLabels({ low, median, high }, unit) {
   const format = value => value.toFixed(1) + ' ' + unit;
   const offset = value => {
@@ -97,6 +103,20 @@ function floorScaleLabels({ low, median, high }, unit) {
   };
   if (unit === 'dB') return { low: high === low ? '' : offset(low), mid: '0.0 dB', high: high === low ? '' : offset(high) };
   return { low: high === low ? '' : format(low), mid: format(median), high: high === low ? '' : format(high) };
+}
+
+function floorValueText(value, unit, session, median, low, high) {
+  if (!Number.isFinite(value)) return 'Unavailable';
+  let text = value.toFixed(1) + ' ' + unit;
+  const medianRelative = unit === 'dB' && session !== 'difference' && Number.isFinite(median);
+  if (medianRelative) {
+    const offset = Number((value - median).toFixed(1));
+    text += ' (' + (offset > 0 ? '+' : '') + (offset === 0 ? '0.0' : offset.toFixed(1)) + ' dB from median';
+  }
+  if (Number.isFinite(low) && value < low) text += (medianRelative ? '; below color range' : ' (below color range)');
+  else if (Number.isFinite(high) && value > high) text += (medianRelative ? '; above color range' : ' (above color range)');
+  if (medianRelative) text += ')';
+  return text;
 }
 
 // Mirror the opposite speaker's values across the assumed plan centerline.
@@ -182,8 +202,6 @@ function renderFloor(plan, data, combined, bands) {
     tooltip.hide();
     const session = get('floor-session').value, speaker = get('floor-speaker').value;
     const metricControl = get('floor-metric');
-    Array.from(metricControl.options).forEach(option => { option.disabled = speaker === 'LR' && option.value !== 'spl'; });
-    if (speaker === 'LR') metricControl.value = 'spl';
     const frequencyControl = get('floor-frequency');
     const metric = metricControl.value;
     Array.from(frequencyControl.options).forEach(option => {
@@ -217,7 +235,10 @@ function renderFloor(plan, data, combined, bands) {
     };
     const seatingPoints = plan.points.filter(p => isSeating(p.x, p.y));
     // Only actual seating points for the current selection determine colors.
-    const scale = floorMedianScale(seatingPoints.map(p => rawValueAt(p.number, session)));
+    const seatedValues = seatingPoints.map(p => rawValueAt(p.number, session));
+    const scale = session === 'difference'
+      ? floorDifferenceScale(seatedValues)
+      : floorMedianScale(seatedValues);
     const valueAt = rawValueAt;
     const { low, high, median } = scale ?? { low: 0, high: 0, median: 0 };
     const hasScale = Boolean(scale);
@@ -230,10 +251,15 @@ function renderFloor(plan, data, combined, bands) {
       get('floor-key-high').textContent = labels.high;
     }
     get('floor-scale').textContent = hasScale
-      ? unit === 'dB' ? 'Seating color scale: dB relative to the yellow median.'
-        : 'Selected seating scale: ' + low.toFixed(1) + ' to ' + high.toFixed(1) + ' ' + unit + ' (blue to red).'
-      : speaker === 'LR' ? 'No approved L+R predictions are available for this selection.' : 'No values available.';
-    if (scale) get('floor-guide-text').textContent += ' Yellow marks the median for this selection. Colors show variation within the selection.';
+      ? session === 'difference'
+        ? unit === 'dB' ? 'Difference scale: negative dB is blue, 0 dB is yellow, positive dB is red.'
+          : 'Difference scale: negative ' + unit + ' is blue, zero is yellow, positive ' + unit + ' is red.'
+        : unit === 'dB' ? 'Seating color scale: dB relative to the yellow median.'
+          : 'Selected seating scale: ' + low.toFixed(1) + ' to ' + high.toFixed(1) + ' ' + unit + ' (blue to red).'
+      : 'No values available for this selection.';
+    if (scale) get('floor-guide-text').textContent += session === 'difference'
+      ? ' Yellow marks 0, blue marks negative differences and red marks positive differences.'
+      : ' Yellow marks the median for this selection. Colors show variation within the selection.';
     if (metric === 'spl' && !band) get('floor-guide-text').textContent += ' Individual frequencies use 1/6-octave power averaging.';
     const points = get('floor-points'), body = get('floor-table').tBodies[0];
     points.replaceChildren();
@@ -249,13 +275,13 @@ function renderFloor(plan, data, combined, bands) {
     hoverAt = point => floorHoverResult(markers, samples, hull, point.x, point.y,
       isSeating(point.x, point.y), estimated);
     hoverLines = result => {
-      const label = result.source === 'point' ? `Point ${result.number} · ${session === 'difference' ? 'Calculated difference' : speaker === 'LR' ? 'Calculated prediction' : metric === 'spl' && !band ? 'Measured, 1/6-octave average' : 'Measured'}`
+      const label = result.source === 'point' ? `Point ${result.number} · ${session === 'difference' ? 'Calculated difference' : speaker === 'LR' && session === 'old' ? 'Calculated prediction' : metric === 'spl' && !band ? 'Measured, 1/6-octave average' : 'Measured'}`
         : result.source === 'mirrored' ? `Mirrored estimate · point ${result.number} (${result.speaker})`
         : result.source === 'extrapolated' ? 'Extrapolated estimate · outside sample boundary' : 'Estimated between points';
       const context = result.source === 'estimated' || result.source === 'extrapolated'
-        ? (speaker === 'LR' ? ' · L+R prediction' : '') + (symmetry ? ' · includes symmetry' : '') : '';
-      return [label + context, Number.isFinite(result.value) ? result.value.toFixed(1) + ' ' + unit
-        : 'Unavailable'];
+        ? (speaker === 'LR' && session === 'old' ? ' · L+R prediction' : '') + (symmetry ? ' · includes symmetry' : '') : '';
+      return [label + context, floorValueText(result.value, unit, session,
+        scale?.median, scale?.low, scale?.high)];
     };
     heat.replaceChildren();
     const mirroredPoints = get('floor-mirrored-points');
@@ -294,9 +320,10 @@ function renderFloor(plan, data, combined, bands) {
       if (hull.length) get('floor-estimate-note').textContent = 'Seating colors are estimated from seating-area points only. Other points remain available for inspection. Values beyond measured locations are less reliable.' +
         (speaker === 'LR' ? ' L+R interference can vary rapidly between seats.' : '');
     }
-    const kind = (session === 'difference' ? 'Calculated difference' : speaker === 'LR' ? 'Calculated prediction' : 'Measured value') +
+    const kind = (session === 'difference' ? 'Calculated difference' : speaker === 'LR' && session === 'old' ? 'Calculated prediction' : 'Measured value') +
       (band ? ' · band average' : metric === 'spl' ? ' · 1/6-octave average' : '');
-    const describe = (number, value) => 'Point ' + number + ' · ' + kind + ' · ' + (value == null ? 'Unavailable' : value.toFixed(1) + ' ' + unit);
+    const describe = (number, value) => 'Point ' + number + ' · ' + kind + ' · ' +
+      floorValueText(value, unit, session, scale?.median, scale?.low, scale?.high);
     const updateSelection = () => {
       get('floor-selection').textContent = selected == null ? 'Select a numbered point.' : describe(selected, valueAt(selected, session));
       points.querySelectorAll('.floor-point').forEach(p => p.classList.toggle('selected', Number(p.dataset.number) === selected));
@@ -304,7 +331,7 @@ function renderFloor(plan, data, combined, bands) {
     plan.points.forEach(point => {
       const value = valueAt(point.number, session);
       const group = make('g', { class: 'floor-point', tabindex: 0, role: 'button', 'aria-label': describe(point.number, value), 'data-number': point.number });
-      group.append(speaker === 'LR' || session === 'difference'
+      group.append((speaker === 'LR' && session === 'old') || session === 'difference'
         ? make('rect', { x: point.x - 25, y: point.y - 25, width: 50, height: 50, rx: 5, fill: color(value) })
         : make('circle', { cx: point.x, cy: point.y, r: 28, fill: color(value) }));
       group.append(make('text', { x: point.x, y: point.y, fill: floorPointInk(value, low, high, median) }, point.number));
@@ -343,5 +370,5 @@ if (typeof document !== 'undefined') {
 }
 
 if (typeof module !== 'undefined' && module.exports) module.exports = {
-  floorValue, floorColor, floorGuide, floorMappingConfirmed, floorLocation, floorPrediction, floorMapValue, floorBounds, floorMedianScale, floorScaleLabels, floorBandValue, floorSamples, floorSeatingSamples
+  floorValue, floorColor, floorGuide, floorMappingConfirmed, floorLocation, floorPrediction, floorMapValue, floorBounds, floorMedianScale, floorDifferenceScale, floorScaleLabels, floorValueText, floorBandValue, floorSamples, floorSeatingSamples
 };

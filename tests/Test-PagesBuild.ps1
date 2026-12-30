@@ -23,7 +23,8 @@ function Test-PublishedLinks([string]$Directory) {
     }
     foreach ($file in @('webapp/comparison-data.json', 'webapp/combined-data.json', 'webapp/combined.js',
         'webapp/floor.js', 'webapp/interpolation.js', 'webapp/floor-data.json', 'webapp/floor-locations.json', 'webapp/floor-bands.json',
-        'source-data/rew/old-speakers-2026-01-03.mdat', 'source-data/rew/new-speakers-2026-12-26.mdat')) {
+        'source-data/rew/old-speakers-2026-01-03.mdat', 'source-data/rew/sanctuary-2026-12-29-raw.mdat',
+        'source-data/rew/sanctuary-2026-12-29-lr.mdat')) {
         $published = Join-Path $Directory $file
         if (-not (Test-Path -LiteralPath $published -PathType Leaf)) { throw "Missing $file" }
         if ((Get-FileHash -LiteralPath $published).Hash -ne (Get-FileHash -LiteralPath (Join-Path $root $file)).Hash) { throw "Changed $file" }
