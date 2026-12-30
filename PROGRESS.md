@@ -341,3 +341,28 @@ methodology are documented in [docs/DATA_FORMAT.md](docs/DATA_FORMAT.md) and
 [docs/DATA_AUDIT.md](docs/DATA_AUDIT.md). Follow the staged review work in
 [docs/REVIEW_REMEDIATION_PLAN.md](docs/REVIEW_REMEDIATION_PLAN.md); do not start
 a later stage before its prerequisites merge and the user approves continuing.
+
+## Default to New and Speech
+
+Changed the initial chart and floor-plan selections to New and Speech. The
+chart now starts in New view with the 250 Hz–8 kHz Speech preset; the floor
+plan starts in New session with the Speech range. Old and Full Spectrum
+controls remain available, and no measurements or calculations changed.
+
+Files changed: `webapp/index.html`, `tests/Test-CombinedExplorer.js`,
+`tests/Test-CombinedFloor.js`, `tests/Test-CombinedExplorer.ps1`,
+`docs/EXPLORER_GUIDE.md`, and this file.
+
+Validation:
+
+- `Test-CombinedExplorer.ps1`: passed, including New/Speech default assertions.
+- `Test-PagesBuild.ps1`: passed deterministic build, publication-link, and
+  source-file checks.
+- Browser reload confirmed New and Speech are selected for both the chart and
+  floor plan.
+- `git diff --check`: passed.
+- Standalone JavaScript tests were updated but could not run because Node.js
+  is not installed.
+
+Known limitations: no measurement or calculation behavior changed. The
+standalone Node-based assertion suites remain unexecuted in this environment.

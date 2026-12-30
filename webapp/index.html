@@ -24,9 +24,9 @@
           <label><input type="radio" name="speaker" value="LR"><span>L+R (Old predicted · New measured)</span></label>
         </div></fieldset>
         <fieldset><legend>View</legend><div class="choices">
-          <label><input type="radio" name="view" value="compare" checked><span>Compare</span></label>
+          <label><input type="radio" name="view" value="compare"><span>Compare</span></label>
           <label><input type="radio" name="view" value="old"><span>Old</span></label>
-          <label><input type="radio" name="view" value="new"><span>New</span></label>
+          <label><input type="radio" name="view" value="new" checked><span>New</span></label>
           <label><input type="radio" name="view" value="difference"><span>Difference</span></label>
         </div></fieldset>
         <label class="metric">Measurement <select id="metric">
@@ -35,11 +35,11 @@
           <option value="t20_s">Decay · T20</option>
         </select></label>
         <label class="metric" id="range-control">Frequency range <select id="range">
-          <option value="all" selected>Full Spectrum</option>
+          <option value="all">Full Spectrum</option>
           <option value="bass">Bass</option>
           <option value="mid">Midrange</option>
           <option value="treble">Treble</option>
-          <option value="speech">Speech (250 Hz–8 kHz)</option>
+          <option value="speech" selected>Speech (250 Hz–8 kHz)</option>
         </select></label>
         <label class="metric" id="location-control" hidden>Location <select id="combined-location">
           <option value="all">Session summary</option>
@@ -74,10 +74,10 @@
   <h2 id="floor-heading">Explore locations on the floor plan</h2>
 
   <div class="controls" id="floor-controls">
-    <label class="metric">Session <select id="floor-session"><option value="old">Old (Jan 3, 2026)</option><option value="new">New (Dec 29, 2026)</option><option value="difference">New − old</option></select></label>
+    <label class="metric">Session <select id="floor-session"><option value="old">Old (Jan 3, 2026)</option><option value="new" selected>New (Dec 29, 2026)</option><option value="difference">New − old</option></select></label>
     <label class="metric">Speaker <select id="floor-speaker"><option value="L" selected>Left</option><option value="R">Right</option><option value="LR">L+R (Old predicted · New measured)</option></select></label>
     <label class="metric">Measurement <select id="floor-metric"><option value="spl">Relative response</option><option value="c50_db">Clarity C50</option><option value="t20_s">Decay T20</option></select></label>
-    <label class="metric">Frequency or range <select id="floor-frequency"><optgroup label="Individual frequency"><option>500</option><option>1000</option><option>2000</option><option>4000</option><option>8000</option></optgroup><optgroup label="Relative response ranges"><option value="bass">Bass (150–250 Hz)</option><option value="mid">Midrange (250–2,000 Hz)</option><option value="treble">Treble (2,000–8,000 Hz)</option><option value="speech">Speech (250 Hz–8 kHz)</option><option value="full" selected>Full range (150–20,000 Hz)</option></optgroup></select></label>
+    <label class="metric">Frequency or range <select id="floor-frequency"><optgroup label="Individual frequency"><option>500</option><option>1000</option><option>2000</option><option>4000</option><option>8000</option></optgroup><optgroup label="Relative response ranges"><option value="bass">Bass (150–250 Hz)</option><option value="mid">Midrange (250–2,000 Hz)</option><option value="treble">Treble (2,000–8,000 Hz)</option><option value="speech" selected>Speech (250 Hz–8 kHz)</option><option value="full">Full range (150–20,000 Hz)</option></optgroup></select></label>
     <label class="metric">Map display <select id="floor-mode"><option value="measured">Measured points</option><option value="estimated" selected>Estimated heatmap</option></select></label>
       <label class="metric"><span><input type="checkbox" id="floor-symmetry"> Use room symmetry</span></label>
   </div>
